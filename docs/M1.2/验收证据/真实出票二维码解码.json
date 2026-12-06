@@ -1,0 +1,17 @@
+{
+  "orderNo": "TB-6B43C800174640F8AB7D953C367EB99E",
+  "results": [
+    {
+      "ordinal": 1,
+      "expected": "ET-A040A3FB2FFE43169AF0B8B0B43A932D",
+      "decoded": "ET-A040A3FB2FFE43169AF0B8B0B43A932D",
+      "file": "电子票-1.png"
+    },
+    {
+      "ordinal": 2,
+      "expected": "ET-82F4BA10C8EF4BB29F806A56AB506308",
+      "decoded": "ET-82F4BA10C8EF4BB29F806A56AB506308",
+      "file": "电子票-2.png"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "ok": true,
+  "failure": "",
+  "orderNo": "TB-74719AC70D694D93BC9908787574200A",
+  "user": "m23tbz3f1d",
+  "startedAt": "2026-12-06T15:07:15.881Z",
+  "endedAt": "2026-12-06T15:08:16.953Z",
+  "finalUsage": "2/2",
+  "milestones": [
+    {
+      "at": "23:07:58",
+      "usage": "2/2"
+    }
+  ],
+  "observations": [
+    {
+      "at": "23:07:23",
+      "page": "order",
+      "usage": "1/2",
+      "orderStatus": "PAID",
+      "statuses": [
+        "USED",
+        "UNUSED"
+      ]
+    },
+    {
+      "at": "23:07:35",
+      "page": "order",
+      "usage": "1/2",
+      "orderStatus": "PAID",
+      "statuses": [
+        "USED",
+        "UNUSED"
+      ]
+    },
+    {
+      "at": "23:07:47",
+      "page": "order",
+      "usage": "1/2",
+      "orderStatus": "PAID",
+      "statuses": [
+        "USED",
+        "UNUSED"
+      ]
+    },
+    {
+      "at": "23:07:58",
+      "page": "order",
+      "usage": "2/2",
+      "orderStatus": "PAID",
+      "statuses": [
+        "USED",
+        "USED"
+      ]
+    },
+    {
+      "at": "23:08:03",
+      "page": "tickets",
+      "usage": "2/2",
+      "orderStatus": "PAID",
+      "statuses": [
+        "USED",
+        "USED"
+      ]
+    }
+  ],
+  "ticketChecks": [
+    {
+      "ordinal": 1,
+      "blocked": true,
+      "matrix": null,
+      "short": "已核销",
+      "title": "该票已核销，票码不可再用",
+      "status": "USED",
+      "screenshot": "微信模拟器_已核销票.png"
+    },
+    {
+      "ordinal": 2,
+      "blocked": true,
+      "matrix": null,
+      "short": "已核销",
+      "title": "该票已核销，票码不可再用",
+      "status": "USED"
+    }
+  ],
+  "screenshots": [
+    "微信模拟器_同单1比2.png",
+    "微信模拟器_同单2比2.png",
+    "微信模拟器_已核销票.png"
+  ],
+  "pageErrors": [],
+  "environment": "微信开发者工具模拟器"
+}

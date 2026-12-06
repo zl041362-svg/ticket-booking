@@ -1,0 +1,37 @@
+M2.1 后端自动检查摘要
+2026-12-06
+
+环境：MySQL 8.4.13，独立测试库 ticket_booking_test；Flyway 版本 9。
+迁移：本轮补缺未新增迁移，V7（CHECKER 角色与 attraction_checker_grants）、V8（attractions.opening_hours）、V9（operation_logs）保持已应用状态；V1–V6 未改动。
+
+测试命令：
+  mvn17.cmd -B -ntp -Dmaven.repo.local=C:/AboutPATH/maven-repo -f server/pom.xml -Dtest=*IntegrationTest test
+
+结果：Tests run: 38, Failures: 0, Errors: 0, Skipped: 0；BUILD SUCCESS。
+其中 M2.1 新增 12 项，M1 既有回归 26 项全部通过。
+
+M2.1 新用例覆盖：
+- 新建景点：201、公开接口可读、空 sessions；重复 code 409 ATTRACTION_CODE_TAKEN；同标识同内容重放 200 replayed:true；异内容 409。
+- 建场冲突区分：同 code 409 SESSION_CODE_TAKEN；不同 code 但同景点同起止时间 409 SESSION_SLOT_TAKEN，detail 为“该景点在同一时段已有场次”。预检查与唯一键名分类两条路径均实现，兜底查询使用 REQUIRES_NEW 独立只读事务。
+- 景点更新重放返回首次结果：先改公告 A、再合法改公告 B，重放 A 返回 A，公开接口仍是 B（重放不写库）。
+- 建场重放返回首次票额：建场容量 4 后调额到 6，重放建场仍返回 4/4/0/0 与首次 createdAt。
+- 改票价重放返回首次价格：8000→9000→9500，重放第一次返回 9000。
+- reason 参与冲突：createSession、replaceGrants 同标识同业务内容但 reason 不同均 409 REQUEST_CONFLICT。
+- 景点配置更新后公开接口读到 openingHours/notice/description/refundRule；日志记录 actor、before/after、requestId。
+- 改价后新订单用新价；改价前订单仍按订单快照金额读取。
+- 调额降到预留+已售时成功、可用为 0；再降 1 返回 QUOTA_BELOW_COMMITTED，容量、事件数和日志数均不变；同 requestId 同内容重放返回原结果，异内容 409；上限未变化 409 QUOTA_UNCHANGED。
+- 调额返回 operator、reason、adjustedAt、capacityBefore/capacityAfter/delta/quotaAfter。
+- 操作日志支持 entityType+entityRef、attractionCode、from/to 过滤，含 before/after JSON。
+- 核销员登录后可读本人授权景点及场次票额；读未授权景点 403 ATTRACTION_NOT_AUTHORIZED；读不存在景点 404；游客/管理员调 /checker/** 403；核销员调 /admin/** 403；创建核销员授权景点不存在 404 且不留下账号。
+- 公开 /attractions、/sessions/{code}、/sessions/{code}/ticket-types 不带令牌仍 200；日志不含口令。
+
+重放实现：管理写接口按 (actor_account_id, request_id) 查 operation_logs，从该行 after_value 重建首次响应（createdAt/updatedAt 取 occurred_at），不读当前库状态；调额从首次 CAPACITY_ADJUSTED 事件重建。调整后的库状态不会改变重放结果。
+
+证据日志：
+- 草稿/M2.1/后端/m21-all-tests.log（最终 38 项）
+- 草稿/M2.1/后端/m21-admin-tests.log（M2.1 12 项）
+- 草稿/M2.1/后端/m21-existing-regression.log（M1 26 项）
+
+数据隔离：M2.1 新用例只使用自建景点与自建 M21S-*/M21C-* 编号，未改动种子 M21-* 场次；未读写两笔真机订单 TB-C00BE0A21E4F43D2AD10068EF557D82E、TB-43C0AA15039343559A59A4ED65443E34；未连接演示库。测试库账号口令由项目现有 Local-Environment.ps1 注入进程环境，未在代码、日志或本摘要中输出凭据。
+
+测试隔离修正：共享 test 库中另一轮真连留下了名称含“云杉”的 M21WEB-* 景点，M1 的景点检索用例原先用“云杉”匹配自身夹具，复跑时会命中该残留数据。已把该用例的关键词收窄为夹具地区“云杉县”，仍覆盖按地区检索；未改生产代码，未删除他人验收数据。

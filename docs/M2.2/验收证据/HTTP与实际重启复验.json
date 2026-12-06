@@ -1,0 +1,341 @@
+{
+  "legacy": {
+    "order": {
+      "quota": {
+        "sold": 2,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 4
+      },
+      "orderNo": "TB-CDA521DBAA904E35B22A89CC8FCC5349",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 0,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "PAID",
+      "sessionCode": "M1-FIXTURE-C109B419C5",
+      "ticketCount": 2,
+      "unusedCount": 2,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 0,
+      "refundAmountFen": null,
+      "refundQuotaEventId": null,
+      "refundRequestCount": 0,
+      "refundTransactionId": null,
+      "refundQuotaEventCount": 0,
+      "refundTransactionCount": 0
+    },
+    "policy": {
+      "code": "FULL_REFUND_BEFORE_START",
+      "source": "ORDER_SNAPSHOT",
+      "reason": null
+    }
+  },
+  "success": {
+    "beforePid": 9304,
+    "initial": {
+      "quota": {
+        "sold": 2,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 4
+      },
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 0,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "PAID",
+      "sessionCode": "M1-FIXTURE-FD6C7E58DF",
+      "ticketCount": 2,
+      "unusedCount": 2,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 0,
+      "refundAmountFen": null,
+      "refundQuotaEventId": null,
+      "refundRequestCount": 0,
+      "refundTransactionId": null,
+      "refundQuotaEventCount": 0,
+      "refundTransactionCount": 0
+    },
+    "review": {
+      "quota": {
+        "sold": 2,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 4
+      },
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 0,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "REFUND_REVIEWING",
+      "sessionCode": "M1-FIXTURE-FD6C7E58DF",
+      "ticketCount": 2,
+      "unusedCount": 2,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 0,
+      "refundAmountFen": null,
+      "refundQuotaEventId": null,
+      "refundRequestCount": 1,
+      "refundTransactionId": null,
+      "refundQuotaEventCount": 0,
+      "refundTransactionCount": 0
+    },
+    "processing": {
+      "quota": {
+        "sold": 2,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 4
+      },
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 0,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "REFUNDING",
+      "sessionCode": "M1-FIXTURE-FD6C7E58DF",
+      "ticketCount": 2,
+      "unusedCount": 2,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 0,
+      "refundAmountFen": null,
+      "refundQuotaEventId": null,
+      "refundRequestCount": 1,
+      "refundTransactionId": null,
+      "refundQuotaEventCount": 0,
+      "refundTransactionCount": 0
+    },
+    "application": {
+      "refundNo": "RA-BDD9C168F86242B2AB00688C99601AE8",
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "orderStatus": "REFUND_REVIEWING",
+      "status": "PENDING_REVIEW",
+      "attemptNo": 1,
+      "appliedAt": "2026-12-06T19:01:10.674812+08:00",
+      "applyReason": "独立复验整单退款",
+      "policy": {
+        "code": "FULL_REFUND_BEFORE_START",
+        "source": "ORDER_SNAPSHOT",
+        "reason": null
+      },
+      "review": {
+        "reviewedBy": null,
+        "reviewedAt": null,
+        "decision": null,
+        "reason": null
+      },
+      "processing": null,
+      "refund": null,
+      "replayed": false
+    },
+    "approved": {
+      "refundNo": "RA-BDD9C168F86242B2AB00688C99601AE8",
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "orderStatus": "REFUNDING",
+      "status": "APPROVED",
+      "review": {
+        "reviewedBy": "m22admin3ec98b49",
+        "reviewedAt": "2026-12-06T19:01:10.768537+08:00",
+        "decision": "APPROVED",
+        "reason": "两票未用"
+      },
+      "processing": {
+        "state": "PENDING",
+        "attemptCount": 0,
+        "lastAttemptAt": null,
+        "lastErrorCode": null,
+        "resumable": true
+      },
+      "replayed": false
+    },
+    "approvalPath": "/admin/refund-applications/RA-BDD9C168F86242B2AB00688C99601AE8/approval",
+    "approvalBody": {
+      "requestId": "m22-approve-dffe759d5c23",
+      "reason": "两票未用"
+    },
+    "afterPid": 6876,
+    "after": {
+      "quota": {
+        "sold": 0,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 6
+      },
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 2,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "REFUNDED",
+      "sessionCode": "M1-FIXTURE-FD6C7E58DF",
+      "ticketCount": 2,
+      "unusedCount": 0,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 2,
+      "refundAmountFen": 16000,
+      "refundQuotaEventId": 2085,
+      "refundRequestCount": 1,
+      "refundTransactionId": 25,
+      "refundQuotaEventCount": 1,
+      "refundTransactionCount": 1
+    },
+    "result": {
+      "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+      "orderStatus": "REFUNDED",
+      "useState": "REFUNDED",
+      "refundedAt": "2026-12-06T19:01:30.46801+08:00",
+      "latest": {
+        "refundNo": "RA-BDD9C168F86242B2AB00688C99601AE8",
+        "orderNo": "TB-B470B74994FA4197AB1070F4F0F0377D",
+        "orderStatus": "REFUNDED",
+        "status": "SUCCEEDED",
+        "attemptNo": 1,
+        "appliedAt": "2026-12-06T19:01:10.674812+08:00",
+        "applyReason": "独立复验整单退款",
+        "policy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "review": {
+          "reviewedBy": "m22admin3ec98b49",
+          "reviewedAt": "2026-12-06T19:01:10.768537+08:00",
+          "decision": "APPROVED",
+          "reason": "两票未用"
+        },
+        "processing": {
+          "state": "SETTLED",
+          "attemptCount": 1,
+          "lastAttemptAt": "2026-12-06T19:01:30.46801+08:00",
+          "lastErrorCode": null,
+          "resumable": false
+        },
+        "refund": {
+          "refundNo": "RF-3AE4D245D7A1405893152C2BF2B2B02C",
+          "amountFen": 16000,
+          "ticketCount": 2,
+          "refundedAt": "2026-12-06T19:01:30.46801+08:00",
+          "operator": {
+            "accountId": 681,
+            "username": "m22admin3ec98b49",
+            "role": "ADMIN"
+          }
+        },
+        "replayed": false
+      },
+      "history": [
+        {
+          "refundNo": "RA-BDD9C168F86242B2AB00688C99601AE8",
+          "status": "SUCCEEDED",
+          "attemptNo": 1,
+          "applyReason": "独立复验整单退款"
+        }
+      ]
+    },
+    "replayHttp": 202
+  },
+  "rejection": {
+    "order": {
+      "quota": {
+        "sold": 2,
+        "capacity": 6,
+        "reserved": 0,
+        "available": 4
+      },
+      "orderNo": "TB-2CD8B947986341B3972EC65BBBE4B23B",
+      "quantity": 2,
+      "usedCount": 0,
+      "voidCount": 0,
+      "policyCode": "FULL_REFUND_BEFORE_START",
+      "refundRule": "场次开始前且整单未核销，可申请整单退票",
+      "orderStatus": "PAID",
+      "sessionCode": "M1-FIXTURE-6ED451D04D",
+      "ticketCount": 2,
+      "unusedCount": 2,
+      "paymentCount": 1,
+      "unitPriceFen": 8000,
+      "paidAmountFen": 16000,
+      "totalPriceFen": 16000,
+      "voidEventCount": 0,
+      "refundAmountFen": null,
+      "refundQuotaEventId": null,
+      "refundRequestCount": 1,
+      "refundTransactionId": null,
+      "refundQuotaEventCount": 0,
+      "refundTransactionCount": 0
+    },
+    "decision": {
+      "refundNo": "RA-E0FBF1E948134DCFB7E217FC1F449DF7",
+      "orderNo": "TB-2CD8B947986341B3972EC65BBBE4B23B",
+      "orderStatus": "PAID",
+      "status": "REJECTED",
+      "review": {
+        "reviewedBy": "m22admin3ec98b49",
+        "reviewedAt": "2026-12-06T19:01:11.399978+08:00",
+        "decision": "REJECTED",
+        "reason": "独立验收驳回理由"
+      },
+      "replayed": false
+    },
+    "progress": {
+      "orderNo": "TB-2CD8B947986341B3972EC65BBBE4B23B",
+      "orderStatus": "PAID",
+      "useState": "USABLE",
+      "refundedAt": null,
+      "latest": {
+        "refundNo": "RA-E0FBF1E948134DCFB7E217FC1F449DF7",
+        "orderNo": "TB-2CD8B947986341B3972EC65BBBE4B23B",
+        "orderStatus": "PAID",
+        "status": "REJECTED",
+        "attemptNo": 1,
+        "appliedAt": "2026-12-06T19:01:11.389371+08:00",
+        "applyReason": "独立复验整单退款",
+        "policy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "review": {
+          "reviewedBy": "m22admin3ec98b49",
+          "reviewedAt": "2026-12-06T19:01:11.399978+08:00",
+          "decision": "REJECTED",
+          "reason": "独立验收驳回理由"
+        },
+        "processing": null,
+        "refund": null,
+        "replayed": false
+      },
+      "history": [
+        {
+          "refundNo": "RA-E0FBF1E948134DCFB7E217FC1F449DF7",
+          "status": "REJECTED",
+          "attemptNo": 1,
+          "applyReason": "独立复验整单退款"
+        }
+      ]
+    }
+  }
+}

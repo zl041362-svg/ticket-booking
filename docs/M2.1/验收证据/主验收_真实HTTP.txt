@@ -1,0 +1,10 @@
+M2.1 主验收（真实 HTTP，隔离 test 库 127.0.0.1:18081，脚本自起自停后端）
+通过 41 / 失败 0
+覆盖：公开景点含 openingHours；改公告/开放时间生效；两核销员不同授权与 403/404；游客越权 403；
+建场次、下单、调额到可用 0、再降 1 得 QUOTA_BELOW_COMMITTED；同标识重放 replayed=true；异内容 409；
+日志恰好 1 条含 actor/reason/before/after；改价后旧单快照不变、新单用新价；
+新建景点 201 + 公开可读 + 空 sessions + 同标识重放 + 异内容 409 + 编号重复 ATTRACTION_CODE_TAKEN；
+重放返回首次结果（updateAttraction 公告 / createSession 容量）；createSession 同标识换 reason 409；
+建场冲突分类：同景点同起止不同编号 -> 409 SESSION_SLOT_TAKEN（detail 含“该景点在同一时段已有场次”），
+同编号 -> 409 SESSION_CODE_TAKEN。
+脚本：草稿/M2.1/主验收/start-and-check.ps1 + accept-m21.mjs

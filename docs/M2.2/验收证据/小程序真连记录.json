@@ -1,0 +1,243 @@
+{
+  "user": "m22mpmxbqot53",
+  "orders": {
+    "success": "TB-FF35FB1A770C4D4FBEBB46F3B56BAC6D",
+    "reject": "TB-75CB64BFA7A64CB3BD58D94A10F1B30B"
+  },
+  "refunds": {
+    "success": "RA-18A42A8D6D46473DAE28E27C132179A1",
+    "reject": "RA-1AC0302590474F34981D0710F944EFEA"
+  },
+  "steps": [
+    {
+      "name": "连接模拟器自动化",
+      "result": "PASS",
+      "detail": {
+        "port": 9422
+      }
+    },
+    {
+      "name": "打开夹具场次 M22-G2-120630",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "注册并登录游客",
+      "result": "PASS",
+      "detail": {
+        "user": "m22mpmxbqot53"
+      }
+    },
+    {
+      "name": "下单 2 张（待支付）",
+      "result": "PASS",
+      "detail": {
+        "orderNo": "TB-FF35FB1A770C4D4FBEBB46F3B56BAC6D"
+      }
+    },
+    {
+      "name": "订单页出现「申请整单退票」",
+      "result": "PASS",
+      "detail": {
+        "status": "PAID",
+        "refundPolicy": "FULL_REFUND_BEFORE_START",
+        "useState": "USABLE",
+        "refundEligible": true,
+        "label": "已支付",
+        "tickets": [
+          "UNUSED",
+          "UNUSED"
+        ]
+      }
+    },
+    {
+      "name": "提交退票申请并显示「退票审核中」",
+      "result": "PASS",
+      "detail": {
+        "status": "REFUND_REVIEWING",
+        "label": "退票审核中",
+        "frozen": true,
+        "refundNo": "RA-18A42A8D6D46473DAE28E27C132179A1",
+        "applyReason": "M2.2 联调：行程变更，整单未使用",
+        "appliedAt": "2026-12-06 19:09:48 · 北京时间",
+        "tickets": [
+          "UNUSED",
+          "UNUSED"
+        ]
+      }
+    },
+    {
+      "name": "冻结期票码页不出二维码",
+      "result": "PASS",
+      "detail": {
+        "blocked": true,
+        "matrix": null,
+        "short": "退票办理中",
+        "title": "退票办理中，票码暂停使用",
+        "status": "UNUSED"
+      }
+    },
+    {
+      "name": "管理员批准（202）",
+      "result": "PASS",
+      "detail": {
+        "refundNo": "RA-18A42A8D6D46473DAE28E27C132179A1"
+      }
+    },
+    {
+      "name": "订单页显示「已退款」且票 VOID",
+      "result": "PASS",
+      "detail": {
+        "status": "REFUNDED",
+        "label": "已退款",
+        "refundedAt": "2026-12-06 19:09:55 · 北京时间",
+        "amount": "¥160.00",
+        "refundNo": "RA-18A42A8D6D46473DAE28E27C132179A1",
+        "useState": "REFUNDED",
+        "tickets": [
+          "VOID",
+          "VOID"
+        ]
+      }
+    },
+    {
+      "name": "已退款票码页不渲染二维码",
+      "result": "PASS",
+      "detail": {
+        "blocked": true,
+        "matrix": null,
+        "short": "已退款",
+        "title": "票码已作废",
+        "status": "VOID"
+      }
+    },
+    {
+      "name": "驳回分支下单 2 张",
+      "result": "PASS",
+      "detail": {
+        "orderNo": "TB-75CB64BFA7A64CB3BD58D94A10F1B30B"
+      }
+    },
+    {
+      "name": "管理员驳回（200）",
+      "result": "PASS",
+      "detail": {
+        "refundNo": "RA-1AC0302590474F34981D0710F944EFEA"
+      }
+    },
+    {
+      "name": "驳回后恢复已支付并显示原因、可再次申请",
+      "result": "PASS",
+      "detail": {
+        "status": "PAID",
+        "label": "已支付",
+        "useState": "USABLE",
+        "outcome": {
+          "kind": "warn",
+          "title": "退票申请已驳回，订单恢复为已支付",
+          "detail": "2026-12-06 19:10:09 · 联调：模拟材料不全，驳回退票"
+        },
+        "refundEligible": true,
+        "tickets": [
+          "UNUSED",
+          "UNUSED"
+        ]
+      }
+    }
+  ],
+  "pageErrors": [],
+  "appid": "devtools-simulator",
+  "paidState": {
+    "status": "PAID",
+    "refundPolicy": "FULL_REFUND_BEFORE_START",
+    "useState": "USABLE",
+    "refundEligible": true,
+    "label": "已支付",
+    "tickets": [
+      "UNUSED",
+      "UNUSED"
+    ]
+  },
+  "shotPaid": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\01-paid-refund-entry.png",
+    "size": 144768
+  },
+  "reviewing": {
+    "status": "REFUND_REVIEWING",
+    "label": "退票审核中",
+    "frozen": true,
+    "refundNo": "RA-18A42A8D6D46473DAE28E27C132179A1",
+    "applyReason": "M2.2 联调：行程变更，整单未使用",
+    "appliedAt": "2026-12-06 19:09:48 · 北京时间",
+    "tickets": [
+      "UNUSED",
+      "UNUSED"
+    ]
+  },
+  "shotReviewing": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\02-refund-reviewing.png",
+    "size": 141441
+  },
+  "frozenTicket": {
+    "blocked": true,
+    "matrix": null,
+    "short": "退票办理中",
+    "title": "退票办理中，票码暂停使用",
+    "status": "UNUSED"
+  },
+  "shotFrozenTicket": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\03-ticket-frozen-blocked.png",
+    "size": 73808
+  },
+  "refunded": {
+    "status": "REFUNDED",
+    "label": "已退款",
+    "refundedAt": "2026-12-06 19:09:55 · 北京时间",
+    "amount": "¥160.00",
+    "refundNo": "RA-18A42A8D6D46473DAE28E27C132179A1",
+    "useState": "REFUNDED",
+    "tickets": [
+      "VOID",
+      "VOID"
+    ]
+  },
+  "shotRefunded": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\04-refunded-order.png",
+    "size": 138590
+  },
+  "voidTicket": {
+    "blocked": true,
+    "matrix": null,
+    "short": "已退款",
+    "title": "票码已作废",
+    "status": "VOID"
+  },
+  "shotVoidTicket": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\05-ticket-void-blocked.png",
+    "size": 61664
+  },
+  "shotRejectReviewing": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\06-reject-reviewing.png",
+    "size": 140167
+  },
+  "rejected": {
+    "status": "PAID",
+    "label": "已支付",
+    "useState": "USABLE",
+    "outcome": {
+      "kind": "warn",
+      "title": "退票申请已驳回，订单恢复为已支付",
+      "detail": "2026-12-06 19:10:09 · 联调：模拟材料不全，驳回退票"
+    },
+    "refundEligible": true,
+    "tickets": [
+      "UNUSED",
+      "UNUSED"
+    ]
+  },
+  "shotRejected": {
+    "file": "C:\\Users\\lz\\Desktop\\demo\\ticket-booking\\草稿\\M2.2\\小程序\\real\\07-rejected-restored.png",
+    "size": 162027
+  },
+  "ok": true
+}

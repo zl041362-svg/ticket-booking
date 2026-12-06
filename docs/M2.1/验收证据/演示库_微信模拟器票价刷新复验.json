@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-06",
+  "result": "PASS",
+  "environment": "微信开发者工具模拟器 + MySQL demo",
+  "projectBuild": "草稿/weixing-build/runs/20261206-134850754/mp-weixin",
+  "apiOrigin": "http://127.0.0.1:18082",
+  "sessionCode": "M21-YX-AM-001",
+  "ticketType": "ADULT",
+  "beforePriceFen": 8000,
+  "afterPriceFen": 9500,
+  "refreshCountBefore": 1,
+  "refreshCountAfter": 2,
+  "beforeScreenshot": "微信模拟器_票价刷新前.jpg",
+  "afterScreenshot": "微信模拟器_票价刷新后.jpg",
+  "existingPaidOrder": "TB-C00BE0A21E4F43D2AD10068EF557D82E",
+  "existingOrderUnitPriceFen": 8000,
+  "existingOrderTotalPriceFen": 16000,
+  "existingOrderUnusedTickets": 2,
+  "migrationVersion": 9,
+  "demoBackup": "草稿/M2.1/Codex复验/demo_pre_m21_20261206.sql",
+  "demoBackupSha256": "0BE6829E4A7FB5B4173C03163DBE45CA5575BD02EE6F5F40370FDA562F5C417B",
+  "note": "模拟器实测，不等同手机真机"
+}

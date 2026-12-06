@@ -1,0 +1,149 @@
+{
+  "mode": "ui",
+  "baseUrl": "http://127.0.0.1:5175",
+  "orderNo": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+  "checks": [
+    {
+      "name": "ui.loginApiStatus",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "pass": true
+    },
+    {
+      "name": "ui.loginRole",
+      "expected": "ADMIN",
+      "actual": "ADMIN",
+      "pass": true
+    },
+    {
+      "name": "ui.login",
+      "expected": "登录成功并出现订单查询界面",
+      "actual": "已进入订单查询界面",
+      "pass": true
+    },
+    {
+      "name": "api.orderStatus",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "pass": true
+    },
+    {
+      "name": "api.orderNo",
+      "expected": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "actual": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "pass": true
+    },
+    {
+      "name": "api.requiredFields",
+      "expected": "13 个契约字段齐全",
+      "actual": "齐全",
+      "pass": true
+    },
+    {
+      "name": "api.moneyConsistency",
+      "expected": "totalPriceFen = unitPriceFen × quantity",
+      "actual": "一致",
+      "pass": true
+    },
+    {
+      "name": "api.timeFormat",
+      "expected": "时间字段均为 +08:00",
+      "actual": "全部 +08:00",
+      "pass": true
+    },
+    {
+      "name": "api.totalPriceFen",
+      "expected": 16000,
+      "actual": 16000,
+      "pass": true
+    },
+    {
+      "name": "api.quantity",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "api.status",
+      "expected": "PENDING_PAYMENT",
+      "actual": "PENDING_PAYMENT",
+      "pass": true
+    },
+    {
+      "name": "ui.orderNo",
+      "expected": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "actual": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "pass": true
+    },
+    {
+      "name": "ui.totalPriceFen",
+      "expected": 16000,
+      "actual": 16000,
+      "pass": true
+    },
+    {
+      "name": "ui.quantity",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "ui.status",
+      "expected": "PENDING_PAYMENT",
+      "actual": "PENDING_PAYMENT (待支付)",
+      "pass": true
+    },
+    {
+      "name": "ui.api.orderNo",
+      "expected": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "actual": "TB-7CC41FBFF1914AEC9BC8E4D7F5E9A2CC",
+      "pass": true
+    },
+    {
+      "name": "ui.api.totalPriceFen",
+      "expected": 16000,
+      "actual": 16000,
+      "pass": true
+    },
+    {
+      "name": "ui.api.quantity",
+      "expected": 2,
+      "actual": 2,
+      "pass": true
+    },
+    {
+      "name": "ui.api.status",
+      "expected": "PENDING_PAYMENT",
+      "actual": "PENDING_PAYMENT",
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "skipped": false,
+  "durationMs": 4313,
+  "checkedAt": "2026-12-04T11:09:09.98Z",
+  "script": "admin-order-check.mjs",
+  "node": "v24.15.0",
+  "playwrightModule": "C:/Users/lz/Desktop/03/node_modules/playwright",
+  "triedSelectors": [
+    "input[id*=\"order\" i]",
+    "input[name*=\"order\" i]",
+    "input[placeholder*=\"订单\"]",
+    "input[aria-label*=\"订单\"]",
+    "getByRole(textbox, /订单号|订单编号|订单/)",
+    "input[autocomplete=\"username\"]",
+    "input[name=\"username\"]",
+    "input[id*=\"user\" i]",
+    "input[placeholder*=\"用户名\"]",
+    "input[placeholder*=\"账号\"]",
+    "input[placeholder*=\"帐号\"]",
+    "getByRole(textbox, /用户名|管理员账号|账号|帐号|登录名/i)",
+    "input[type=\"password\"]",
+    "input[autocomplete=\"current-password\"]",
+    "getByLabel(/密码/i)",
+    "getByRole(button, /订单查询|订单管理|订单列表|查单/)",
+    "form 内 button[type=\"submit\"]"
+  ],
+  "screenshots": [],
+  "skipDetail": null
+}

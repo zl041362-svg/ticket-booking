@@ -1,0 +1,85 @@
+{
+  "result": "PASS",
+  "at": "2026-12-07T02:24:38.0676952+08:00",
+  "environment": "真实手机微信预览 + 网页核销台 + ticket_booking_demo",
+  "flyway": 13,
+  "phone": {
+    "source": "用户在同一对话中逐步确认",
+    "initial": "已看到 0/2 或两张待使用票",
+    "afterFirst": "已看到 1/2",
+    "afterSecond": "已看到 2/2，两张都已核销",
+    "phoneScreenshotAttached": false
+  },
+  "order": {
+    "sold": 2,
+    "scene": "M23-0B14560461",
+    "status": "PAID",
+    "orderNo": "TB-F03CEC85F7924FC3B5490BD579D59DF1",
+    "paidFen": 16000,
+    "refunds": 0,
+    "capacity": 6,
+    "reserved": 0,
+    "amountFen": 16000,
+    "available": 4,
+    "paymentNo": "PY-803706D5E4CA4CFC9E9CEFE8DF67EAC8",
+    "attraction": "M23-0B14560461",
+    "quotaEvents": "CREATED,ORDER_RESERVED,ORDER_PAID"
+  },
+  "tickets": [
+    {
+      "total": 2,
+      "events": 1,
+      "status": "USED",
+      "checker": "m23c0b14560461",
+      "eventId": 8,
+      "ordinal": 1,
+      "receipt": "RD-AE93E22470694077BEAC325933A151AA",
+      "progress": 1,
+      "requestId": "m23-rd-6cc55725477f",
+      "ticketCode": "ET-E4BC1002CD5F418D914EEA1178AC458E",
+      "recordedAtUtc": "2026-12-06 18:23:24.652960",
+      "redeemedAtUtc": "2026-12-06 18:23:24.651156"
+    },
+    {
+      "total": 2,
+      "events": 1,
+      "status": "USED",
+      "checker": "m23c0b14560461",
+      "eventId": 9,
+      "ordinal": 2,
+      "receipt": "RD-907FB3D3F391444A8EC2AB7FECD1B397",
+      "progress": 2,
+      "requestId": "m23-rd-1c9d13b8f917",
+      "ticketCode": "ET-6DEBEF8F26894C68832A3579AAC6E88F",
+      "recordedAtUtc": "2026-12-06 18:23:50.408975",
+      "redeemedAtUtc": "2026-12-06 18:23:50.407488"
+    }
+  ],
+  "firstStep": {
+    "datetime": "2026-12-07T02:23:41.1096852+08:00",
+    "orderNo": "TB-F03CEC85F7924FC3B5490BD579D59DF1",
+    "progress": "1/2",
+    "ticketStatuses": [
+      "USED",
+      "UNUSED"
+    ],
+    "quota": {
+      "capacity": 6,
+      "available": 4,
+      "reserved": 0,
+      "sold": 2
+    }
+  },
+  "priorPaidOrder": {
+    "status": "PAID",
+    "unused": 2,
+    "orderNo": "TB-C00BE0A21E4F43D2AD10068EF557D82E",
+    "refunds": 0,
+    "amountFen": 16000
+  },
+  "backup": {
+    "file": "demo_pre_m23_20261207-021734.sql",
+    "sha256": "3D6558B1D0DA0885E2092D87441840D68B3B9F95A0EC08CFB19E304380DBF64F",
+    "bytes": 41318
+  }
+}

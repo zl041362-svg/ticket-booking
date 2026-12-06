@@ -1,0 +1,2 @@
+# Preserve LF on checkout so documented SQL file hashes match across platforms.
+/server/src/main/resources/db/**/*.sql text eol=lf

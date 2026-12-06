@@ -1,0 +1,22 @@
+CREATE TABLE operation_logs (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    occurred_at_utc DATETIME(6) NOT NULL,
+    actor_account_id BIGINT NOT NULL,
+    actor_username VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    actor_role VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    action VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    entity_type VARCHAR(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    entity_ref VARCHAR(96) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    attraction_id BIGINT NULL,
+    reason VARCHAR(255) NULL,
+    request_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    before_value JSON NULL,
+    after_value JSON NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_operation_logs_request UNIQUE (actor_account_id, request_id),
+    CONSTRAINT fk_operation_logs_actor FOREIGN KEY (actor_account_id) REFERENCES accounts (id),
+    CONSTRAINT fk_operation_logs_attraction FOREIGN KEY (attraction_id) REFERENCES attractions (id),
+    INDEX ix_operation_logs_entity (entity_type, entity_ref, occurred_at_utc, id),
+    INDEX ix_operation_logs_attraction (attraction_id, occurred_at_utc, id),
+    INDEX ix_operation_logs_time (occurred_at_utc, id)
+) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8mb4;

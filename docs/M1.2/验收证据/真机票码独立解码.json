@@ -1,0 +1,17 @@
+{
+  "orderNo": "TB-608A1F876F3E40B6865DC25AE196B139",
+  "results": [
+    {
+      "ordinal": 1,
+      "expected": "ET-142A0F7CC69E488189880EDEDD778854",
+      "decoded": "ET-142A0F7CC69E488189880EDEDD778854",
+      "file": "电子票-1.png"
+    },
+    {
+      "ordinal": 2,
+      "expected": "ET-0C5D0BF6DF9D46DC871B9A6A8C4AF740",
+      "decoded": "ET-0C5D0BF6DF9D46DC871B9A6A8C4AF740",
+      "file": "电子票-2.png"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-06",
+  "profile": "demo",
+  "migration": "V9 + R__seed_m21_demo_data",
+  "paidOrder": {
+    "orderNo": "TB-C00BE0A21E4F43D2AD10068EF557D82E",
+    "status": "PAID",
+    "sessionCode": "DEMO-AM-001",
+    "quantity": 2,
+    "unitPriceFen": 8000,
+    "totalPriceFen": 16000,
+    "paymentStatus": "SUCCEEDED",
+    "paymentNo": "PY-B45F514EB9EE419B8750C925AE9C5960",
+    "paymentAmountFen": 16000,
+    "tickets": [
+      {
+        "ticketCode": "ET-91E3F65AC0D34DA297D42CFA8DC137FD",
+        "status": "UNUSED",
+        "ordinal": 1
+      },
+      {
+        "ticketCode": "ET-DAFCBD7D374F4C14A68D720C86EC1ECE",
+        "status": "UNUSED",
+        "ordinal": 2
+      }
+    ]
+  },
+  "originalSessionQuota": {
+    "capacity": 6,
+    "available": 4,
+    "reserved": 0,
+    "sold": 2
+  },
+  "futureSession": {
+    "sessionCode": "M21-YX-AM-001",
+    "adultPriceFen": 9500
+  },
+  "checkers": [
+    {
+      "username": "m21_qinglan_checker",
+      "attractionCodes": [
+        "QINGLAN"
+      ]
+    },
+    {
+      "username": "m21_yunxi_checker",
+      "attractionCodes": [
+        "YUNXI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+/* 全局基础样式：由 App.vue 引入，编译进 app.wxss，所有页面共用。 */
+
+page {
+  background: #f2f4f7;
+  color: #1f2329;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+.page {
+  padding: 24rpx 24rpx 48rpx;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(15, 35, 95, 0.06);
+}
+
+.section-title {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 650;
+}
+
+.section-sub {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8a919c;
+  line-height: 1.5;
+}
+
+.muted {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #526075;
+}
+
+.notice {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.55;
+  color: #864213;
+  word-break: break-all;
+}
+
+.hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: #a0a6b0;
+  text-align: center;
+}
+
+.mono {
+  font-family: 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 86rpx;
+  padding: 0 18rpx;
+  margin-top: 18rpx;
+  border: 1rpx solid #a9b7ca;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  background: #ffffff;
+}
+
+.btn {
+  box-sizing: border-box;
+  margin: 0;
+  border-radius: 14rpx;
+  padding: 21rpx 22rpx;
+  font-size: 28rpx;
+  line-height: 1.35;
+  text-align: center;
+  background: #e8f0ff;
+  color: #154797;
+}
+
+.btn.primary {
+  background: #1f5fd8;
+  color: #ffffff;
+}
+
+.btn.disabled {
+  opacity: 0.55;
+}
+
+.btn.block {
+  display: block;
+}
+
+.mt {
+  margin-top: 18rpx;
+}
+
+.mt-lg {
+  margin-top: 28rpx;
+}
+
+.divider {
+  height: 1rpx;
+  background: #eef1f5;
+  margin: 22rpx 0;
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64rpx 32rpx;
+}
+
+.state-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.state-title.error {
+  color: #d93025;
+}
+
+.state-sub {
+  font-size: 24rpx;
+  color: #8a919c;
+  text-align: center;
+  word-break: break-all;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.state .btn {
+  align-self: stretch;
+  margin-top: 20rpx;
+}
+
+.spinner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 4rpx solid #dbe3ef;
+  border-top-color: #1f5fd8;
+  border-radius: 50%;
+  margin-bottom: 20rpx;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.pill {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: #e8f0ff;
+  color: #1f5fd8;
+}
+
+.pill.warn {
+  background: #ffedce;
+  color: #864213;
+}
+
+.pill.ok {
+  background: #e3f6ea;
+  color: #1c7a45;
+}
+
+.pill.gray {
+  background: #eef1f5;
+  color: #6b7686;
+}

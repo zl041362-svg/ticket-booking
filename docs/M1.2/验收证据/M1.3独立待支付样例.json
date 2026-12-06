@@ -1,0 +1,25 @@
+{
+  "OrderNo": "TB-D28351388D9249F6A77E6221707D91CE",
+  "RequestId": "pay-fixture-6905e74da5",
+  "SessionCode": "M1-FIXTURE-6905E74DA5",
+  "Quantity": 2,
+  "TotalPriceFen": 16000,
+  "PayDeadlineAt": "2026-12-05T18:37:36.270562+08:00",
+  "QuotaBeforeOrder": {
+    "capacity": 6,
+    "available": 6,
+    "reserved": 0,
+    "sold": 0
+  },
+  "QuotaBeforePayment": {
+    "capacity": 6,
+    "available": 4,
+    "reserved": 2,
+    "sold": 0
+  },
+  "ReservationEvent": {
+    "kind": "ORDER_RESERVED",
+    "eventId": 357,
+    "reserved": 2
+  }
+}

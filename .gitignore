@@ -1,0 +1,10 @@
+/草稿/
+/admin-web/dist/
+/server/target/
+node_modules/
+.idea/
+.vscode/
+.env
+.env.*
+*.log
+!/docs/**/*.log

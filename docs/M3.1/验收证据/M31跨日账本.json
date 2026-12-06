@@ -1,0 +1,516 @@
+{
+    "generatedAt":  "2026-12-07T03:03:02.3624624+08:00",
+    "database":  "ticket_booking_m31",
+    "session":  {
+                    "sold":  2,
+                    "endsAt":  "2026-12-21T11:00:00+08:00",
+                    "capacity":  5,
+                    "reserved":  0,
+                    "startsAt":  "2026-12-21T10:00:00+08:00",
+                    "available":  3,
+                    "sessionCode":  "M31-AM-001",
+                    "salesCutoffAt":  "2026-12-21T09:55:00+08:00",
+                    "attractionCode":  "M31A",
+                    "attractionName":  "M3.1 跨日验收景区"
+                },
+    "quotaEvents":  [
+                        {
+                            "sold":  0,
+                            "reason":  "M3.1 跨日验收建场",
+                            "orderNo":  null,
+                            "actorRef":  "account:1",
+                            "capacity":  6,
+                            "reserved":  0,
+                            "available":  6,
+                            "commandId":  null,
+                            "eventKind":  "CREATED",
+                            "occurredAtUtc":  "2026-12-20T15:31:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-20T23:31:00+08:00",
+                            "seq":  1
+                        },
+                        {
+                            "sold":  0,
+                            "reason":  "下单占票",
+                            "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                            "actorRef":  "account:73",
+                            "capacity":  6,
+                            "reserved":  2,
+                            "available":  4,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_RESERVED",
+                            "occurredAtUtc":  "2026-12-20T15:45:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-20T23:45:00+08:00",
+                            "seq":  2
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "模拟支付出票",
+                            "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                            "actorRef":  "account:73",
+                            "capacity":  6,
+                            "reserved":  0,
+                            "available":  4,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_PAID",
+                            "occurredAtUtc":  "2026-12-20T15:45:10.000000Z",
+                            "occurredAtBeijing":  "2026-12-20T23:45:10+08:00",
+                            "seq":  3
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "下单占票",
+                            "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                            "actorRef":  "account:74",
+                            "capacity":  6,
+                            "reserved":  2,
+                            "available":  2,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_RESERVED",
+                            "occurredAtUtc":  "2026-12-20T15:54:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-20T23:54:00+08:00",
+                            "seq":  4
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "M3.1 跨日验收调额",
+                            "orderNo":  null,
+                            "actorRef":  "account:1",
+                            "capacity":  5,
+                            "reserved":  2,
+                            "available":  1,
+                            "commandId":  "m31-adj-2",
+                            "eventKind":  "CAPACITY_ADJUSTED",
+                            "occurredAtUtc":  "2026-12-20T15:58:30.000000Z",
+                            "occurredAtBeijing":  "2026-12-20T23:58:30+08:00",
+                            "seq":  5
+                        },
+                        {
+                            "sold":  4,
+                            "reason":  "模拟支付出票",
+                            "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                            "actorRef":  "account:74",
+                            "capacity":  5,
+                            "reserved":  0,
+                            "available":  1,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_PAID",
+                            "occurredAtUtc":  "2026-12-20T16:08:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-21T00:08:00+08:00",
+                            "seq":  6
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "整单退款回补",
+                            "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                            "actorRef":  "account:73",
+                            "capacity":  5,
+                            "reserved":  0,
+                            "available":  3,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_REFUNDED",
+                            "occurredAtUtc":  "2026-12-21T01:31:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-21T09:31:00+08:00",
+                            "seq":  7
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "下单占票",
+                            "orderNo":  "TB-FDED8C29A3AC4113AAFEDF12F8A1924B",
+                            "actorRef":  "account:75",
+                            "capacity":  5,
+                            "reserved":  1,
+                            "available":  2,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_RESERVED",
+                            "occurredAtUtc":  "2026-12-21T01:54:00.000000Z",
+                            "occurredAtBeijing":  "2026-12-21T09:54:00+08:00",
+                            "seq":  8
+                        },
+                        {
+                            "sold":  2,
+                            "reason":  "PAYMENT_TIMEOUT",
+                            "orderNo":  "TB-FDED8C29A3AC4113AAFEDF12F8A1924B",
+                            "actorRef":  "account:75",
+                            "capacity":  5,
+                            "reserved":  0,
+                            "available":  3,
+                            "commandId":  null,
+                            "eventKind":  "ORDER_CLOSED",
+                            "occurredAtUtc":  "2026-12-21T01:55:01.000000Z",
+                            "occurredAtBeijing":  "2026-12-21T09:55:01+08:00",
+                            "seq":  9
+                        }
+                    ],
+    "orders":  [
+                   {
+                       "status":  "REFUNDED",
+                       "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                       "quantity":  2,
+                       "paymentNo":  "PY-6DC752E378FF45F0A91A93D7B670B1C5",
+                       "closeReason":  null,
+                       "refundTxnNo":  "RF-19531DA4E1054651A1DAB0572A6173A4",
+                       "paidAtBeijing":  "2026-12-20T23:45:10+08:00",
+                       "totalPriceFen":  16000,
+                       "closedAtBeijing":  null,
+                       "refundAmountFen":  16000,
+                       "refundAttemptNo":  1,
+                       "refundRequestNo":  "RA-E479C5DEF648467A86A581A13A1E04DA",
+                       "createdAtBeijing":  "2026-12-20T23:45:00+08:00",
+                       "paymentAmountFen":  16000,
+                       "refundTicketCount":  2,
+                       "refundedAtBeijing":  "2026-12-21T09:31:00+08:00",
+                       "refundTxnAtBeijing":  "2026-12-21T09:31:00+08:00",
+                       "refundRequestStatus":  "SUCCEEDED",
+                       "payDeadlineAtBeijing":  "2026-12-21T00:00:00+08:00"
+                   },
+                   {
+                       "status":  "PAID",
+                       "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                       "quantity":  2,
+                       "paymentNo":  "PY-F83C6FECE20448A297BFE46AF9CE9DAA",
+                       "closeReason":  null,
+                       "refundTxnNo":  null,
+                       "paidAtBeijing":  "2026-12-21T00:08:00+08:00",
+                       "totalPriceFen":  10000,
+                       "closedAtBeijing":  null,
+                       "refundAmountFen":  null,
+                       "refundAttemptNo":  null,
+                       "refundRequestNo":  null,
+                       "createdAtBeijing":  "2026-12-20T23:54:00+08:00",
+                       "paymentAmountFen":  10000,
+                       "refundTicketCount":  null,
+                       "refundedAtBeijing":  null,
+                       "refundTxnAtBeijing":  null,
+                       "refundRequestStatus":  null,
+                       "payDeadlineAtBeijing":  "2026-12-21T00:09:00+08:00"
+                   },
+                   {
+                       "status":  "CLOSED",
+                       "orderNo":  "TB-FDED8C29A3AC4113AAFEDF12F8A1924B",
+                       "quantity":  1,
+                       "paymentNo":  null,
+                       "closeReason":  "PAYMENT_TIMEOUT",
+                       "refundTxnNo":  null,
+                       "paidAtBeijing":  null,
+                       "totalPriceFen":  8000,
+                       "closedAtBeijing":  "2026-12-21T09:55:01+08:00",
+                       "refundAmountFen":  null,
+                       "refundAttemptNo":  null,
+                       "refundRequestNo":  null,
+                       "createdAtBeijing":  "2026-12-21T09:54:00+08:00",
+                       "paymentAmountFen":  null,
+                       "refundTicketCount":  null,
+                       "refundedAtBeijing":  null,
+                       "refundTxnAtBeijing":  null,
+                       "refundRequestStatus":  null,
+                       "payDeadlineAtBeijing":  "2026-12-21T09:55:00+08:00"
+                   }
+               ],
+    "tickets":  [
+                    {
+                        "events":  [
+                                       {
+                                           "eventKind":  "ISSUED",
+                                           "occurredAtBeijing":  "2026-12-20T23:45:10+08:00"
+                                       },
+                                       {
+                                           "eventKind":  "VOIDED",
+                                           "occurredAtBeijing":  "2026-12-21T09:31:00+08:00"
+                                       }
+                                   ],
+                        "status":  "VOID",
+                        "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                        "ordinal":  1,
+                        "requestId":  null,
+                        "usedCount":  null,
+                        "ticketCode":  "ET-E1286D15C64841D2BEA2530A2ADD2A96",
+                        "ticketCount":  null,
+                        "redemptionNo":  null,
+                        "issuedAtBeijing":  "2026-12-20T23:45:10+08:00",
+                        "recordedAtBeijing":  null,
+                        "redeemedAtBeijing":  null
+                    },
+                    {
+                        "events":  [
+                                       {
+                                           "eventKind":  "ISSUED",
+                                           "occurredAtBeijing":  "2026-12-20T23:45:10+08:00"
+                                       },
+                                       {
+                                           "eventKind":  "VOIDED",
+                                           "occurredAtBeijing":  "2026-12-21T09:31:00+08:00"
+                                       }
+                                   ],
+                        "status":  "VOID",
+                        "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                        "ordinal":  2,
+                        "requestId":  null,
+                        "usedCount":  null,
+                        "ticketCode":  "ET-242AB4A7AF9B4405B67E1DDCA726723C",
+                        "ticketCount":  null,
+                        "redemptionNo":  null,
+                        "issuedAtBeijing":  "2026-12-20T23:45:10+08:00",
+                        "recordedAtBeijing":  null,
+                        "redeemedAtBeijing":  null
+                    },
+                    {
+                        "events":  [
+                                       {
+                                           "eventKind":  "ISSUED",
+                                           "occurredAtBeijing":  "2026-12-21T00:08:00+08:00"
+                                       },
+                                       {
+                                           "eventKind":  "REDEEMED",
+                                           "occurredAtBeijing":  "2026-12-21T10:00:00+08:00"
+                                       }
+                                   ],
+                        "status":  "USED",
+                        "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                        "ordinal":  1,
+                        "requestId":  "m31-v-b1-a",
+                        "usedCount":  1,
+                        "ticketCode":  "ET-E9A328EB643647A694187051E06B4F4D",
+                        "ticketCount":  2,
+                        "redemptionNo":  "RD-C983ABC357E64004B5F53E57A487DF88",
+                        "issuedAtBeijing":  "2026-12-21T00:08:00+08:00",
+                        "recordedAtBeijing":  "2026-12-07T03:02:59+08:00",
+                        "redeemedAtBeijing":  "2026-12-21T10:00:00+08:00"
+                    },
+                    {
+                        "events":  [
+                                       {
+                                           "eventKind":  "ISSUED",
+                                           "occurredAtBeijing":  "2026-12-21T00:08:00+08:00"
+                                       }
+                                   ],
+                        "status":  "UNUSED",
+                        "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                        "ordinal":  2,
+                        "requestId":  null,
+                        "usedCount":  null,
+                        "ticketCode":  "ET-3676CA82CD074623B4B7475798568AAC",
+                        "ticketCount":  null,
+                        "redemptionNo":  null,
+                        "issuedAtBeijing":  "2026-12-21T00:08:00+08:00",
+                        "recordedAtBeijing":  null,
+                        "redeemedAtBeijing":  null
+                    }
+                ],
+    "redemptions":  [
+                        {
+                            "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                            "requestId":  "m31-v-b1-a",
+                            "usedCount":  1,
+                            "ticketCode":  "ET-E9A328EB643647A694187051E06B4F4D",
+                            "ticketCount":  2,
+                            "redemptionNo":  "RD-C983ABC357E64004B5F53E57A487DF88",
+                            "attractionCode":  "M31A",
+                            "checkerUsername":  "checker_m31",
+                            "recordedAtBeijing":  "2026-12-07T03:02:59+08:00",
+                            "redeemedAtBeijing":  "2026-12-21T10:00:00+08:00"
+                        }
+                    ],
+    "orderStateTransitions":  [
+                                  {
+                                      "seqNo":  1,
+                                      "reason":  null,
+                                      "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                                      "actorRef":  "account:73",
+                                      "toStatus":  "PENDING_PAYMENT",
+                                      "eventKind":  "ORDER_CREATED",
+                                      "requestId":  "m31-a-order",
+                                      "sourceRef":  null,
+                                      "fromStatus":  null,
+                                      "occurredAtUtc":  "2026-12-20T15:45:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-20T23:45:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:57+08:00"
+                                  },
+                                  {
+                                      "seqNo":  2,
+                                      "reason":  null,
+                                      "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                                      "actorRef":  "account:73",
+                                      "toStatus":  "PAID",
+                                      "eventKind":  "PAYMENT_SUCCEEDED",
+                                      "requestId":  "m31-a-pay",
+                                      "sourceRef":  null,
+                                      "fromStatus":  "PENDING_PAYMENT",
+                                      "occurredAtUtc":  "2026-12-20T15:45:10.000000Z",
+                                      "occurredAtBeijing":  "2026-12-20T23:45:10+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:57+08:00"
+                                  },
+                                  {
+                                      "seqNo":  3,
+                                      "reason":  null,
+                                      "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                                      "actorRef":  "account:73",
+                                      "toStatus":  "REFUND_REVIEWING",
+                                      "eventKind":  "REFUND_REVIEW_STARTED",
+                                      "requestId":  "m31-a-apply",
+                                      "sourceRef":  "RA-E479C5DEF648467A86A581A13A1E04DA",
+                                      "fromStatus":  "PAID",
+                                      "occurredAtUtc":  "2026-12-21T01:30:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T09:30:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  4,
+                                      "reason":  null,
+                                      "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                                      "actorRef":  "account:1",
+                                      "toStatus":  "REFUNDING",
+                                      "eventKind":  "REFUND_APPROVED",
+                                      "requestId":  "m31-a-approve",
+                                      "sourceRef":  "RA-E479C5DEF648467A86A581A13A1E04DA",
+                                      "fromStatus":  "REFUND_REVIEWING",
+                                      "occurredAtUtc":  "2026-12-21T01:30:30.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T09:30:30+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  5,
+                                      "reason":  null,
+                                      "orderNo":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E",
+                                      "actorRef":  "system:refund-scan",
+                                      "toStatus":  "REFUNDED",
+                                      "eventKind":  "REFUND_SUCCEEDED",
+                                      "requestId":  null,
+                                      "sourceRef":  "RA-E479C5DEF648467A86A581A13A1E04DA",
+                                      "fromStatus":  "REFUNDING",
+                                      "occurredAtUtc":  "2026-12-21T01:31:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T09:31:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  1,
+                                      "reason":  null,
+                                      "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                                      "actorRef":  "account:74",
+                                      "toStatus":  "PENDING_PAYMENT",
+                                      "eventKind":  "ORDER_CREATED",
+                                      "requestId":  "m31-b-order",
+                                      "sourceRef":  null,
+                                      "fromStatus":  null,
+                                      "occurredAtUtc":  "2026-12-20T15:54:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-20T23:54:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  2,
+                                      "reason":  null,
+                                      "orderNo":  "TB-CAD2CC74E668444F8F0AF605627942C4",
+                                      "actorRef":  "account:74",
+                                      "toStatus":  "PAID",
+                                      "eventKind":  "PAYMENT_SUCCEEDED",
+                                      "requestId":  "m31-b-pay",
+                                      "sourceRef":  null,
+                                      "fromStatus":  "PENDING_PAYMENT",
+                                      "occurredAtUtc":  "2026-12-20T16:08:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T00:08:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  1,
+                                      "reason":  null,
+                                      "orderNo":  "TB-FDED8C29A3AC4113AAFEDF12F8A1924B",
+                                      "actorRef":  "account:75",
+                                      "toStatus":  "PENDING_PAYMENT",
+                                      "eventKind":  "ORDER_CREATED",
+                                      "requestId":  "m31-c-order",
+                                      "sourceRef":  null,
+                                      "fromStatus":  null,
+                                      "occurredAtUtc":  "2026-12-21T01:54:00.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T09:54:00+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  },
+                                  {
+                                      "seqNo":  2,
+                                      "reason":  "PAYMENT_TIMEOUT",
+                                      "orderNo":  "TB-FDED8C29A3AC4113AAFEDF12F8A1924B",
+                                      "actorRef":  "system:close-scan",
+                                      "toStatus":  "CLOSED",
+                                      "eventKind":  "ORDER_TIMEOUT_CLOSED",
+                                      "requestId":  null,
+                                      "sourceRef":  null,
+                                      "fromStatus":  "PENDING_PAYMENT",
+                                      "occurredAtUtc":  "2026-12-21T01:55:01.000000Z",
+                                      "occurredAtBeijing":  "2026-12-21T09:55:01+08:00",
+                                      "recordedAtBeijing":  "2026-12-07T03:02:58+08:00"
+                                  }
+                              ],
+    "summaries":  {
+                      "transactionDays":  [
+                                              {
+                                                  "issued":  2,
+                                                  "orders":  2,
+                                                  "paidFen":  16000,
+                                                  "payments":  1,
+                                                  "refundFen":  0,
+                                                  "windowUtc":  "[2026-12-19 16:00:00, 2026-12-20 16:00:00)",
+                                                  "redemptions":  0,
+                                                  "businessDate":  "2026-12-20",
+                                                  "refundTickets":  0,
+                                                  "netFen":  16000
+                                              },
+                                              {
+                                                  "issued":  2,
+                                                  "orders":  1,
+                                                  "paidFen":  10000,
+                                                  "payments":  1,
+                                                  "refundFen":  16000,
+                                                  "windowUtc":  "[2026-12-20 16:00:00, 2026-12-21 16:00:00)",
+                                                  "redemptions":  1,
+                                                  "businessDate":  "2026-12-21",
+                                                  "refundTickets":  2,
+                                                  "netFen":  -6000
+                                              }
+                                          ],
+                      "playDay":  {
+                                      "sold":  2,
+                                      "issued":  4,
+                                      "paidFen":  26000,
+                                      "capacity":  5,
+                                      "playDate":  "2026-12-21",
+                                      "reserved":  0,
+                                      "available":  3,
+                                      "refundFen":  16000,
+                                      "asOfBeijing":  "2026-12-22 00:00:00",
+                                      "redemptions":  1,
+                                      "expiredUnused":  1,
+                                      "voidedTickets":  2,
+                                      "netFen":  10000
+                                  },
+                      "asOf":  [
+                                   {
+                                       "sold":  2,
+                                       "label":  "D1 end",
+                                       "issued":  2,
+                                       "voided":  0,
+                                       "capacity":  5,
+                                       "redeemed":  0,
+                                       "reserved":  2,
+                                       "available":  1,
+                                       "orderCount":  2,
+                                       "expiredUnused":  0,
+                                       "orderStatuses":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E:PAID,TB-CAD2CC74E668444F8F0AF605627942C4:PENDING_PAYMENT",
+                                       "cutoffExclusive":  "2026-12-21T00:00:00+08:00",
+                                       "unused":  2
+                                   },
+                                   {
+                                       "sold":  2,
+                                       "label":  "D2 end",
+                                       "issued":  4,
+                                       "voided":  2,
+                                       "capacity":  5,
+                                       "redeemed":  1,
+                                       "reserved":  0,
+                                       "available":  3,
+                                       "orderCount":  3,
+                                       "expiredUnused":  1,
+                                       "orderStatuses":  "TB-D428CE3D0A4B4E02AE68DE9439CE836E:REFUNDED,TB-CAD2CC74E668444F8F0AF605627942C4:PAID,TB-FDED8C29A3AC4113AAFEDF12F8A1924B:CLOSED",
+                                       "cutoffExclusive":  "2026-12-22T00:00:00+08:00",
+                                       "unused":  1
+                                   }
+                               ]
+                  }
+}

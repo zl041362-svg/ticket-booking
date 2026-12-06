@@ -1,0 +1,47 @@
+{
+  "OrderNo": "TB-6B43C800174640F8AB7D953C367EB99E",
+  "SessionCode": "M1-FIXTURE-DF777CDCE0",
+  "PaymentRequestId": "m12-fixture-3b655a05bba4456fb19ca72b701068e4",
+  "Payment": {
+    "paymentNo": "PY-B6BD053905C74A8594C28B18721FFB99",
+    "status": "SUCCEEDED",
+    "amountFen": 16000,
+    "paidAt": "2026-12-05T18:09:31.644149+08:00"
+  },
+  "Tickets": [
+    {
+      "ticketCode": "ET-A040A3FB2FFE43169AF0B8B0B43A932D",
+      "status": "UNUSED",
+      "attractionName": "模拟支付验收景点",
+      "startsAt": "2026-12-07T18:09:28.484187+08:00",
+      "endsAt": "2026-12-07T20:09:28.484187+08:00",
+      "ordinal": 1
+    },
+    {
+      "ticketCode": "ET-82F4BA10C8EF4BB29F806A56AB506308",
+      "status": "UNUSED",
+      "attractionName": "模拟支付验收景点",
+      "startsAt": "2026-12-07T18:09:28.484187+08:00",
+      "endsAt": "2026-12-07T20:09:28.484187+08:00",
+      "ordinal": 2
+    }
+  ],
+  "QuotaBeforePayment": {
+    "capacity": 6,
+    "available": 4,
+    "reserved": 2,
+    "sold": 0
+  },
+  "QuotaAfterPayment": {
+    "capacity": 6,
+    "available": 4,
+    "reserved": 0,
+    "sold": 2
+  },
+  "VerifiedCounts": {
+    "tickets": 2,
+    "payments": 1,
+    "issuanceEvents": 2,
+    "paidQuotaEvents": 1
+  }
+}

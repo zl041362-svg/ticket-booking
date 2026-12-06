@@ -1,0 +1,63 @@
+{
+  "pages": [
+    {
+      "path": "pages/attractions/attractions",
+      "style": {
+        "navigationBarTitleText": "景点门票",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    },
+    {
+      "path": "pages/attraction/attraction",
+      "style": {
+        "navigationBarTitleText": "景点详情",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    },
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "场次票额",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    },
+    {
+      "path": "pages/order/order",
+      "style": {
+        "navigationBarTitleText": "订单与支付",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    },
+    {
+      "path": "pages/tickets/tickets",
+      "style": {
+        "navigationBarTitleText": "电子票",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    },
+    {
+      "path": "pages/ticket/ticket",
+      "style": {
+        "navigationBarTitleText": "入园二维码",
+        "backgroundTextStyle": "dark",
+        "backgroundColor": "#f2f4f7"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "景点门票",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f2f4f7"
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "ownStatus": 200,
+    "grant": [
+      "QINGLAN"
+    ],
+    "adminStatus": 403,
+    "credentialFile": "C:\\Users\\lz\\AppData\\Local\\TicketBooking\\m21_qinglan_checker.xml",
+    "createdStatus": 201,
+    "otherStatus": 403,
+    "username": "m21_qinglan_checker",
+    "pass": true
+  },
+  {
+    "ownStatus": 200,
+    "grant": [
+      "YUNXI"
+    ],
+    "adminStatus": 403,
+    "credentialFile": "C:\\Users\\lz\\AppData\\Local\\TicketBooking\\m21_yunxi_checker.xml",
+    "createdStatus": 201,
+    "otherStatus": 403,
+    "username": "m21_yunxi_checker",
+    "pass": true
+  }
+]

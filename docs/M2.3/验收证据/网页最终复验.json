@@ -1,0 +1,60 @@
+{
+  "orderNo": "TB-CC4BFB55E1044356AC4F9FF19BFAAE27",
+  "sessionCode": "M23-5E6594CBA9",
+  "rejections": [
+    {
+      "image": "无二维码对照.png",
+      "message": "未识别到二维码。请确认二维码完整、清晰且未被遮挡后重试。",
+      "previewSent": false
+    },
+    {
+      "image": "两张票码同图.png",
+      "message": "检测到 2 个二维码，请重选只包含一张电子票二维码的图片。",
+      "previewSent": false
+    },
+    {
+      "image": "同票码出现两次.png",
+      "message": "检测到 2 个二维码，请重选只包含一张电子票二维码的图片。",
+      "previewSent": false
+    }
+  ],
+  "errors": [],
+  "first": {
+    "redemptionNo": "RD-33CACACF4B194CEABD5D9AD8B611AABA",
+    "requestId": "m23-rd-5fb547089763",
+    "ticketCode": "ET-6FE5B89E4ED34AE99429AE9E4950118B",
+    "orderNo": "TB-CC4BFB55E1044356AC4F9FF19BFAAE27",
+    "attractionCode": "M23-5E6594CBA9",
+    "checkerUsername": "m23c5e6594cba9",
+    "redeemedAt": "2026-12-07T01:09:19.043044+08:00",
+    "usedCount": 1,
+    "ticketCount": 2,
+    "replayed": false
+  },
+  "firstHttp": 201,
+  "recovered": {
+    "redemptionNo": "RD-33CACACF4B194CEABD5D9AD8B611AABA",
+    "requestId": "m23-rd-5fb547089763",
+    "ticketCode": "ET-6FE5B89E4ED34AE99429AE9E4950118B",
+    "orderNo": "TB-CC4BFB55E1044356AC4F9FF19BFAAE27",
+    "attractionCode": "M23-5E6594CBA9",
+    "checkerUsername": "m23c5e6594cba9",
+    "redeemedAt": "2026-12-07T01:09:19.043044+08:00",
+    "usedCount": 1,
+    "ticketCount": 2,
+    "replayed": true
+  },
+  "second": {
+    "redemptionNo": "RD-D9CA4025DB4F41558286EF0493DEEA72",
+    "requestId": "m23-rd-19005cfa4e4f",
+    "ticketCode": "ET-AE83F42B348B4E6D859C6AAC83C235A4",
+    "orderNo": "TB-CC4BFB55E1044356AC4F9FF19BFAAE27",
+    "attractionCode": "M23-5E6594CBA9",
+    "checkerUsername": "m23c5e6594cba9",
+    "redeemedAt": "2026-12-07T01:09:19.294093+08:00",
+    "usedCount": 2,
+    "ticketCount": 2,
+    "replayed": false
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,32 @@
+{
+  "flywayVersion": "12",
+  "order": {
+    "quota": {
+      "sold": 2,
+      "capacity": 6,
+      "reserved": 0,
+      "available": 4
+    },
+    "orderNo": "TB-C00BE0A21E4F43D2AD10068EF557D82E",
+    "quantity": 2,
+    "usedCount": 0,
+    "voidCount": 0,
+    "policyCode": "FULL_REFUND_BEFORE_START",
+    "refundRule": "场次开始前且整单未核销，可申请整单退票",
+    "orderStatus": "PAID",
+    "sessionCode": "DEMO-AM-001",
+    "ticketCount": 2,
+    "unusedCount": 2,
+    "paymentCount": 1,
+    "unitPriceFen": 8000,
+    "paidAmountFen": 16000,
+    "totalPriceFen": 16000,
+    "voidEventCount": 0,
+    "refundAmountFen": null,
+    "refundQuotaEventId": null,
+    "refundRequestCount": 0,
+    "refundTransactionId": null,
+    "refundQuotaEventCount": 0,
+    "refundTransactionCount": 0
+  }
+}

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest" time="12.977" tests="1" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="C:\Users\lz\Desktop\demo\ticket-booking\server\..\草稿\server-build\test-classes;C:\Users\lz\Desktop\demo\ticket-booking\server\..\草稿\server-build\classes;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-web\3.5.16\spring-boot-starter-web-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter\3.5.16\spring-boot-starter-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot\3.5.16\spring-boot-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-autoconfigure\3.5.16\spring-boot-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-logging\3.5.16\spring-boot-starter-logging-3.5.16.jar;C:\AboutPATH\maven-repo\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;C:\AboutPATH\maven-repo\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;C:\AboutPATH\maven-repo\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\AboutPATH\maven-repo\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\AboutPATH\maven-repo\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\AboutPATH\maven-repo\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\AboutPATH\maven-repo\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-json\3.5.16\spring-boot-starter-json-3.5.16.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.21.4\jackson-datatype-jdk8-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.4\jackson-datatype-jsr310-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\module\jackson-module-parameter-names\2.21.4\jackson-module-parameter-names-2.21.4.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-tomcat\3.5.16\spring-boot-starter-tomcat-3.5.16.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-core\10.1.55\tomcat-embed-core-10.1.55.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-el\10.1.55\tomcat-embed-el-10.1.55.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.55\tomcat-embed-websocket-10.1.55.jar;C:\AboutPATH\maven-repo\org\springframework\spring-web\6.2.19\spring-web-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-beans\6.2.19\spring-beans-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-webmvc\6.2.19\spring-webmvc-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-aop\6.2.19\spring-aop-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-context\6.2.19\spring-context-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-expression\6.2.19\spring-expression-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-jdbc\3.5.16\spring-boot-starter-jdbc-3.5.16.jar;C:\AboutPATH\maven-repo\com\zaxxer\HikariCP\6.3.3\HikariCP-6.3.3.jar;C:\AboutPATH\maven-repo\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\AboutPATH\maven-repo\org\springframework\spring-jdbc\6.2.19\spring-jdbc-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-tx\6.2.19\spring-tx-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-actuator\3.5.16\spring-boot-starter-actuator-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-actuator-autoconfigure\3.5.16\spring-boot-actuator-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-actuator\3.5.16\spring-boot-actuator-3.5.16.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-observation\1.15.12\micrometer-observation-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-commons\1.15.12\micrometer-commons-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-jakarta9\1.15.12\micrometer-jakarta9-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-core\1.15.12\micrometer-core-1.15.12.jar;C:\AboutPATH\maven-repo\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;C:\AboutPATH\maven-repo\org\latencyutils\LatencyUtils\2.0.3\LatencyUtils-2.0.3.jar;C:\AboutPATH\maven-repo\org\flywaydb\flyway-mysql\11.20.3\flyway-mysql-11.20.3.jar;C:\AboutPATH\maven-repo\org\flywaydb\flyway-core\11.20.3\flyway-core-11.20.3.jar;C:\AboutPATH\maven-repo\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-test\3.5.16\spring-boot-starter-test-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-test\3.5.16\spring-boot-test-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-test-autoconfigure\3.5.16\spring-boot-test-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\AboutPATH\maven-repo\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\AboutPATH\maven-repo\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\AboutPATH\maven-repo\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;C:\AboutPATH\maven-repo\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;C:\AboutPATH\maven-repo\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\AboutPATH\maven-repo\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\AboutPATH\maven-repo\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;C:\AboutPATH\maven-repo\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\AboutPATH\maven-repo\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter\5.12.2\junit-jupiter-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;C:\AboutPATH\maven-repo\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\AboutPATH\maven-repo\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;C:\AboutPATH\maven-repo\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-params\5.12.2\junit-jupiter-params-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;C:\AboutPATH\maven-repo\org\mockito\mockito-core\5.17.0\mockito-core-5.17.0.jar;C:\AboutPATH\maven-repo\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;C:\AboutPATH\maven-repo\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\AboutPATH\maven-repo\org\mockito\mockito-junit-jupiter\5.17.0\mockito-junit-jupiter-5.17.0.jar;C:\AboutPATH\maven-repo\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\AboutPATH\maven-repo\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\AboutPATH\maven-repo\org\springframework\spring-core\6.2.19\spring-core-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-jcl\6.2.19\spring-jcl-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-test\6.2.19\spring-test-6.2.19.jar;C:\AboutPATH\maven-repo\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="APPLICATION_NAME" value="ticket-booking"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\AboutPATH\jdk-17\bin"/>
+    <property name="sun.java.command" value="C:\Users\lz\AppData\Local\Temp\surefire17899673187159918191\surefirebooter-20261207030241325_3.jar C:\Users\lz\AppData\Local\Temp\surefire17899673187159918191 2026-12-07T03-02-41_088-jvmRun1 surefire-20261207030241325_1tmp surefire_0-20261207030241325_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="M31CrossDayAcceptanceTest,M31ControlledRollbackTest"/>
+    <property name="surefire.test.class.path" value="C:\Users\lz\Desktop\demo\ticket-booking\server\..\草稿\server-build\test-classes;C:\Users\lz\Desktop\demo\ticket-booking\server\..\草稿\server-build\classes;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-web\3.5.16\spring-boot-starter-web-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter\3.5.16\spring-boot-starter-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot\3.5.16\spring-boot-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-autoconfigure\3.5.16\spring-boot-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-logging\3.5.16\spring-boot-starter-logging-3.5.16.jar;C:\AboutPATH\maven-repo\ch\qos\logback\logback-classic\1.5.34\logback-classic-1.5.34.jar;C:\AboutPATH\maven-repo\ch\qos\logback\logback-core\1.5.34\logback-core-1.5.34.jar;C:\AboutPATH\maven-repo\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\AboutPATH\maven-repo\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\AboutPATH\maven-repo\org\slf4j\jul-to-slf4j\2.0.18\jul-to-slf4j-2.0.18.jar;C:\AboutPATH\maven-repo\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\AboutPATH\maven-repo\org\yaml\snakeyaml\2.4\snakeyaml-2.4.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-json\3.5.16\spring-boot-starter-json-3.5.16.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-databind\2.21.4\jackson-databind-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\core\jackson-core\2.21.4\jackson-core-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.21.4\jackson-datatype-jdk8-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.21.4\jackson-datatype-jsr310-2.21.4.jar;C:\AboutPATH\maven-repo\com\fasterxml\jackson\module\jackson-module-parameter-names\2.21.4\jackson-module-parameter-names-2.21.4.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-tomcat\3.5.16\spring-boot-starter-tomcat-3.5.16.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-core\10.1.55\tomcat-embed-core-10.1.55.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-el\10.1.55\tomcat-embed-el-10.1.55.jar;C:\AboutPATH\maven-repo\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.55\tomcat-embed-websocket-10.1.55.jar;C:\AboutPATH\maven-repo\org\springframework\spring-web\6.2.19\spring-web-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-beans\6.2.19\spring-beans-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-webmvc\6.2.19\spring-webmvc-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-aop\6.2.19\spring-aop-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-context\6.2.19\spring-context-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-expression\6.2.19\spring-expression-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-jdbc\3.5.16\spring-boot-starter-jdbc-3.5.16.jar;C:\AboutPATH\maven-repo\com\zaxxer\HikariCP\6.3.3\HikariCP-6.3.3.jar;C:\AboutPATH\maven-repo\org\slf4j\slf4j-api\2.0.18\slf4j-api-2.0.18.jar;C:\AboutPATH\maven-repo\org\springframework\spring-jdbc\6.2.19\spring-jdbc-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-tx\6.2.19\spring-tx-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-actuator\3.5.16\spring-boot-starter-actuator-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-actuator-autoconfigure\3.5.16\spring-boot-actuator-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-actuator\3.5.16\spring-boot-actuator-3.5.16.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-observation\1.15.12\micrometer-observation-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-commons\1.15.12\micrometer-commons-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-jakarta9\1.15.12\micrometer-jakarta9-1.15.12.jar;C:\AboutPATH\maven-repo\io\micrometer\micrometer-core\1.15.12\micrometer-core-1.15.12.jar;C:\AboutPATH\maven-repo\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;C:\AboutPATH\maven-repo\org\latencyutils\LatencyUtils\2.0.3\LatencyUtils-2.0.3.jar;C:\AboutPATH\maven-repo\org\flywaydb\flyway-mysql\11.20.3\flyway-mysql-11.20.3.jar;C:\AboutPATH\maven-repo\org\flywaydb\flyway-core\11.20.3\flyway-core-11.20.3.jar;C:\AboutPATH\maven-repo\com\mysql\mysql-connector-j\9.7.0\mysql-connector-j-9.7.0.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-starter-test\3.5.16\spring-boot-starter-test-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-test\3.5.16\spring-boot-test-3.5.16.jar;C:\AboutPATH\maven-repo\org\springframework\boot\spring-boot-test-autoconfigure\3.5.16\spring-boot-test-autoconfigure-3.5.16.jar;C:\AboutPATH\maven-repo\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\AboutPATH\maven-repo\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\AboutPATH\maven-repo\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\AboutPATH\maven-repo\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;C:\AboutPATH\maven-repo\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;C:\AboutPATH\maven-repo\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\AboutPATH\maven-repo\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\AboutPATH\maven-repo\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;C:\AboutPATH\maven-repo\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\AboutPATH\maven-repo\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter\5.12.2\junit-jupiter-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-api\5.12.2\junit-jupiter-api-5.12.2.jar;C:\AboutPATH\maven-repo\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\AboutPATH\maven-repo\org\junit\platform\junit-platform-commons\1.12.2\junit-platform-commons-1.12.2.jar;C:\AboutPATH\maven-repo\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-params\5.12.2\junit-jupiter-params-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\jupiter\junit-jupiter-engine\5.12.2\junit-jupiter-engine-5.12.2.jar;C:\AboutPATH\maven-repo\org\junit\platform\junit-platform-engine\1.12.2\junit-platform-engine-1.12.2.jar;C:\AboutPATH\maven-repo\org\mockito\mockito-core\5.17.0\mockito-core-5.17.0.jar;C:\AboutPATH\maven-repo\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar;C:\AboutPATH\maven-repo\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\AboutPATH\maven-repo\org\mockito\mockito-junit-jupiter\5.17.0\mockito-junit-jupiter-5.17.0.jar;C:\AboutPATH\maven-repo\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\AboutPATH\maven-repo\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\AboutPATH\maven-repo\org\springframework\spring-core\6.2.19\spring-core-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-jcl\6.2.19\spring-jcl-6.2.19.jar;C:\AboutPATH\maven-repo\org\springframework\spring-test\6.2.19\spring-test-6.2.19.jar;C:\AboutPATH\maven-repo\org\xmlunit\xmlunit-core\2.10.4\xmlunit-core-2.10.4.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\lz"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\AboutPATH\jdk-17"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\lz\Desktop\demo\ticket-booking\server"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="GBK"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\lz\AppData\Local\Temp\surefire17899673187159918191\surefirebooter-20261207030241325_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2"/>
+    <property name="user.name" value="lz"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="GBK"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.21.1+2"/>
+    <property name="localRepository" value="C:\AboutPATH\maven-repo"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\lz\AppData\Local\Temp\"/>
+    <property name="com.zaxxer.hikari.pool_number" value="1"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="C:\Users\lz\Desktop\demo\ticket-booking\server"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="24040"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="GBK"/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\AboutPATH\jdk-17\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\AboutPATH\jdk-17\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\nodejs\;C:\AboutPATH\jdk-26\bin;C:\AboutPATH\Git\cmd;D:\App\微信web开发者工具;C:\AboutPATH\Python314;C:\AboutPATH\Python314\Scripts;C:\AboutPATH\node_global;C:\Users\lz\AppData\Local\Microsoft\WindowsApps;D:\App\Deepseek harness\resources\runtime\cli\bin;C:\AboutPATH\apache-maven-3.9.15\bin;D:\IntelliJ IDEA 2026.1\bin;D:\PyCharm 2026.1.2\bin;C:\Users\lz\AppData\Local\TicketBooking\mysql84\mysql-8.4.13-winx64\bin;C:\Users\lz\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\lz\AppData\Local\Programs\OfficeCLI;C:\Users\lz\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin;C:\AboutPATH\java-tools;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.21.1+2"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="maven.repo.local" value="C:/AboutPATH/maven-repo"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[ticket-booking] "/>
+  </properties>
+  <testcase name="injectedRollbackLeavesZeroEffectiveIncrementAndCanResume" classname="cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest" time="1.578">
+    <system-out><![CDATA[03:02:42.384 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest]: M31ControlledRollbackTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+03:02:42.675 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration cn.edu.sunshine.ticketbooking.TicketBookingApplication for test class cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-07T03:02:43.371+08:00  INFO 24040 --- [ticket-booking] [           main] c.e.s.t.order.M31ControlledRollbackTest  : Starting M31ControlledRollbackTest using Java 17.0.21.1 with PID 24040 (started by lz in C:\Users\lz\Desktop\demo\ticket-booking\server)
+2026-12-07T03:02:43.376+08:00  INFO 24040 --- [ticket-booking] [           main] c.e.s.t.order.M31ControlledRollbackTest  : The following 1 profile is active: "local"
+2026-12-07T03:02:48.476+08:00  INFO 24040 --- [ticket-booking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T03:02:49.377+08:00  INFO 24040 --- [ticket-booking] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@41ddec69
+2026-12-07T03:02:49.380+08:00  INFO 24040 --- [ticket-booking] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T03:02:49.445+08:00  INFO 24040 --- [ticket-booking] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:3306/ticket_booking_m31 (MySQL 8.4)
+2026-12-07T03:02:49.963+08:00  INFO 24040 --- [ticket-booking] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 20 migrations (execution time 00:00.200s)
+2026-12-07T03:02:50.007+08:00  INFO 24040 --- [ticket-booking] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `ticket_booking_m31`: 15
+2026-12-07T03:02:50.023+08:00  INFO 24040 --- [ticket-booking] [           main] o.f.core.internal.command.DbMigrate      : Schema `ticket_booking_m31` is up to date. No migration necessary.
+2026-12-07T03:02:50.609+08:00  WARN 24040 --- [ticket-booking] [           main] c.e.s.t.order.RefundInjection            : 退款失败注入已开启：ROLLBACK_AFTER_TICKETS（仅限测试环境）
+2026-12-07T03:02:52.549+08:00  INFO 24040 --- [ticket-booking] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-07T03:02:52.550+08:00  INFO 24040 --- [ticket-booking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-07T03:02:52.567+08:00  INFO 24040 --- [ticket-booking] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-07T03:02:52.592+08:00  INFO 24040 --- [ticket-booking] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 41 ms
+2026-12-07T03:02:52.783+08:00  INFO 24040 --- [ticket-booking] [           main] c.e.s.t.order.M31ControlledRollbackTest  : Started M31ControlledRollbackTest in 9.91 seconds (process running for 11.26)
+2026-12-07T03:02:55.038+08:00  WARN 24040 --- [ticket-booking] [           main] c.e.s.t.order.RefundInjection            : 退款 RA-C23AF0B39D8E40D8848C9E73B6D9A1AF 命中一次性回滚注入 ROLLBACK_AFTER_TICKETS
+2026-12-07T03:02:55.042+08:00  WARN 24040 --- [ticket-booking] [           main] c.e.s.t.order.RefundRecoveryScanner      : 退款申请 36 执行失败，订单保持 REFUNDING 等待下次扫描
+
+cn.edu.sunshine.ticketbooking.order.RefundInjection$InjectedRollback: 注入回滚：ROLLBACK_AFTER_TICKETS
+	at cn.edu.sunshine.ticketbooking.order.RefundInjection.failOnce(RefundInjection.java:91) ~[classes/:na]
+	at cn.edu.sunshine.ticketbooking.order.RefundInjection.afterTickets(RefundInjection.java:77) ~[classes/:na]
+	at cn.edu.sunshine.ticketbooking.order.RefundExecutionService.execute(RefundExecutionService.java:93) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:360) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:380) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.2.19.jar:6.2.19]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:728) ~[spring-aop-6.2.19.jar:6.2.19]
+	at cn.edu.sunshine.ticketbooking.order.RefundExecutionService$$SpringCGLIB$$0.execute(<generated>) ~[classes/:na]
+	at cn.edu.sunshine.ticketbooking.order.RefundRecoveryScanner.scanOnce(RefundRecoveryScanner.java:53) ~[classes/:na]
+	at cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest.injectedRollbackLeavesZeroEffectiveIncrementAndCanResume(M31ControlledRollbackTest.java:157) ~[test-classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569) ~[na:na]
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:775) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:479) ~[junit-platform-commons-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:216) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:212) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:137) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69) ~[junit-jupiter-engine-5.12.2.jar:5.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511) ~[na:na]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54) ~[junit-platform-engine-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:201) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:170) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:94) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:59) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:142) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:58) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47) ~[junit-platform-launcher-1.12.2.jar:1.12.2]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithoutCancellationToken(LauncherAdapter.java:60) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:52) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:203) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:168) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:136) ~[surefire-junit-platform-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507) ~[surefire-booter-3.5.6.jar:3.5.6]
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495) ~[surefire-booter-3.5.6.jar:3.5.6]
+
+M31 ROLLBACK {"sessionCode":"M31-RB-001","orderNo":"TB-A1F37A93AE9B4BB996936D64AF78FA69","refundNo":"RA-C23AF0B39D8E40D8848C9E73B6D9A1AF","rollbackFingerprint":"3:CREATED/4/0/0,ORDER_RESERVED/4/2/0,ORDER_PAID/4/0/2|1:TB-A1F37A93AE9B4BB996936D64AF78FA69/REFUNDING/16000|1:PY-9DD769FE15534B30B2A71B1B39EF21BD/16000|2:ET-11E70E0E220143B5966E7DE755D3777F/UNUSED,ET-6F778D3C88624837BF273545BEC37D25/UNUSED|2:97/ISSUED,98/ISSUED|1:RA-C23AF0B39D8E40D8848C9E73B6D9A1AF/APPROVED/1|0:|0:|4:1/ORDER_CREATED/NULL/PENDING_PAYMENT,2/PAYMENT_SUCCEEDED/PENDING_PAYMENT/PAID,3/REFUND_REVIEW_STARTED/PAID/REFUND_REVIEWING,4/REFUND_APPROVED/REFUND_REVIEWING/REFUNDING","resumedStatus":"REFUNDED","resumedSold":0}
+]]></system-out>
+  </testcase>
+</testsuite>

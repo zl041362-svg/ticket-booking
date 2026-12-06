@@ -1,0 +1,12 @@
+M3.1 controlled rollback evidence (ticket_booking_m31, 2026-12-07 03:02 run)
+Test: M31ControlledRollbackTest.injectedRollbackLeavesZeroEffectiveIncrementAndCanResume
+Result: 1 test, 0 failures, 0 errors, 0 skipped (see M31Surefire-Rollback.xml).
+
+Injected: ticketing.refund.injection=ROLLBACK_AFTER_TICKETS at 2026-12-21T12:02:00+08:00.
+After rollback: order REFUNDING, tickets UNUSED, sold=2, refund_transactions=0,
+REFUND_SUCCEEDED transitions=0, VOIDED events=0; the test's nine-table fingerprint is unchanged.
+Then setModeForTest(NONE) + scanOnce(): REFUNDED, 2 tickets VOID, sold=0,
+refund_transactions=1 (16000 fen), REFUND_SUCCEEDED=1, VOIDED=2, order transitions=5.
+
+Machine line:
+M31 ROLLBACK {"sessionCode":"M31-RB-001","orderNo":"TB-A1F37A93AE9B4BB996936D64AF78FA69","refundNo":"RA-C23AF0B39D8E40D8848C9E73B6D9A1AF","rollbackFingerprint":"3:CREATED/4/0/0,ORDER_RESERVED/4/2/0,ORDER_PAID/4/0/2|1:TB-A1F37A93AE9B4BB996936D64AF78FA69/REFUNDING/16000|1:PY-9DD769FE15534B30B2A71B1B39EF21BD/16000|2:ET-11E70E0E220143B5966E7DE755D3777F/UNUSED,ET-6F778D3C88624837BF273545BEC37D25/UNUSED|2:97/ISSUED,98/ISSUED|1:RA-C23AF0B39D8E40D8848C9E73B6D9A1AF/APPROVED/1|0:|0:|4:1/ORDER_CREATED/NULL/PENDING_PAYMENT,2/PAYMENT_SUCCEEDED/PENDING_PAYMENT/PAID,3/REFUND_REVIEW_STARTED/PAID/REFUND_REVIEWING,4/REFUND_APPROVED/REFUND_REVIEWING/REFUNDING","resumedStatus":"REFUNDED","resumedSold":0}

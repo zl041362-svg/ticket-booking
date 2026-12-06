@@ -1,0 +1,48 @@
+{
+  "startedAt": "2026-12-05T16:27:17.876Z",
+  "baseUrl": "http://127.0.0.1:4173",
+  "admin": "webchk002709",
+  "code": "M21WEB-002717",
+  "steps": [
+    {
+      "name": "管理员登录",
+      "status": "PASS",
+      "detail": "当前登录：webchk002709\n退出登录",
+      "ms": 395
+    },
+    {
+      "name": "新建景点并公开接口核对",
+      "status": "PASS",
+      "detail": {
+        "code": "M21WEB-002717",
+        "name": "云杉真连景点 002717",
+        "requestId": "m21-new-20261205162718-c653",
+        "apiStatus": 200,
+        "listCount": 1
+      },
+      "ms": 271
+    },
+    {
+      "name": "同标识同参数重放",
+      "status": "PASS",
+      "detail": {
+        "text": "重放结果，未新增",
+        "requestId": "m21-new-20261205162718-c653"
+      },
+      "ms": 161
+    },
+    {
+      "name": "已存在编号提示编号已存在",
+      "status": "PASS",
+      "detail": {
+        "existingCode": "YUNXI",
+        "message": "编号已存在",
+        "meta": "HTTP 409 · ATTRACTION_CODE_TAKEN"
+      },
+      "ms": 196
+    }
+  ],
+  "pageErrors": [],
+  "finishedAt": "2026-12-05T16:27:19.095Z",
+  "status": "PASS"
+}

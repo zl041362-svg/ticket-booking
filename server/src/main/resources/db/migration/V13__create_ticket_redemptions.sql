@@ -1,0 +1,21 @@
+CREATE TABLE ticket_redemptions (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    redemption_no VARCHAR(35) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    ticket_id BIGINT NOT NULL,
+    checker_account_id BIGINT NOT NULL,
+    attraction_id BIGINT NOT NULL,
+    request_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    redeemed_at_utc DATETIME(6) NOT NULL,
+    recorded_at_utc DATETIME(6) NOT NULL,
+    used_count INT NOT NULL,
+    ticket_count INT NOT NULL,
+    PRIMARY KEY (id),
+    CONSTRAINT uk_redemptions_number UNIQUE (redemption_no),
+    CONSTRAINT uk_redemptions_ticket UNIQUE (ticket_id),
+    CONSTRAINT uk_redemptions_request UNIQUE (checker_account_id, request_id),
+    CONSTRAINT fk_redemptions_ticket FOREIGN KEY (ticket_id) REFERENCES electronic_tickets (id),
+    CONSTRAINT fk_redemptions_checker FOREIGN KEY (checker_account_id) REFERENCES accounts (id),
+    CONSTRAINT fk_redemptions_attraction FOREIGN KEY (attraction_id) REFERENCES attractions (id),
+    CONSTRAINT ck_redemptions_progress CHECK (used_count > 0 AND used_count <= ticket_count),
+    INDEX ix_redemptions_attraction_time (attraction_id, redeemed_at_utc, id)
+) ENGINE = InnoDB DEFAULT CHARACTER SET = utf8mb4;

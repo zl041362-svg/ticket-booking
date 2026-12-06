@@ -1,0 +1,127 @@
+{
+  "runId": "38bf68908c7e",
+  "profile": "test",
+  "groups": {
+    "normal": {
+      "orderNo": "TB-940EB8F980F04F759F73A439BB1F7867",
+      "startsAt": "2026-12-08T19:11:49.551109+08:00",
+      "sessionCode": "M1-FIXTURE-974FBA2526",
+      "useState": "USABLE",
+      "quota": {
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2
+      },
+      "status": "PAID",
+      "tickets": [
+        {
+          "ordinal": 1,
+          "ticketCode": "ET-C2450347AC2E45B1BACA997BC57A4693",
+          "status": "UNUSED"
+        },
+        {
+          "ordinal": 2,
+          "ticketCode": "ET-4C7A5F0023AC4DE78CAA8D669704DBAA",
+          "status": "UNUSED"
+        }
+      ]
+    },
+    "frozen": {
+      "orderNo": "TB-CF9E66E221864FF4BC1551C54124FBD1",
+      "startsAt": "2026-12-08T19:11:50.196226+08:00",
+      "useState": "REFUND_FROZEN",
+      "sessionCode": "M1-FIXTURE-CAD295F3C2",
+      "refundNo": "RA-F9A404485615488595E61BA474E2BA3F",
+      "quota": {
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2
+      },
+      "status": "REFUND_REVIEWING",
+      "tickets": [
+        {
+          "ordinal": 1,
+          "ticketCode": "ET-75BF412368ED48D4851D0CDDD8E643EC",
+          "status": "UNUSED"
+        },
+        {
+          "ordinal": 2,
+          "ticketCode": "ET-2FF654428D1B40F68121194A49BB8D7F",
+          "status": "UNUSED"
+        }
+      ]
+    },
+    "voided": {
+      "refund": {
+        "refundNo": "RF-87512B32AB304971A6FC7F0D9DD977FA",
+        "amountFen": 16000,
+        "ticketCount": 2,
+        "refundedAt": "2026-12-06T19:11:56.862505+08:00",
+        "operator": {
+          "accountId": 681,
+          "username": "m22admin3ec98b49",
+          "role": "ADMIN"
+        }
+      },
+      "orderNo": "TB-9C2F275B379D4D4D9DF3CB6665D8833D",
+      "startsAt": "2026-12-08T19:11:50.705426+08:00",
+      "useState": "REFUNDED",
+      "sessionCode": "M1-FIXTURE-DA0A63CFDC",
+      "refundNo": "RA-812FD6EFBDD543A69617E6E32C8C3A6E",
+      "quota": {
+        "capacity": 6,
+        "available": 6,
+        "reserved": 0,
+        "sold": 0
+      },
+      "status": "REFUNDED",
+      "tickets": [
+        {
+          "ordinal": 1,
+          "ticketCode": "ET-9251E9A61B7F4A879B97E9CEE33F8C00",
+          "status": "VOID"
+        },
+        {
+          "ordinal": 2,
+          "ticketCode": "ET-F88E3022581043B2978BEC65658431A7",
+          "status": "VOID"
+        }
+      ]
+    },
+    "failed": {
+      "orderNo": "TB-DA7EE3DA4B57404BA27F2E2D1306B8EB",
+      "startsAt": "2026-12-08T19:11:51.209156+08:00",
+      "useState": "USABLE",
+      "sessionCode": "M1-FIXTURE-A2639FA27A",
+      "refundNo": "RA-3E4FBDFA14E8414190E809128246176D",
+      "quota": {
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2
+      },
+      "status": "PAID",
+      "tickets": [
+        {
+          "ordinal": 1,
+          "ticketCode": "ET-2F6CB36EC6C74BD3818CDACC217B390D",
+          "status": "UNUSED"
+        },
+        {
+          "ordinal": 2,
+          "ticketCode": "ET-1B3303A29D354199B26FE30F543619F8",
+          "status": "UNUSED"
+        }
+      ],
+      "failure": {
+        "state": "FAILED",
+        "attemptCount": 1,
+        "lastAttemptAt": "2026-12-06T19:12:25.275532+08:00",
+        "lastErrorCode": "REFUND_FAILED",
+        "resumable": false
+      }
+    }
+  }
+}

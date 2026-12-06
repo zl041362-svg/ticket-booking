@@ -1,0 +1,17 @@
+Scope: profile=demo database=ticket_booking_demo session=DEMO-AM-001 order=TB-1D55C4599010445AB0B097E6480FB1C0
+Data: ticket_orders=1, ORDER_RESERVED=1
+
+PASS [1/8] order-self-consistency
+PASS [2/8] pay-deadline
+PASS [3/8] reserved-event-uniqueness
+PASS [4/8] reserved-event-balance
+PASS [5/8] session-balance
+PASS [6/8] quota-identity (capacity=available+reserved+sold; reserved=pending)
+PASS [7/8] event-time-monotonic
+PASS [8/8] event-linkage
+
+==== M1.1 reconciliation summary ====
+Profile=demo Database=ticket_booking_demo Session=DEMO-AM-001 Order=TB-1D55C4599010445AB0B097E6480FB1C0
+Checks: 8 PASS / 0 FAIL / 8
+RESULT: PASS
+ExitCode: 0
