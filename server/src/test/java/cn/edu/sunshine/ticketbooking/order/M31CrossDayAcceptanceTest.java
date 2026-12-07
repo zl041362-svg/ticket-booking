@@ -30,6 +30,7 @@ import org.springframework.test.web.servlet.RequestBuilder;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
@@ -122,6 +123,8 @@ class M31CrossDayAcceptanceTest {
         Long attractionId = jdbc.sql("SELECT id FROM attractions WHERE code = :code")
                 .param("code", ATTRACTION).query(Long.class).optional().orElse(null);
         if (attractionId != null) {
+            jdbc.sql("DELETE FROM report_closes WHERE attraction_id = :id")
+                    .param("id", attractionId).update();
             jdbc.sql("DELETE FROM attraction_checker_grants WHERE attraction_id = :id")
                     .param("id", attractionId).update();
             jdbc.sql("DELETE FROM operation_logs WHERE attraction_id = :id")
@@ -356,6 +359,40 @@ class M31CrossDayAcceptanceTest {
                 orderA + ":PAID," + orderB + ":PENDING_PAYMENT", 2, 0, 0, 2, 0);
         assertAsOf("D2", D3_START, 5, 3, 0, 2, 3,
                 orderA + ":REFUNDED," + orderB + ":PAID," + orderC + ":CLOSED", 4, 2, 1, 1, 1);
+
+        // The same hand-calculated fixture must agree with the new administrator API.
+        moveTo(D3_START.plusSeconds(1));
+        String reportAdmin = login("/admin/auth/login", ADMIN_USERNAME, ADMIN_PASSWORD);
+        Call d1Trade = report(reportAdmin, "TRADE", "2026-12-20", ATTRACTION, SESSION);
+        Call d2Trade = report(reportAdmin, "TRADE", "2026-12-21", ATTRACTION, SESSION);
+        Call play = report(reportAdmin, "VISIT", "2026-12-21", ATTRACTION, SESSION);
+        Call d1Close = postJson("/admin/reports/close", reportAdmin, body(
+                "date", "2026-12-20", "attractionCode", ATTRACTION, "sessionCode", SESSION));
+        Call d2Close = postJson("/admin/reports/close", reportAdmin, body(
+                "date", "2026-12-21", "attractionCode", ATTRACTION, "sessionCode", SESSION));
+        for (Call response : List.of(d1Trade, d2Trade, play, d1Close, d2Close)) {
+            assertCall(response, 200, null);
+        }
+        assertReportMetrics(d1Trade, "paidFen", 16000, "refundFen", 0, "orderCount", 2, "paymentCount", 1);
+        assertReportMetrics(d2Trade, "paidFen", 10000, "refundFen", 16000, "netFen", -6000,
+                "paymentCount", 1, "orderCount", 1, "voided", 2, "redeemed", 1);
+        assertReportMetrics(play, "paidFen", 26000, "refundFen", 16000, "netFen", 10000,
+                "issued", 4, "redeemed", 1, "expiredUnused", 1);
+        assertReportMetrics(d1Close, "available", 1, "reserved", 2, "sold", 2, "unused", 2);
+        assertReportMetrics(d2Close, "available", 3, "reserved", 0, "sold", 2, "redeemed", 1, "expiredUnused", 1);
+        assertThat(d1Close.body().path("closeStatus").asText()).isEqualTo("CONFIRMED");
+        assertThat(d2Close.body().path("recorded").path("summary")).isEqualTo(d2Close.body().path("summary"));
+        assertThat(d2Trade.body().path("details").findValuesAsText("reference")).contains(refundTxnNo, redemptionNo);
+        assertThat(d2Trade.body().path("details").findValuesAsText("orderNo")).contains(orderA, orderB, orderC);
+        assertCall(report(login("/auth/login", TOURIST_A, TOURIST_PASSWORD), "TRADE", "2026-12-21", ATTRACTION, SESSION),
+                403, "FORBIDDEN");
+        assertCall(report(reportAdmin, "TRADE", "2026-02-30", ATTRACTION, SESSION), 400, "INVALID_INPUT");
+        Call empty = report(reportAdmin, "VISIT", "2026-12-25", ATTRACTION, SESSION);
+        assertCall(empty, 200, null);
+        assertThat(empty.body().path("hasData").asBoolean()).isFalse();
+        System.out.println("M32 REPORTS " + json.writeValueAsString(Map.of(
+                "d1Trade", d1Trade.body(), "d2Trade", d2Trade.body(), "visit", play.body(),
+                "d1Close", d1Close.body(), "d2Close", d2Close.body())));
 
         // ---------- 供报告使用的业务编号 ----------
         List<String> aTickets = jdbc.sql("SELECT t.ticket_code FROM electronic_tickets t"
@@ -848,6 +885,20 @@ class M31CrossDayAcceptanceTest {
         return call(post(API + path).header("Authorization", token)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json.writeValueAsBytes(body)));
+    }
+
+    private Call report(String token, String mode, String date, String attraction, String session) throws Exception {
+        return call(get(API + "/admin/reports").header("Authorization", token).param("mode", mode)
+                .param("date", date).param("attractionCode", attraction).param("sessionCode", session));
+    }
+
+    private void assertReportMetrics(Call response, Object... fieldsAndValues) {
+        for (int i = 0; i < fieldsAndValues.length; i += 2) {
+            String field = (String) fieldsAndValues[i];
+            assertThat(response.body().path("summary").path(field).asInt())
+                    .as("报表 %s %s %s", response.body().path("mode"), response.body().path("date"), field)
+                    .isEqualTo((int) fieldsAndValues[i + 1]);
+        }
     }
 
     private Call adjust(String admin, int capacity, String requestId) throws Exception {

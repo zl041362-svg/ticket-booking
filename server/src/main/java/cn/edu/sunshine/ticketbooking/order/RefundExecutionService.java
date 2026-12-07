@@ -11,6 +11,7 @@ import java.util.UUID;
 
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
@@ -30,14 +31,16 @@ class RefundExecutionService {
     private final SessionQuotaCommands quota;
     private final RefundInjection injection;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
     RefundExecutionService(JdbcClient jdbc, TicketOrderRepository orders, SessionQuotaCommands quota,
-                           RefundInjection injection, Clock clock) {
+                           RefundInjection injection, Clock clock, ReportWriteGate reportWriteGate) {
         this.jdbc = jdbc;
         this.orders = orders;
         this.quota = quota;
         this.injection = injection;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     List<Long> dueApplicationIds(int limit) {
@@ -51,6 +54,7 @@ class RefundExecutionService {
 
     @Transactional(propagation = Propagation.REQUIRES_NEW, isolation = Isolation.READ_COMMITTED)
     public void execute(long applicationId) {
+        reportWriteGate.enterWriter();
         TicketOrderRepository.LockedOrder locked = lockRefundingOrder(applicationId);
         if (locked == null) {
             return;
@@ -134,6 +138,7 @@ class RefundExecutionService {
     /** 渠道模拟失败的终态补偿：申请 FAILED 与订单回 PAID 在同一事务提交。 */
     @Transactional(propagation = Propagation.REQUIRES_NEW, isolation = Isolation.READ_COMMITTED)
     public void compensate(long applicationId) {
+        reportWriteGate.enterWriter();
         TicketOrderRepository.LockedOrder locked = lockRefundingOrder(applicationId);
         ExecutionRow application = findApproved(applicationId);
         if (locked == null || application == null) {

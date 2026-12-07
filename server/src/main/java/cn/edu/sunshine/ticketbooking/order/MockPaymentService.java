@@ -11,6 +11,7 @@ import java.util.UUID;
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands;
 import org.springframework.http.HttpStatus;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,17 +22,20 @@ class MockPaymentService {
     private final MockPaymentRepository payments;
     private final SessionQuotaCommands quota;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
     MockPaymentService(TicketOrderRepository orders, MockPaymentRepository payments,
-                       SessionQuotaCommands quota, Clock clock) {
+                       SessionQuotaCommands quota, Clock clock, ReportWriteGate reportWriteGate) {
         this.orders = orders;
         this.payments = payments;
         this.quota = quota;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public OrderIssuance pay(long accountId, String orderNo, String requestId, long amountFen) {
+        reportWriteGate.enterWriter();
         // Booking and payment take the account lock before any order or slot lock.
         if (!orders.lockTourist(accountId)) {
             throw new TicketingException(HttpStatus.FORBIDDEN, "FORBIDDEN", "仅游客可模拟支付");

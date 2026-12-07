@@ -1,4 +1,4 @@
-import { isValidSession } from '../../shared/session-contract.mjs'
+﻿import { isValidSession } from '../../shared/session-contract.mjs'
 import { expireAdminSession } from './admin-session.js'
 
 const fallbackMessages = {
@@ -36,6 +36,8 @@ const codeMessages = {
   REFUND_REQUEST_NOT_PENDING: '该退票申请已处理完毕，请刷新查看最新状态。',
   REFUND_FROZEN: '整单退款办理中，票码已冻结。',
   TICKET_VOIDED: '票码已作废。',
+  REPORT_DAY_OPEN: '该日期尚未结束，收盘确认要等北京时间次日 00:00 之后。',
+  REPORT_WRITERS_PENDING: '仍有相关业务写入尚未提交，请刷新后重试。',
 }
 
 /** 这两个码的文案由页面验收明确约定，优先于服务端 detail。 */
@@ -450,6 +452,142 @@ export async function fetchRefundTasks(query, token) {
   }
   if (data.items.some((item) => !isValidRefundTask(item))) {
     fail('退款任务数据格式异常，请稍后重试。')
+  }
+  return data
+}
+
+/* ── M3.2 管理员报表（契约 docs/M3.2/报表接口.md） ── */
+
+export const reportModes = ['TRADE', 'VISIT', 'AS_OF']
+export const reportCloseStatuses = ['CONFIRMED', 'PROVISIONAL']
+export const reportQuotaStatuses = ['KNOWN', 'UNKNOWN', 'NOT_CREATED']
+export const reportHistorySources = ['TRANSITION_LOG', 'DERIVED', 'UNKNOWN']
+/** 契约固定每页 25 行。 */
+export const reportPageSize = 25
+
+const reportCountFields = [
+  'orderCount', 'paymentCount', 'paidFen', 'refundFen', 'netFen', 'issued', 'voided',
+  'redeemed', 'unused', 'expiredUnused', 'capacity', 'available', 'reserved', 'sold',
+]
+
+const isOptionalCount = (value) => value === undefined || value === null || isCount(value)
+const isOptionalSigned = (value) => value === undefined || value === null || Number.isSafeInteger(value)
+const isOptionalTextValue = (value) => value === undefined || value === null || isTextValue(value)
+/** 净额允许为负（退款可能大于收款），其余计数与金额不应小于 0。 */
+const reportSignedFields = ['netFen']
+
+/** orderStates / historySources 是按枚举值计数的对象，缺省时按「无数据」处理。 */
+function isDistribution(value) {
+  if (value === undefined || value === null) return true
+  return isRecord(value) && Object.values(value).every((count) => isCount(count))
+}
+
+function isReportSummary(value) {
+  if (!isRecord(value)) return false
+  return reportCountFields.every((key) => (reportSignedFields.includes(key)
+    ? isOptionalSigned(value[key])
+    : isOptionalCount(value[key])))
+    && isDistribution(value.orderStates)
+    && isDistribution(value.historySources)
+}
+
+function isReportSession(value) {
+  return isRecord(value)
+    && isText(value.sessionCode)
+    && (value.startsAt === undefined || value.startsAt === null || isTime(value.startsAt))
+    && (value.endsAt === undefined || value.endsAt === null || isTime(value.endsAt))
+    && (value.quotaStatus === undefined || value.quotaStatus === null
+      || reportQuotaStatuses.includes(value.quotaStatus))
+    && (value.summary === undefined || value.summary === null || isReportSummary(value.summary))
+}
+
+/** 明细行的 kind / status 枚举未在契约中穷举，只校验文本与类型，取值原样展示。 */
+function isReportDetail(value) {
+  if (!isRecord(value)) return false
+  if (!isText(value.kind)) return false
+  if (!isOptionalTextValue(value.orderNo)) return false
+  if (!isOptionalTextValue(value.sessionCode) || !isOptionalTextValue(value.reference)) return false
+  if (value.occurredAt !== undefined && value.occurredAt !== null && !isTime(value.occurredAt)) return false
+  if (value.amountFen !== undefined && value.amountFen !== null && !Number.isSafeInteger(value.amountFen)) {
+    return false
+  }
+  if (!isOptionalCount(value.ticketCount)) return false
+  if (!isOptionalTextValue(value.status)) return false
+  if (value.historySource !== undefined && value.historySource !== null
+    && !reportHistorySources.includes(value.historySource)) return false
+  return true
+}
+
+function isReportRecorded(value) {
+  if (value === undefined || value === null) return true
+  if (isRecord(value) && Object.keys(value).length === 0) return true
+  return isRecord(value)
+    && isReportSummary(value.summary)
+    && Array.isArray(value.sessions)
+    && value.sessions.every((item) => isReportSession(item))
+}
+
+function isReportEnvelope(data, expected) {
+  if (!isRecord(data)) return false
+  if (!reportModes.includes(data.mode) || data.mode !== expected.mode) return false
+  if (typeof data.date !== 'string' || data.date !== expected.date) return false
+  if (typeof data.attractionCode !== 'string'
+    || data.attractionCode.toUpperCase() !== expected.attractionCode) return false
+  if (typeof data.hasData !== 'boolean') return false
+  const noData = data.hasData === false
+  if (data.details !== undefined || !noData) {
+    if (!Array.isArray(data.details) || data.details.some((item) => !isReportDetail(item))) return false
+    if (!isCount(data.detailTotal) || data.detailTotal < data.details.length) return false
+  }
+  if (data.summary !== undefined || !noData) {
+    if (!isReportSummary(data.summary)) return false
+  }
+  if (data.sessions !== undefined || !noData) {
+    if (!Array.isArray(data.sessions) || data.sessions.some((item) => !isReportSession(item))) return false
+  }
+  if (!isOptionalTextValue(data.sessionCode)) return false
+  if (data.closeStatus !== undefined && data.closeStatus !== null
+    && !reportCloseStatuses.includes(data.closeStatus)) return false
+  if (!isReportRecorded(data.recorded)) return false
+  if (data.snapshot !== undefined && data.snapshot !== null) {
+    if (!isRecord(data.snapshot)) return false
+    if (data.snapshot.computedAt !== undefined && data.snapshot.computedAt !== null
+      && !isTime(data.snapshot.computedAt)) return false
+  }
+  for (const key of ['fromInclusive', 'cutoffExclusive', 'asOf']) {
+    if (data[key] !== undefined && data[key] !== null && !isTime(data[key])) return false
+  }
+  return true
+}
+
+function reportQuery(filter, page) {
+  return {
+    mode: filter.mode,
+    date: filter.date,
+    attractionCode: String(filter.attractionCode ?? '').trim().toUpperCase(),
+    sessionCode: filter.sessionCode ? String(filter.sessionCode).trim().toUpperCase() : '',
+    page: page ?? 1,
+  }
+}
+
+/**
+ * 查询报表。响应必须回显本次查询的口径、日期与景点，明细与汇总结构不符时按数据格式异常处理，
+ * 避免把 undefined 渲染成 0 或把别的问题当成空结果。
+ */
+export async function fetchReport(filter, token) {
+  const query = reportQuery(filter, filter.page)
+  const data = await request('/admin/reports', { token, query })
+  if (!isReportEnvelope(data, query)) fail('报表数据格式异常，请刷新后重试。')
+  return data
+}
+
+/** 确认收盘；成功与重复确认都是 200，返回与 AS_OF 查询相同的结构。 */
+export async function closeReportDay(filter, token) {
+  const query = reportQuery(filter, 1)
+  const body = { date: query.date, attractionCode: query.attractionCode, sessionCode: query.sessionCode || null }
+  const data = await request('/admin/reports/close', { method: 'POST', body, token })
+  if (!isReportEnvelope(data, { mode: 'AS_OF', date: query.date, attractionCode: query.attractionCode })) {
+    fail('收盘确认结果格式异常，请刷新后核对。')
   }
   return data
 }

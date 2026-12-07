@@ -9,6 +9,7 @@ import java.time.temporal.ChronoUnit;
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands;
 import org.springframework.http.HttpStatus;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,15 +19,18 @@ class OrderCloseService {
     private final TicketOrderRepository orders;
     private final SessionQuotaCommands quota;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
-    OrderCloseService(TicketOrderRepository orders, SessionQuotaCommands quota, Clock clock) {
+    OrderCloseService(TicketOrderRepository orders, SessionQuotaCommands quota, Clock clock, ReportWriteGate reportWriteGate) {
         this.orders = orders;
         this.quota = quota;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public TicketOrder cancel(long accountId, String orderNo, String requestId) {
+        reportWriteGate.enterWriter();
         if (!orders.lockTourist(accountId)) {
             throw new TicketingException(HttpStatus.FORBIDDEN, "FORBIDDEN", "仅游客可取消订单");
         }
@@ -50,6 +54,7 @@ class OrderCloseService {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public boolean expire(long orderId) {
+        reportWriteGate.enterWriter();
         // A candidate may have paid or closed while this scan waited. The lock order
         // remains account, order, session for booking, payment and both close paths.
         var owner = orders.ownerId(orderId);

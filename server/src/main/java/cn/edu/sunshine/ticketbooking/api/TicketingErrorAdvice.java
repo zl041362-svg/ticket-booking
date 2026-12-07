@@ -14,17 +14,20 @@ import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.SessionNotFoun
 import cn.edu.sunshine.ticketbooking.order.RefundController;
 import cn.edu.sunshine.ticketbooking.order.TicketOrderController;
 import cn.edu.sunshine.ticketbooking.order.TicketRedemptionController;
+import cn.edu.sunshine.ticketbooking.report.ReportController;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice(assignableTypes = {AccountController.class, CheckerController.class,
         AttractionController.class, AdminCatalogController.class, AdminCheckerController.class,
-        OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class})
+        OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class,
+        ReportController.class})
 class TicketingErrorAdvice {
     @ExceptionHandler(TicketingException.class)
     ResponseEntity<Problem> ticketing(TicketingException exception) {
@@ -37,7 +40,7 @@ class TicketingErrorAdvice {
         return ticketing(TicketingException.invalid("请求体必须包含有效的 JSON 数据"));
     }
 
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class, MissingServletRequestParameterException.class})
     ResponseEntity<Problem> badParameter() {
         return ticketing(TicketingException.invalid("请求参数格式无效"));
     }

@@ -11,12 +11,11 @@ $PSNativeCommandUseErrorActionPreference = $false
 # Keep this file pure ASCII: names of the Chinese project folders are built from
 # code points so Windows PowerShell 5.1 never has to parse non-ASCII bytes.
 $draftName = (@([char]0x8349, [char]0x7A3F) -join '')
-$evidenceName = (@([char]0x9A8C, [char]0x6536, [char]0x8BC1, [char]0x636E) -join '')
-$ledgerName = 'M31' + (@([char]0x8DE8, [char]0x65E5, [char]0x8D26, [char]0x672C) -join '') + '.json'
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if (!$Output) {
-    $Output = Join-Path $projectRoot ("docs/M3.1/" + $evidenceName + "/" + $ledgerName)
+    $runDir = (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + $PID
+    $Output = Join-Path $projectRoot "$draftName/M3.2/$runDir/m31-ledger.json"
 }
 $Output = [IO.Path]::GetFullPath($Output)
 

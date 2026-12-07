@@ -9,6 +9,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import org.springframework.jdbc.core.simple.JdbcClient;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,10 +19,12 @@ public class SessionQuotaCommands {
 
     private final JdbcClient jdbc;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
-    SessionQuotaCommands(JdbcClient jdbc, Clock clock) {
+    SessionQuotaCommands(JdbcClient jdbc, Clock clock, ReportWriteGate reportWriteGate) {
         this.jdbc = jdbc;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     @Transactional
@@ -31,6 +34,7 @@ public class SessionQuotaCommands {
 
     @Transactional
     public SessionQuota create(NewSession command, String reason) {
+        reportWriteGate.enterWriter();
         if (reason != null) {
             requireText(reason, 255, "建场原因");
         }
@@ -67,6 +71,7 @@ public class SessionQuotaCommands {
     }
 
     private AdjustmentResult apply(Adjustment command) {
+        reportWriteGate.enterWriter();
         Current current = jdbc.sql("""
                 SELECT id, capacity, reserved_count, sold_count
                 FROM visit_sessions WHERE code = :code FOR UPDATE

@@ -24,6 +24,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -44,20 +45,23 @@ class RefundApplicationService {
     private final OperationLogService logs;
     private final ObjectMapper json;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
     RefundApplicationService(JdbcClient jdbc, TicketOrderRepository orders, OperationLogService logs,
-                            ObjectMapper json, Clock clock) {
+                            ObjectMapper json, Clock clock, ReportWriteGate reportWriteGate) {
         this.jdbc = jdbc;
         this.orders = orders;
         this.logs = logs;
         this.json = json;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     // ---------- 游客 ----------
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public RefundViews.Application apply(long accountId, String orderNo, String requestId, String rawReason) {
+        reportWriteGate.enterWriter();
         String reqId = requireRequestId(requestId);
         String reason = optionalReason(rawReason);
         if (!orders.lockTourist(accountId)) {
@@ -252,6 +256,7 @@ class RefundApplicationService {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public RefundViews.Approval approve(Principal admin, String refundNo, String requestId, String rawReason) {
+        reportWriteGate.enterWriter();
         String reqId = requireRequestId(requestId);
         String reason = optionalReason(rawReason);
         Optional<Entry> prior = logs.find(admin.id(), reqId);
@@ -291,6 +296,7 @@ class RefundApplicationService {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public RefundViews.Rejection reject(Principal admin, String refundNo, String requestId, String rawReason) {
+        reportWriteGate.enterWriter();
         String reqId = requireRequestId(requestId);
         String reason = requireReason(rawReason);
         Optional<Entry> prior = logs.find(admin.id(), reqId);

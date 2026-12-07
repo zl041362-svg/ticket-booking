@@ -14,6 +14,7 @@ import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.BookingSlot;
 import cn.edu.sunshine.ticketbooking.catalog.TicketTypeCatalog;
 import cn.edu.sunshine.ticketbooking.catalog.TicketTypeCatalog.Selection;
 import org.springframework.http.HttpStatus;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -29,16 +30,19 @@ class TicketOrderService {
     private final SessionQuotaCommands quota;
     private final TicketTypeCatalog ticketTypes;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
-    TicketOrderService(TicketOrderRepository orders, SessionQuotaCommands quota, TicketTypeCatalog ticketTypes, Clock clock) {
+    TicketOrderService(TicketOrderRepository orders, SessionQuotaCommands quota, TicketTypeCatalog ticketTypes, Clock clock, ReportWriteGate reportWriteGate) {
         this.orders = orders;
         this.quota = quota;
         this.ticketTypes = ticketTypes;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Created create(long accountId, OrderRequest request) {
+        reportWriteGate.enterWriter();
         // A visitor's request IDs are shared across all sessions. Lock the visitor before locking any session.
         if (!orders.lockTourist(accountId)) {
             throw new TicketingException(HttpStatus.FORBIDDEN, "FORBIDDEN", "当前角色无法下单");

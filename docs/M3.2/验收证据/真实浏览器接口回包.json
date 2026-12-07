@@ -1,0 +1,980 @@
+{
+  "d1Trade": {
+    "mode": "TRADE",
+    "date": "2026-12-20",
+    "attractionCode": "M31A",
+    "sessionCode": "M31-AM-001",
+    "fromInclusive": "2026-12-20T00:00:00+08:00",
+    "cutoffExclusive": "2026-12-21T00:00:00+08:00",
+    "asOf": "2026-12-21T16:00:01Z",
+    "closeStatus": null,
+    "recorded": null,
+    "historyDrift": false,
+    "snapshot": null,
+    "summary": {
+      "orderCount": 2,
+      "paymentCount": 1,
+      "paidFen": 16000,
+      "refundFen": 0,
+      "netFen": 16000,
+      "issued": 2,
+      "voided": 0,
+      "redeemed": 0,
+      "unused": null,
+      "expiredUnused": null,
+      "capacity": null,
+      "available": null,
+      "reserved": null,
+      "sold": null,
+      "orderStates": {},
+      "historySources": {}
+    },
+    "sessions": [],
+    "details": [
+      {
+        "kind": "QUOTA",
+        "orderNo": null,
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:31:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "CREATED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PENDING_PAYMENT",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_RESERVED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ISSUED",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "ET-8C46A73BA227438C8C89DAA83DE13FF7",
+        "occurredAt": "2026-12-20T23:45:10+08:00",
+        "amountFen": null,
+        "ticketCount": 1,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ISSUED",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "ET-81E4F4E1FBF64B1A9AC9C54C8D197A55",
+        "occurredAt": "2026-12-20T23:45:10+08:00",
+        "amountFen": null,
+        "ticketCount": 1,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:45:10+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAID",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "PAYMENT",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "PY-04CEF8674668437BBF0E43CF29877B2E",
+        "occurredAt": "2026-12-20T23:45:10+08:00",
+        "amountFen": 16000,
+        "ticketCount": null,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:45:10+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_PAID",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PENDING_PAYMENT",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_RESERVED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": null,
+        "sessionCode": "M31-AM-001",
+        "reference": "m31-adj-2",
+        "occurredAt": "2026-12-20T23:58:30+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "CAPACITY_ADJUSTED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      }
+    ],
+    "detailTotal": 13,
+    "hasData": true
+  },
+  "trade": {
+    "mode": "TRADE",
+    "date": "2026-12-21",
+    "attractionCode": "M31A",
+    "sessionCode": "M31-AM-001",
+    "fromInclusive": "2026-12-21T00:00:00+08:00",
+    "cutoffExclusive": "2026-12-22T00:00:00+08:00",
+    "asOf": "2026-12-21T16:00:01Z",
+    "closeStatus": null,
+    "recorded": null,
+    "historyDrift": false,
+    "snapshot": null,
+    "summary": {
+      "orderCount": 1,
+      "paymentCount": 1,
+      "paidFen": 10000,
+      "refundFen": 16000,
+      "netFen": -6000,
+      "issued": 2,
+      "voided": 2,
+      "redeemed": 1,
+      "unused": null,
+      "expiredUnused": null,
+      "capacity": null,
+      "available": null,
+      "reserved": null,
+      "sold": null,
+      "orderStates": {},
+      "historySources": {}
+    },
+    "sessions": [],
+    "details": [
+      {
+        "kind": "ISSUED",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "ET-FFB5AEA818AF44568AABB0D9CD0639FB",
+        "occurredAt": "2026-12-21T00:08:00+08:00",
+        "amountFen": null,
+        "ticketCount": 1,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ISSUED",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "ET-5A43F008146D4BFF812ED5FA44BBC929",
+        "occurredAt": "2026-12-21T00:08:00+08:00",
+        "amountFen": null,
+        "ticketCount": 1,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T00:08:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAID",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "PAYMENT",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "PY-D1652DF901454606AB8C93531EECFFC4",
+        "occurredAt": "2026-12-21T00:08:00+08:00",
+        "amountFen": 10000,
+        "ticketCount": null,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T00:08:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_PAID",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "RA-546CA9B296AD42999D23E98A17C64E23",
+        "occurredAt": "2026-12-21T09:30:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "REFUND_REVIEWING",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "RA-546CA9B296AD42999D23E98A17C64E23",
+        "occurredAt": "2026-12-21T09:30:30+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "REFUNDING",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "RA-546CA9B296AD42999D23E98A17C64E23",
+        "occurredAt": "2026-12-21T09:31:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "REFUNDED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T09:31:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_REFUNDED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "REFUND",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "RF-DD5110FD62894F49A1BC1CBAEEC9FDBB",
+        "occurredAt": "2026-12-21T09:31:00+08:00",
+        "amountFen": 16000,
+        "ticketCount": 2,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "occurredAt": "2026-12-21T09:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T09:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PENDING_PAYMENT",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T09:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_RESERVED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_CLOSED",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "occurredAt": "2026-12-21T09:55:01+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAYMENT_TIMEOUT",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER_STATE",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T09:55:01+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "CLOSED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "QUOTA",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": null,
+        "occurredAt": "2026-12-21T09:55:01+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "ORDER_CLOSED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "REDEEMED",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "RD-45C9FB45E21B4F77872C6712759FEC77",
+        "occurredAt": "2026-12-21T10:00:00+08:00",
+        "amountFen": null,
+        "ticketCount": 1,
+        "status": null,
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      }
+    ],
+    "detailTotal": 17,
+    "hasData": true
+  },
+  "drilldown": {
+    "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+    "refundNo": "RF-DD5110FD62894F49A1BC1CBAEEC9FDBB"
+  },
+  "visit": {
+    "mode": "VISIT",
+    "date": "2026-12-21",
+    "attractionCode": "M31A",
+    "sessionCode": "M31-AM-001",
+    "fromInclusive": "2026-12-21T00:00:00+08:00",
+    "cutoffExclusive": null,
+    "asOf": "2026-12-21T16:00:01Z",
+    "closeStatus": null,
+    "recorded": null,
+    "historyDrift": false,
+    "snapshot": null,
+    "summary": {
+      "orderCount": 3,
+      "paymentCount": 2,
+      "paidFen": 26000,
+      "refundFen": 16000,
+      "netFen": 10000,
+      "issued": 4,
+      "voided": 2,
+      "redeemed": 1,
+      "unused": 1,
+      "expiredUnused": 1,
+      "capacity": 5,
+      "available": 3,
+      "reserved": 0,
+      "sold": 2,
+      "orderStates": {
+        "REFUNDED": 1,
+        "PAID": 1,
+        "CLOSED": 1
+      },
+      "historySources": {}
+    },
+    "sessions": [
+      {
+        "sessionCode": "M31-AM-001",
+        "startsAt": "2026-12-21T10:00:00+08:00",
+        "endsAt": "2026-12-21T11:00:00+08:00",
+        "quotaStatus": "KNOWN",
+        "summary": {
+          "orderCount": 3,
+          "paymentCount": 2,
+          "paidFen": 26000,
+          "refundFen": 16000,
+          "netFen": 10000,
+          "issued": 4,
+          "voided": 2,
+          "redeemed": 1,
+          "unused": 1,
+          "expiredUnused": 1,
+          "capacity": 5,
+          "available": 3,
+          "reserved": 0,
+          "sold": 2,
+          "orderStates": {
+            "REFUNDED": 1,
+            "PAID": 1,
+            "CLOSED": 1
+          },
+          "historySources": {}
+        }
+      }
+    ],
+    "details": [
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "REFUNDED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAID",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "occurredAt": "2026-12-21T09:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "CLOSED",
+        "historySource": null,
+        "derivedStatus": null,
+        "historyConflict": false
+      }
+    ],
+    "detailTotal": 3,
+    "hasData": true
+  },
+  "d1": {
+    "mode": "AS_OF",
+    "date": "2026-12-20",
+    "attractionCode": "M31A",
+    "sessionCode": "M31-AM-001",
+    "fromInclusive": null,
+    "cutoffExclusive": "2026-12-21T00:00:00+08:00",
+    "asOf": "2026-12-20T16:00:00Z",
+    "closeStatus": "CONFIRMED",
+    "recorded": {
+      "summary": {
+        "orderCount": 2,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 0,
+        "capacity": 5,
+        "available": 1,
+        "reserved": 2,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1,
+          "PENDING_PAYMENT": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 2
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M31-AM-001",
+          "startsAt": "2026-12-21T10:00:00+08:00",
+          "endsAt": "2026-12-21T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 2,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 0,
+            "capacity": 5,
+            "available": 1,
+            "reserved": 2,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1,
+              "PENDING_PAYMENT": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 2
+            }
+          }
+        }
+      ]
+    },
+    "historyDrift": false,
+    "snapshot": {
+      "computedAt": "2026-12-21T16:00:01Z",
+      "pendingWriterCheck": "VERIFIED_NO_PENDING_WRITER",
+      "eventBounds": {
+        "ORDER": {
+          "minId": 93,
+          "maxId": 94,
+          "count": 2
+        },
+        "QUOTA": {
+          "minId": 306,
+          "maxId": 310,
+          "count": 5
+        },
+        "ISSUED": {
+          "minId": 135,
+          "maxId": 136,
+          "count": 2
+        },
+        "PAYMENT": {
+          "minId": 68,
+          "maxId": 68,
+          "count": 1
+        },
+        "ORDER_STATE": {
+          "minId": 323,
+          "maxId": 325,
+          "count": 3
+        }
+      }
+    },
+    "summary": {
+      "orderCount": 2,
+      "paymentCount": 1,
+      "paidFen": 16000,
+      "refundFen": 0,
+      "netFen": 16000,
+      "issued": 2,
+      "voided": 0,
+      "redeemed": 0,
+      "unused": 2,
+      "expiredUnused": 0,
+      "capacity": 5,
+      "available": 1,
+      "reserved": 2,
+      "sold": 2,
+      "orderStates": {
+        "PAID": 1,
+        "PENDING_PAYMENT": 1
+      },
+      "historySources": {
+        "TRANSITION_LOG": 2
+      }
+    },
+    "sessions": [
+      {
+        "sessionCode": "M31-AM-001",
+        "startsAt": "2026-12-21T10:00:00+08:00",
+        "endsAt": "2026-12-21T11:00:00+08:00",
+        "quotaStatus": "KNOWN",
+        "summary": {
+          "orderCount": 2,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": 2,
+          "expiredUnused": 0,
+          "capacity": 5,
+          "available": 1,
+          "reserved": 2,
+          "sold": 2,
+          "orderStates": {
+            "PAID": 1,
+            "PENDING_PAYMENT": 1
+          },
+          "historySources": {
+            "TRANSITION_LOG": 2
+          }
+        }
+      }
+    ],
+    "details": [
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAID",
+        "historySource": "TRANSITION_LOG",
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PENDING_PAYMENT",
+        "historySource": "TRANSITION_LOG",
+        "derivedStatus": null,
+        "historyConflict": false
+      }
+    ],
+    "detailTotal": 2,
+    "hasData": true
+  },
+  "d2": {
+    "mode": "AS_OF",
+    "date": "2026-12-21",
+    "attractionCode": "M31A",
+    "sessionCode": "M31-AM-001",
+    "fromInclusive": null,
+    "cutoffExclusive": "2026-12-22T00:00:00+08:00",
+    "asOf": "2026-12-21T16:00:00Z",
+    "closeStatus": "CONFIRMED",
+    "recorded": {
+      "summary": {
+        "orderCount": 3,
+        "paymentCount": 2,
+        "paidFen": 26000,
+        "refundFen": 16000,
+        "netFen": 10000,
+        "issued": 4,
+        "voided": 2,
+        "redeemed": 1,
+        "unused": 1,
+        "expiredUnused": 1,
+        "capacity": 5,
+        "available": 3,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1,
+          "CLOSED": 1,
+          "REFUNDED": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 3
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M31-AM-001",
+          "startsAt": "2026-12-21T10:00:00+08:00",
+          "endsAt": "2026-12-21T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 3,
+            "paymentCount": 2,
+            "paidFen": 26000,
+            "refundFen": 16000,
+            "netFen": 10000,
+            "issued": 4,
+            "voided": 2,
+            "redeemed": 1,
+            "unused": 1,
+            "expiredUnused": 1,
+            "capacity": 5,
+            "available": 3,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1,
+              "CLOSED": 1,
+              "REFUNDED": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 3
+            }
+          }
+        }
+      ]
+    },
+    "historyDrift": false,
+    "snapshot": {
+      "computedAt": "2026-12-21T16:00:01Z",
+      "pendingWriterCheck": "VERIFIED_NO_PENDING_WRITER",
+      "eventBounds": {
+        "ORDER": {
+          "minId": 93,
+          "maxId": 95,
+          "count": 3
+        },
+        "QUOTA": {
+          "minId": 306,
+          "maxId": 314,
+          "count": 9
+        },
+        "ISSUED": {
+          "minId": 135,
+          "maxId": 138,
+          "count": 4
+        },
+        "REFUND": {
+          "minId": 40,
+          "maxId": 40,
+          "count": 1
+        },
+        "PAYMENT": {
+          "minId": 68,
+          "maxId": 69,
+          "count": 2
+        },
+        "REDEEMED": {
+          "minId": 12,
+          "maxId": 12,
+          "count": 1
+        },
+        "ORDER_STATE": {
+          "minId": 323,
+          "maxId": 331,
+          "count": 9
+        },
+        "ORDER_CLOSED": {
+          "minId": 95,
+          "maxId": 95,
+          "count": 1
+        }
+      }
+    },
+    "summary": {
+      "orderCount": 3,
+      "paymentCount": 2,
+      "paidFen": 26000,
+      "refundFen": 16000,
+      "netFen": 10000,
+      "issued": 4,
+      "voided": 2,
+      "redeemed": 1,
+      "unused": 1,
+      "expiredUnused": 1,
+      "capacity": 5,
+      "available": 3,
+      "reserved": 0,
+      "sold": 2,
+      "orderStates": {
+        "REFUNDED": 1,
+        "PAID": 1,
+        "CLOSED": 1
+      },
+      "historySources": {
+        "TRANSITION_LOG": 3
+      }
+    },
+    "sessions": [
+      {
+        "sessionCode": "M31-AM-001",
+        "startsAt": "2026-12-21T10:00:00+08:00",
+        "endsAt": "2026-12-21T11:00:00+08:00",
+        "quotaStatus": "KNOWN",
+        "summary": {
+          "orderCount": 3,
+          "paymentCount": 2,
+          "paidFen": 26000,
+          "refundFen": 16000,
+          "netFen": 10000,
+          "issued": 4,
+          "voided": 2,
+          "redeemed": 1,
+          "unused": 1,
+          "expiredUnused": 1,
+          "capacity": 5,
+          "available": 3,
+          "reserved": 0,
+          "sold": 2,
+          "orderStates": {
+            "REFUNDED": 1,
+            "PAID": 1,
+            "CLOSED": 1
+          },
+          "historySources": {
+            "TRANSITION_LOG": 3
+          }
+        }
+      }
+    ],
+    "details": [
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-9B6E1B5DD0AC49C6831C58A749DDCB1E",
+        "occurredAt": "2026-12-20T23:45:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "REFUNDED",
+        "historySource": "TRANSITION_LOG",
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-FA56DDC9828D4DF2AE0759D7BAFA5075",
+        "occurredAt": "2026-12-20T23:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "PAID",
+        "historySource": "TRANSITION_LOG",
+        "derivedStatus": null,
+        "historyConflict": false
+      },
+      {
+        "kind": "ORDER",
+        "orderNo": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "sessionCode": "M31-AM-001",
+        "reference": "TB-8B452D5F93024033B9D36A3125D8A658",
+        "occurredAt": "2026-12-21T09:54:00+08:00",
+        "amountFen": null,
+        "ticketCount": null,
+        "status": "CLOSED",
+        "historySource": "TRANSITION_LOG",
+        "derivedStatus": null,
+        "historyConflict": false
+      }
+    ],
+    "detailTotal": 3,
+    "hasData": true
+  },
+  "confirmedByBrowser": {
+    "before": "PROVISIONAL",
+    "after": "CONFIRMED"
+  },
+  "repeated": {
+    "sameSnapshot": true,
+    "historyDrift": false
+  }
+}

@@ -2,7 +2,8 @@
 [CmdletBinding()]
 param(
     [ValidateRange(1, 65535)]
-    [int]$Port = 18080
+    [int]$Port = 18080,
+    [switch]$FullSuite
 )
 
 # Pure ASCII by design: Windows PowerShell 5.1 without a BOM misparses non-ASCII
@@ -11,16 +12,16 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
 
 $draftName = (@([char]0x8349, [char]0x7A3F) -join '')
-$evidenceName = (@([char]0x9A8C, [char]0x6536, [char]0x8BC1, [char]0x636E) -join '')
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$draftM31 = Join-Path (Join-Path $projectRoot $draftName) 'M3.1'
+$stamp = (Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + $PID
+$runDir = Join-Path (Join-Path (Join-Path $projectRoot $draftName) 'M3.2') $stamp
 $buildDir = Join-Path (Join-Path $projectRoot $draftName) 'server-build'
 $reportDir = Join-Path $buildDir 'surefire-reports'
-[void][IO.Directory]::CreateDirectory($draftM31)
+[void][IO.Directory]::CreateDirectory($runDir)
 
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$logPath = Join-Path $draftM31 ("C-crossday-$stamp.log")
+$logPath = Join-Path $runDir 'm31-crossday.log'
+$ledgerPath = Join-Path $runDir 'm31-ledger.json'
 $lockPath = Join-Path $env:TEMP 'ticket-booking-m31-maven.lock'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 
@@ -68,7 +69,8 @@ function Get-SurefireResult([string]$ClassName) {
     if (!(Test-Path -LiteralPath $path)) {
         throw ("Missing surefire report: " + $path)
     }
-    [xml]$xml = [IO.File]::ReadAllText($path, $utf8)
+    $reportText = [IO.File]::ReadAllText($path, $utf8)
+    [xml]$xml = $reportText
     $suite = $xml.DocumentElement
     $tests = [int]$suite.GetAttribute('tests')
     $failures = [int]$suite.GetAttribute('failures')
@@ -78,6 +80,9 @@ function Get-SurefireResult([string]$ClassName) {
         throw ("Surefire report is empty, skipped or failed: " + $path +
             " tests=$tests failures=$failures errors=$errors skipped=$skipped")
     }
+    # Surefire properties can contain process configuration. Archive only the result counts.
+    [IO.File]::WriteAllLines((Join-Path $runDir ($ClassName + '.txt')),
+        @("tests=$tests failures=$failures errors=$errors skipped=$skipped"), $utf8)
     return $tests
 }
 
@@ -126,10 +131,10 @@ FLUSH PRIVILEGES;
         $mavenArgs = @(
             '-B', '-ntp',
             '-Dmaven.repo.local=C:/AboutPATH/maven-repo',
-            '-f', (Join-Path $projectRoot 'server/pom.xml'),
-            '-Dtest=M31CrossDayAcceptanceTest,M31ControlledRollbackTest',
-            'test'
+            '-f', (Join-Path $projectRoot 'server/pom.xml')
         )
+        if (!$FullSuite) { $mavenArgs += '-Dtest=M31CrossDayAcceptanceTest,M31ControlledRollbackTest' }
+        $mavenArgs += 'test'
         $mavenOutput = @()
         $mavenExit = 1
         Invoke-TicketBookingWithEnvironment -Settings $settings -Action {
@@ -154,25 +159,24 @@ FLUSH PRIVILEGES;
             throw ("Maven test run failed with exit code " + $mavenExit + ". See " + $logPath)
         }
         Write-Log 'Maven returned 0.'
+        $crossDayTests = Get-SurefireResult 'M31CrossDayAcceptanceTest'
+        $rollbackTests = Get-SurefireResult 'M31ControlledRollbackTest'
+        Write-Log ("Surefire: M31CrossDayAcceptanceTest tests=" + $crossDayTests +
+            ", M31ControlledRollbackTest tests=" + $rollbackTests)
+        if ($FullSuite) { $null = Get-SurefireResult 'M32ClosingIntegrationTest' }
+
+        # The next run replaces the fixture, so export it while still holding the lock.
+        $readLedger = Join-Path $PSScriptRoot 'Read-M31Ledger.ps1'
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $readLedger -Output $ledgerPath
+        if ($LASTEXITCODE -ne 0) {
+            throw ("Ledger generation failed with exit code " + $LASTEXITCODE + ". See " + $readLedger)
+        }
     } finally {
         $lock.Close()
         if (Test-Path -LiteralPath $lockPath) { Remove-Item -LiteralPath $lockPath -Force }
         Write-Log 'Maven lock released.'
     }
 
-    $crossDayTests = Get-SurefireResult 'M31CrossDayAcceptanceTest'
-    $rollbackTests = Get-SurefireResult 'M31ControlledRollbackTest'
-    Write-Log ("Surefire: M31CrossDayAcceptanceTest tests=" + $crossDayTests +
-        ", M31ControlledRollbackTest tests=" + $rollbackTests)
-
-    # Generate the machine-readable ledger from the rows the tests intentionally left behind.
-    $readLedger = Join-Path $PSScriptRoot 'Read-M31Ledger.ps1'
-    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $readLedger 2>&1 | ForEach-Object { Write-Host "$_" }
-    if ($LASTEXITCODE -ne 0) {
-        throw ("Ledger generation failed with exit code " + $LASTEXITCODE + ". See " + $readLedger)
-    }
-
-    $ledgerPath = Join-Path (Join-Path $projectRoot ("docs/M3.1/" + $evidenceName)) ('M31' + (@([char]0x8DE8, [char]0x65E5, [char]0x8D26, [char]0x672C) -join '') + '.json')
     $exitCode = 0
     Write-Host ''
     Write-Host 'PASS: M31 cross-day acceptance and controlled rollback.'

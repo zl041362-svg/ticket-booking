@@ -5,6 +5,7 @@ import cn.edu.sunshine.ticketbooking.auth.AccountService.Principal;
 import cn.edu.sunshine.ticketbooking.auth.CheckerAccountService;
 import org.springframework.http.HttpStatus;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,12 +27,14 @@ class TicketRedemptionService {
     private final TicketOrderRepository orders;
     private final CheckerAccountService checkers;
     private final Clock clock;
+    private final ReportWriteGate reportWriteGate;
 
-    TicketRedemptionService(JdbcClient jdbc, TicketOrderRepository orders, CheckerAccountService checkers, Clock clock) {
+    TicketRedemptionService(JdbcClient jdbc, TicketOrderRepository orders, CheckerAccountService checkers, Clock clock, ReportWriteGate reportWriteGate) {
         this.jdbc = jdbc;
         this.orders = orders;
         this.checkers = checkers;
         this.clock = clock;
+        this.reportWriteGate = reportWriteGate;
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -46,6 +49,7 @@ class TicketRedemptionService {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Receipt confirm(Principal checker, String rawCode, String rawRequest) {
+        reportWriteGate.enterWriter();
         String code = ticketCode(rawCode);
         String request = requestId(rawRequest);
         // Grant replacement takes this same account lock. Refunds and redemptions share the order lock.
