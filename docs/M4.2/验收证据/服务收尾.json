@@ -1,0 +1,14 @@
+{
+  "formalBatch": "4e72758ceb",
+  "trialBatch": "d6900cac34",
+  "checkedAt": "2026-12-08T03:12:38.7772262+08:00",
+  "expectedRoundCount": 18,
+  "resultFiles": 18,
+  "listeningPorts": [],
+  "matchingJavaProcesses": [],
+  "checkedPorts": [
+    18085,
+    3306
+  ],
+  "runnerExitCode": 0
+}

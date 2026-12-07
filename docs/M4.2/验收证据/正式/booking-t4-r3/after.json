@@ -1,0 +1,18 @@
+{
+  "sold": 0,
+  "orders": 10935,
+  "accounts": 13,
+  "capacity": 100000,
+  "reserved": 10935,
+  "sessions": 5,
+  "tourists": 12,
+  "available": 89065,
+  "migrations": 16,
+  "attractions": 2,
+  "ticketTypes": 9,
+  "tokenSessions": 13,
+  "repeatableSeeds": 5,
+  "failedMigrations": 0,
+  "reservationEvents": 10935,
+  "seedAndCreationQuotaEvents": 5
+}

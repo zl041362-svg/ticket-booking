@@ -1,0 +1,47 @@
+{
+  "dbOrigin": "127.0.0.1:3306",
+  "jmeterJarSha256": "9C18010142B88CBA2659A8471BE414B34DD993E181BB10D6218FBAB3E7B8712B",
+  "baseline": "9a93d30e7f58dce66bc173c53a33f422578b40fd",
+  "jmeter": "5.6.3",
+  "jmeterFilesSha256": [
+    {
+      "file": "classify.groovy",
+      "sha256": "8935FCF0FC49B127EE6118A3DFEDBE47BD45C83F3B8CF545E99434ACAFDC6F5C"
+    },
+    {
+      "file": "measure.py",
+      "sha256": "8A3DAF3B073E51724CBF4E4E34E468BB0CE83E44312BF26E684B080FE0040C3B"
+    },
+    {
+      "file": "performance.jmx",
+      "sha256": "587C26400C71CC6BA4AC5FEF9B592DC30D90589E88A08C98BC64B74243607B47"
+    },
+    {
+      "file": "prepare.groovy",
+      "sha256": "76E8E94EF5A1F3DCC48F30501E082014C2CB686D4213349D6F7658F0EA25B633"
+    },
+    {
+      "file": "protocol.json",
+      "sha256": "54CD8F91D89A613E416BFC1336D0421493472F9CBF4138A4CE6A0302D445AA43"
+    }
+  ],
+  "testCodeHead": "9a93d30e7f58dce66bc173c53a33f422578b40fd",
+  "os": {
+    "Caption": "Microsoft Windows 11 专业工作站版",
+    "Version": "10.0.26300",
+    "TotalVisibleMemorySize": 32733008
+  },
+  "batch": "d6900cac34",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "jarSha256": "C6EC78111501FAA9809D6562AA2F851E22DA25BCB391E49A997F9D6C23131148",
+  "origin": "http://127.0.0.1:18085",
+  "mode": "Trial",
+  "colocatedDriverApplicationAndDatabase": true,
+  "appAndDriverHeap": "256m–768m",
+  "mysql": "8.4.13",
+  "cpu": {
+    "Name": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+    "NumberOfCores": 12,
+    "NumberOfLogicalProcessors": 24
+  }
+}

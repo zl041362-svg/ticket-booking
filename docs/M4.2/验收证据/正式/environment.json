@@ -1,0 +1,61 @@
+{
+  "jarSha256": "C6EC78111501FAA9809D6562AA2F851E22DA25BCB391E49A997F9D6C23131148",
+  "cpu": {
+    "Name": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+    "NumberOfCores": 12,
+    "NumberOfLogicalProcessors": 24
+  },
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "jmeterFilesSha256": [
+    {
+      "sha256": "8935FCF0FC49B127EE6118A3DFEDBE47BD45C83F3B8CF545E99434ACAFDC6F5C",
+      "file": "classify.groovy"
+    },
+    {
+      "sha256": "8A3DAF3B073E51724CBF4E4E34E468BB0CE83E44312BF26E684B080FE0040C3B",
+      "file": "measure.py"
+    },
+    {
+      "sha256": "587C26400C71CC6BA4AC5FEF9B592DC30D90589E88A08C98BC64B74243607B47",
+      "file": "performance.jmx"
+    },
+    {
+      "sha256": "76E8E94EF5A1F3DCC48F30501E082014C2CB686D4213349D6F7658F0EA25B633",
+      "file": "prepare.groovy"
+    },
+    {
+      "sha256": "54CD8F91D89A613E416BFC1336D0421493472F9CBF4138A4CE6A0302D445AA43",
+      "file": "protocol.json"
+    }
+  ],
+  "testCodeHead": "8751ef52c49c2f731587d88f063cc8e87c95aa2d",
+  "batch": "4e72758ceb",
+  "appAndDriverHeap": "256m–768m",
+  "origin": "http://127.0.0.1:18085",
+  "baseline": "9a93d30e7f58dce66bc173c53a33f422578b40fd",
+  "poolMaximumConnections": 5,
+  "jmeter": "5.6.3",
+  "os": {
+    "Caption": "Microsoft Windows 11 专业工作站版",
+    "Version": "10.0.26300",
+    "TotalVisibleMemorySize": 32733008
+  },
+  "jmeterJarSha256": "9C18010142B88CBA2659A8471BE414B34DD993E181BB10D6218FBAB3E7B8712B",
+  "dbOrigin": "127.0.0.1:3306",
+  "mode": "Formal",
+  "colocatedDriverApplicationAndDatabase": true,
+  "fileSystemVolume": {
+    "DriveLetter": "C",
+    "FileSystem": "NTFS"
+  },
+  "mysqlSettings": {
+    "binaryLog": 0,
+    "syncBinlog": 1,
+    "maxConnections": 151,
+    "bufferPoolBytes": 268435456,
+    "flushLogAtCommit": 1,
+    "transactionIsolation": "REPEATABLE-READ"
+  },
+  "startedAt": "2026-12-08T02:57:07.4899944+08:00",
+  "mysql": "8.4.13"
+}

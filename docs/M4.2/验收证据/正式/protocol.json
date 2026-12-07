@@ -1,0 +1,16 @@
+{
+  "seed": 4201208,
+  "scenarioOrder": ["query", "booking"],
+  "querySessions": ["DEMO-AM-001", "M21-QL-AM-001", "M21-YX-AM-001"],
+  "bookingSession": "M42-BOOK-001",
+  "bookingCapacity": 100000,
+  "bookingQuantity": 1,
+  "bookingTicketType": "ADULT",
+  "bookingUnitPriceFen": 8000,
+  "registeredTouristsPerRound": 12,
+  "rampSeconds": 1,
+  "thinkTimeMillis": 5,
+  "tailSeconds": 4,
+  "trial": {"threads": [2], "warmupSeconds": 5, "sampleSeconds": 8, "repeats": 1},
+  "formal": {"threads": [1, 4, 12], "warmupSeconds": 8, "sampleSeconds": 20, "repeats": 3}
+}
