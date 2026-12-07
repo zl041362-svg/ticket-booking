@@ -293,7 +293,8 @@ class M41CompetitionIntegrationTest {
         Slot other = slot("B", 6);
         String tourist = tourist("c");
         String targetOrder = expect(book(target, tourist, "target", "ADULT", 2), 201).body().path("orderNo").asText();
-        String otherOrder = expect(book(other, tourist, "other", "ADULT", 2), 201).body().path("orderNo").asText();
+        String otherTourist = tourist("d");
+        String otherOrder = expect(book(other, otherTourist, "other", "ADULT", 2), 201).body().path("orderNo").asText();
         moveTo(SALE.plusSeconds(30));
         expect(pay(tourist, targetOrder), 200);
         var targetScope = scope(target);
@@ -307,7 +308,7 @@ class M41CompetitionIntegrationTest {
         var pool = Executors.newSingleThreadExecutor();
         try {
             var payment = pool.submit(() -> transaction().execute(status -> {
-                Call response = expect(unchecked(() -> pay(tourist, otherOrder)), 200);
+                Call response = expect(unchecked(() -> pay(otherTourist, otherOrder)), 200);
                 written.countDown();
                 await(release);
                 return response;
