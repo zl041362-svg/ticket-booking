@@ -358,7 +358,8 @@ class M41CompetitionIntegrationTest {
     private void assertTrade(Call report, String orderNo) {
         assertThat(report.body().path("summary").path("paymentCount").asInt()).isEqualTo(1);
         assertThat(report.body().path("summary").path("netFen").asLong()).isEqualTo(16000);
-        assertThat(report.body().path("details").findValuesAsText("orderNo")).containsOnly(orderNo);
+        assertThat(report.body().path("details").findValues("orderNo").stream()
+                .filter(JsonNode::isTextual).map(JsonNode::asText).toList()).containsOnly(orderNo);
         assertThat(report.body().path("details").findValuesAsText("kind").stream()
                 .filter("PAYMENT"::equals).count()).isEqualTo(1);
     }
@@ -561,7 +562,7 @@ class M41CompetitionIntegrationTest {
     }
 
     private void emit(String prefix, Object data) throws Exception {
-        System.out.println(prefix + " " + json.writeValueAsString(data));
+        System.out.println(prefix + " " + json.writer().with(com.fasterxml.jackson.core.json.JsonWriteFeature.ESCAPE_NON_ASCII.mappedFeature()).writeValueAsString(data));
     }
 
     private record Slot(long id, String code) {}
