@@ -1,0 +1,32 @@
+{
+  "sourceCommit": "fdb29cb33d25c2a53670998845def517defca5c3",
+  "mysqlVersion": "8.4.13",
+  "tableCountBeforeStart": 0,
+  "migrationsAndSeeds": {
+    "sessions": 4,
+    "versions": "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16",
+    "attractions": 2,
+    "ticketTypes": 8,
+    "creationEvents": 4,
+    "reportGateRows": 1,
+    "repeatableSeeds": 5,
+    "failedMigrations": 0
+  },
+  "pageViaVitePreview": 200,
+  "verifiedLaunches": 2,
+  "orderAndReportAfterRestart": {
+    "orderNo": "TB-3FF7BDA13A304F87BC6F1491C1E7F878",
+    "status": "PAID",
+    "date": "2026-12-07",
+    "paidFen": 16000,
+    "netFen": 16000,
+    "paymentCount": 1,
+    "issued": 2,
+    "capacity": 6,
+    "available": 4,
+    "reserved": 0,
+    "sold": 2
+  },
+  "temporaryDatabaseCleaned": true,
+  "mysqlWasAlreadyRunning": false
+}
