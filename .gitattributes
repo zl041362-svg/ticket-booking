@@ -1,2 +1,5 @@
 # Preserve LF on checkout so documented SQL file hashes match across platforms.
 /server/src/main/resources/db/**/*.sql text eol=lf
+
+# Keep the original bytes so M4.1 raw evidence hashes survive checkout.
+/docs/M4.1/**/*.ndjson -text whitespace=cr-at-eol

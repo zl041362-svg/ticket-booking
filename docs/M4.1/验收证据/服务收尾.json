@@ -1,0 +1,18 @@
+{
+  "verifiedAt": "2026-12-08T02:35:45.3902162+08:00",
+  "stoppedBatchPorts": [
+    3306,
+    18084,
+    4178,
+    9424
+  ],
+  "retainedIdeServer": [
+    {
+      "LocalPort": 57263,
+      "OwningProcess": 27708
+    }
+  ],
+  "evidenceBatch": "Delivery-278f4ed00c93",
+  "jmeterVersionCommand": "Java 17, ApacheJMeter.jar -v",
+  "jmeterVersion": "5.6.3"
+}

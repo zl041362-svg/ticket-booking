@@ -1,0 +1,20 @@
+{
+  "businessBaseline": "fdb29cb33d25c2a53670998845def517defca5c3",
+  "java17": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "node": "v24.15.0",
+  "npm": "11.12.1",
+  "appJarSha256": "C6EC78111501FAA9809D6562AA2F851E22DA25BCB391E49A997F9D6C23131148",
+  "adminIndexSha256": "649F4EDE66BA0B2411E1758B2F47133954940C7DF1ED2D21F1B94757C5D044F3",
+  "wechatAppSha256": "0BA3964419C4CE67A544E45D4292EDEAE8BB893704BE3E51ABF461CF72809B8F",
+  "wechatOrderPageSha256": "A4606E59A8ED468AE62B3C3D13316D458E0ACDF8FE5E4F92724A7DA2ECE5BDBE",
+  "checkedSourcePaths": [
+    "server/src/main",
+    "server/pom.xml",
+    "admin-web",
+    "weixing",
+    "shared",
+    "scripts/Start-Local.ps1",
+    "scripts/Build-WeChat.ps1"
+  ],
+  "sourceChangesSinceBaseline": []
+}

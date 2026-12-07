@@ -1,0 +1,40 @@
+{
+  "batch": "5bdbda916b3a",
+  "mode": "Trial",
+  "executedHead": "cd77e35005eb7b18bc5a7ceecd6cad2b8db1d01d",
+  "businessBaseline": "fdb29cb33d25c2a53670998845def517defca5c3",
+  "mysqlVersion": "8.4.13",
+  "initialTables": 0,
+  "records": 3,
+  "roundCounts": [
+    {
+      "rounds": 1,
+      "scenario": "LAST_SEAT"
+    },
+    {
+      "rounds": 1,
+      "scenario": "PAYMENT_EXPIRY"
+    },
+    {
+      "rounds": 1,
+      "scenario": "REFUND_REDEMPTION"
+    }
+  ],
+  "businessRejections": [
+    {
+      "count": 1,
+      "code": "QUOTA_INSUFFICIENT"
+    },
+    {
+      "count": 1,
+      "code": "REFUND_FROZEN"
+    }
+  ],
+  "systemFailures": 0,
+  "preparationFailures": 0,
+  "approvalAccepted202": 1,
+  "crossAttractionCheck": false,
+  "rawSha256": "D6A95C21D64CB14FF7E0FCDF7EFD240A26737B423C0B533DD6C3ACC68DEC97F7",
+  "temporarySchemaRemoved": true,
+  "mysqlStartedByVerifier": true
+}
