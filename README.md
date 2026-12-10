@@ -1,6 +1,6 @@
 # 旅游景点门票预订系统
 
-Java 17 和 MySQL 8.4 为微信小程序和网页后台提供统一的票务接口。M4.1 已完成固定版本与三类正式竞争，M4.2 已完成两类 JMeter 性能实测。
+Java 17 和 MySQL 8.4 为微信小程序和网页后台提供统一的票务接口。M0 至 M4.2 已验收，固定版本见 [M4.1 基线](https://github.com/zl041362-svg/ticket-booking/tree/m4.1-baseline) 和 [M4.2 基线](https://github.com/zl041362-svg/ticket-booking/tree/m4.2-baseline)。
 
 当前进入 M4.3 现场准备。[阶段收尾与现场交接](<docs/M4/阶段收尾与现场交接.md>) 汇总已验收材料、三套现场样本和观察记录要求。环境和空库复建见 [M4.1 复建说明](<docs/M4.1/复建与交接.md>)，项目范围见 [实施计划](<docs/交付依据/毕业设计实施计划.md>) 与 [PRD](<docs/交付依据/旅游景点门票预订系统_PRD.md>)。
 
@@ -11,7 +11,7 @@ Java 17 和 MySQL 8.4 为微信小程序和网页后台提供统一的票务接�
 | 本地启动、构建与验收夹具 | [正式脚本](scripts/) · [本地启动步骤](#在这台电脑上启动) |
 | 后端、数据库迁移和正式集成测试 | [后端源码](server/src/main/) · [Flyway 迁移](server/src/main/resources/db/migration/) · [集成测试](server/src/test/) |
 | 网页后台、微信端和共用契约 | [网页源码](admin-web/src/) · [微信端说明](weixing/README.md) · [共享模块](shared/) |
-| M2.3 开工所需的输入 | [四组退款状态样本及复建命令](<docs/M2.2/交接说明_12.06.md>) |
+| 当前阶段、需求与验收证据 | [M4.3 现场准备](<docs/M4/阶段收尾与现场交接.md>) · [需求验收索引](<docs/需求验收索引.md>) |
 | 正式报告、截图和历史计划 | [交付目录](docs/) · [历史计划](<docs/历史计划/>) |
 
 ## 阶段记录
