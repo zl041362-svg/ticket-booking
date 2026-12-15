@@ -85,7 +85,11 @@
           <text>应付金额（按当前票价）</text>
           <text class="price">{{ estimate }}</text>
         </view>
-        <text v-if="!available" class="notice">本场余票已用完。</text>
+        <text v-if="bookReason === 'TEMPORARY_CLOSURE'" class="notice">临时闭园，本场暂不可购票。</text>
+        <text v-else-if="bookReason === 'SALES_PAUSED'" class="notice">本场暂停销售。</text>
+        <text v-else-if="bookReason === 'SALES_CLOSED'" class="notice">本场已停售。</text>
+        <text v-else-if="selectedTicket && selectedTicket.refundPolicyCode === 'LEGACY_UNSPECIFIED'" class="notice">退票条件待确认，请选择其他票种。</text>
+        <text v-else-if="!available" class="notice">本场余票已用完。</text>
         <text v-else-if="!viewer" class="muted">登录后可提交本次预订。</text>
         <button v-if="viewer" class="action main" :disabled="!canBook" :loading="orderBusy" @tap="submitBooking">提交订单</button>
         <text v-if="bookingMessage" class="notice">{{ bookingMessage }}</text>
@@ -112,15 +116,16 @@ import {
 import { clearSession, loadSession, saveSession } from '../services/session-store.js'
 
 const rejectedOrderCodes = {
-  400: ['INVALID_INPUT'],
+  400: ['INVALID_INPUT', 'OFFER_REQUIRED'],
   403: ['FORBIDDEN'],
   404: ['NOT_FOUND'],
-  409: ['REQUEST_CONFLICT', 'SALES_CLOSED', 'QUOTA_INSUFFICIENT'],
+  409: ['OFFER_CHANGED', 'POLICY_UNCONFIRMED', 'SALES_PAUSED', 'TEMPORARY_CLOSURE', 'REQUEST_CONFLICT', 'SALES_CLOSED', 'QUOTA_INSUFFICIENT'],
 }
 
 export default {
   props: {
     sessionCode: { type: String, required: true },
+    bookReason: { type: String, default: '' },
     sessionReady: { type: Boolean, required: true },
     available: { type: Number, required: true },
   },
@@ -139,7 +144,8 @@ export default {
     selectedTicket() { return this.ticketTypes.find((ticket) => ticket.code === this.selectedCode) },
     estimate() { return this.selectedTicket ? money(this.selectedTicket.unitPriceFen * this.quantity) : '—' },
     canBook() {
-      return this.sessionReady && this.viewer && this.selectedTicket && this.quantity >= 1 &&
+      return this.sessionReady && this.viewer && !this.bookReason && this.selectedTicket &&
+        ['FULL_REFUND_BEFORE_START', 'NO_REFUND'].includes(this.selectedTicket.refundPolicyCode) && this.quantity >= 1 &&
         this.quantity <= this.available && !this.orderBusy && !this.authBusy && !this.pending && this.recoveryLoaded
     },
     statusLabel() {
@@ -322,6 +328,8 @@ export default {
         sessionCode: this.sessionCode,
         ticketTypeCode: this.selectedCode,
         quantity: this.quantity,
+        expectedUnitPriceFen: this.selectedTicket.unitPriceFen,
+        expectedPolicyCode: this.selectedTicket.refundPolicyCode,
       }
       try {
         uni.setStorageSync(orderStorageKeys(viewer).pending, pending)
@@ -345,6 +353,13 @@ export default {
           uni.showToast({ title: '订单已预留', icon: 'success' })
         } else if (rejectedOrderCodes[res.statusCode]?.includes(res.data?.code)) {
           this.finishPending(viewer, false)
+          if (res.data.code === 'OFFER_CHANGED' && res.data.latestOffer) {
+            const offer = res.data.latestOffer
+            const type = this.ticketTypes.find(item => item.code === pending.ticketTypeCode)
+            if (type) Object.assign(type, offer)
+            this.bookingMessage = '报价已变更为 ' + money(offer.unitPriceFen) + ' / 张，' + offer.refundRule + '。确认后请重新提交。'
+            return
+          }
           this.bookingMessage = res.data?.detail || '未能创建订单，请刷新后再试。'
           this.$emit('quota-changed')
         } else {

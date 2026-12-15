@@ -1,6 +1,7 @@
 package cn.edu.sunshine.ticketbooking.order;
 
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
+import cn.edu.sunshine.ticketbooking.catalog.Restrictions;
 import cn.edu.sunshine.ticketbooking.auth.AccountService.Principal;
 import cn.edu.sunshine.ticketbooking.auth.CheckerAccountService;
 import org.springframework.http.HttpStatus;
@@ -10,12 +11,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
-import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.UUID;
 
@@ -26,14 +25,14 @@ class TicketRedemptionService {
     private final JdbcClient jdbc;
     private final TicketOrderRepository orders;
     private final CheckerAccountService checkers;
-    private final Clock clock;
+    private final Restrictions restrictions;
     private final ReportWriteGate reportWriteGate;
 
-    TicketRedemptionService(JdbcClient jdbc, TicketOrderRepository orders, CheckerAccountService checkers, Clock clock, ReportWriteGate reportWriteGate) {
+    TicketRedemptionService(JdbcClient jdbc, TicketOrderRepository orders, CheckerAccountService checkers, Restrictions restrictions, ReportWriteGate reportWriteGate) {
         this.jdbc = jdbc;
         this.orders = orders;
         this.checkers = checkers;
-        this.clock = clock;
+        this.restrictions = restrictions;
         this.reportWriteGate = reportWriteGate;
     }
 
@@ -41,10 +40,12 @@ class TicketRedemptionService {
     public Preview preview(Principal checker, String rawCode) {
         Ticket ticket = findTicket(ticketCode(rawCode));
         requireGrant(checker, ticket.attractionId());
-        Denial denial = denial(ticket.orderStatus(), ticket.ticketStatus(), ticket.startsAt(), ticket.endsAt(), clock.instant());
+        var w = restrictions.inspectForPreview(ticket.attractionId(), ticket.startsAt(), ticket.endsAt());
+        Denial denial = denial(ticket.orderStatus(), ticket.ticketStatus(), ticket.startsAt(), ticket.endsAt(), w);
         return new Preview(ticket.ticketCode(), ticket.orderNo(), ticket.attractionCode(), ticket.attractionName(),
                 ticket.startsAt(), ticket.endsAt(), ticket.ticketStatus(), denial == null,
-                denial == null ? null : denial.code(), denial == null ? null : denial.detail());
+                denial == null ? null : denial.code(), denial == null ? null : denial.detail(),
+                denial == null, denial == null ? null : denial.code(), boundary(w, ticket.startsAt(), ticket.endsAt()));
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -71,10 +72,11 @@ class TicketRedemptionService {
                 .orElseThrow(() -> TicketingException.notFound("未找到电子票"));
         String status = jdbc.sql("SELECT status FROM electronic_tickets WHERE id = :id FOR UPDATE")
                 .param("id", ticket.ticketId()).query(String.class).single();
-        Instant now = clock.instant().truncatedTo(ChronoUnit.MICROS);
-        Denial denial = denial(order.order().status(), status, order.order().startsAt(), order.order().endsAt(), now);
+        var w = restrictions.lock(ticket.attractionId(), ticket.startsAt().toLocalDateTime(), ticket.endsAt().toLocalDateTime(), false);
+        Instant now = w.now().toInstant();
+        Denial denial = denial(order.order().status(), status, order.order().startsAt(), order.order().endsAt(), w);
         if (denial != null) {
-            throw TicketingException.conflict(denial.code(), denial.detail());
+            throw TicketingException.conflict(denial.code(), denial.detail()).boundary(boundary(w, ticket.startsAt(), ticket.endsAt()));
         }
 
         int changed = jdbc.sql("UPDATE electronic_tickets SET status = 'USED' WHERE id = :id AND status = 'UNUSED'")
@@ -160,7 +162,12 @@ class TicketRedemptionService {
         }
     }
 
-    private static Denial denial(String order, String ticket, OffsetDateTime starts, OffsetDateTime ends, Instant now) {
+    static OffsetDateTime boundary(Restrictions.Window w, OffsetDateTime start, OffsetDateTime end) {
+        return w.until(w.now().isBefore(start) ? start : end);
+    }
+
+    static Denial denial(String order, String ticket, OffsetDateTime starts, OffsetDateTime ends, Restrictions.Window w) {
+        Instant now = w.now().toInstant();
         if (order.equals("REFUND_REVIEWING") || order.equals("REFUNDING")) {
             return new Denial("REFUND_FROZEN", "退票办理中，暂不可核销");
         }
@@ -171,6 +178,7 @@ class TicketRedemptionService {
         if (!order.equals("PAID") || !ticket.equals("UNUSED")) {
             return new Denial("ORDER_NOT_PAID", "订单或电子票当前不可核销");
         }
+        if (w.closed()) return new Denial("TEMPORARY_CLOSURE", "闭园期间不能核销");
         if (now.isBefore(starts.toInstant())) return new Denial("SESSION_NOT_STARTED", "尚未到入园时段");
         if (!now.isBefore(ends.toInstant())) return new Denial("SESSION_ENDED", "入园时段已结束");
         return null;
@@ -187,7 +195,7 @@ class TicketRedemptionService {
         return raw;
     }
 
-    private record Denial(String code, String detail) { }
+    record Denial(String code, String detail) { }
     private record StoredReceipt(long attractionId, Receipt receipt) { }
     private record Ticket(long ticketId, String ticketCode, String ticketStatus, long orderId, String orderNo,
                           String orderStatus, long attractionId, String attractionCode, String attractionName,
@@ -195,7 +203,8 @@ class TicketRedemptionService {
 
     record Preview(String ticketCode, String orderNo, String attractionCode, String attractionName,
                    OffsetDateTime startsAt, OffsetDateTime endsAt, String ticketStatus,
-                   boolean canConfirm, String code, String detail) { }
+                   boolean canConfirm, String code, String detail, boolean canRedeem,
+                   String redeemReason, OffsetDateTime nextBoundaryAt) { }
     record Receipt(String redemptionNo, String requestId, String ticketCode, String orderNo, String attractionCode,
                    String checkerUsername, OffsetDateTime redeemedAt, int usedCount, int ticketCount, boolean replayed) { }
 }

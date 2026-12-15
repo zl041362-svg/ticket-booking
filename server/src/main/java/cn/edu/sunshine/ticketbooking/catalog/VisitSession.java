@@ -10,7 +10,7 @@ public record VisitSession(
         OffsetDateTime startsAt,
         OffsetDateTime endsAt,
         OffsetDateTime salesCutoffAt,
-        Quota quota) {
+        Quota quota, boolean canBook, String bookReason, OffsetDateTime nextBoundaryAt) {
 
     public record Quota(int capacity, int available, int reserved, int sold) {
     }

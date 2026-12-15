@@ -1,14 +1,13 @@
 package cn.edu.sunshine.ticketbooking.order;
 
-import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.UUID;
 
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
+import cn.edu.sunshine.ticketbooking.catalog.Restrictions;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.BookingSlot;
 import cn.edu.sunshine.ticketbooking.catalog.TicketTypeCatalog;
@@ -29,14 +28,16 @@ class TicketOrderService {
     private final TicketOrderRepository orders;
     private final SessionQuotaCommands quota;
     private final TicketTypeCatalog ticketTypes;
-    private final Clock clock;
+    private final Restrictions restrictions;
+    @org.springframework.beans.factory.annotation.Value("${ticketing.offer.required:false}")
+    private boolean requireOffer;
     private final ReportWriteGate reportWriteGate;
 
-    TicketOrderService(TicketOrderRepository orders, SessionQuotaCommands quota, TicketTypeCatalog ticketTypes, Clock clock, ReportWriteGate reportWriteGate) {
+    TicketOrderService(TicketOrderRepository orders, SessionQuotaCommands quota, TicketTypeCatalog ticketTypes, Restrictions restrictions, ReportWriteGate reportWriteGate) {
         this.orders = orders;
         this.quota = quota;
         this.ticketTypes = ticketTypes;
-        this.clock = clock;
+        this.restrictions = restrictions;
         this.reportWriteGate = reportWriteGate;
     }
 
@@ -56,16 +57,28 @@ class TicketOrderService {
             return new Created(saved, false);
         }
 
+        if (requireOffer && request.expectedUnitPriceFen() == null) {
+            throw new TicketingException(HttpStatus.BAD_REQUEST,"OFFER_REQUIRED","请更新客户端后重新选票");
+        }
         BookingSlot slot = quota.lockBookingSlot(request.sessionCode())
                 .orElseThrow(() -> TicketingException.notFound("场次不存在"));
         Selection selection = ticketTypes.lockSelection(slot.id(), request.ticketTypeCode());
-        Instant time = clock.instant().truncatedTo(ChronoUnit.MICROS);
+        var window = restrictions.lock(slot.attractionId(), slot.startsAt(), slot.endsAt(), false);
+        Instant time = window.now().toInstant();
+        window.checkSale(false);
         OffsetDateTime cutoff = slot.salesCutoffAt().atZone(TICKETING_ZONE).toOffsetDateTime();
         if (!time.isBefore(cutoff.toInstant())) {
             throw TicketingException.conflict("SALES_CLOSED", "该场次已停售");
         }
         if (request.quantity() > slot.quota().available()) {
             throw TicketingException.conflict("QUOTA_INSUFFICIENT", "场次剩余票额不足");
+        }
+        if (RefundPolicy.LEGACY_UNSPECIFIED.equals(selection.refundPolicyCode())) {
+            throw TicketingException.conflict("POLICY_UNCONFIRMED","该票种退票条件待管理员确认");
+        }
+        if (request.expectedUnitPriceFen()!=null && (request.expectedUnitPriceFen()!=selection.unitPriceFen()
+                || !request.expectedPolicyCode().equals(selection.refundPolicyCode()))) {
+            throw TicketingException.offerChanged(selection.unitPriceFen(),selection.refundPolicyCode(),selection.refundRule());
         }
         long totalPriceFen = (long) selection.unitPriceFen() * request.quantity();
         if (totalPriceFen > MAX_EXACT_CLIENT_AMOUNT) {

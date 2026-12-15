@@ -26,7 +26,9 @@ export function validOrder(order) {
 
 export function matchesRequest(order, pending) {
   return validOrder(order) && ['requestId', 'sessionCode', 'ticketTypeCode', 'quantity']
-    .every((field) => order[field] === pending[field])
+    .every((field) => order[field] === pending[field]) &&
+    (pending.expectedUnitPriceFen == null || (pending.expectedUnitPriceFen === order.unitPriceFen &&
+      pending.expectedPolicyCode === order.refundPolicy?.code))
 }
 
 export function orderStorageKeys(viewer) {

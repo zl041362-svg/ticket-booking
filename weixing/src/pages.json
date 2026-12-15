@@ -10,6 +10,10 @@
       }
     },
     {
+      "path": "pages/orders/orders",
+      "style": { "navigationBarTitleText": "我的订单", "enablePullDownRefresh": true }
+    },
+    {
       "path": "pages/attraction/attraction",
       "style": {
         "navigationBarTitleText": "景点详情",

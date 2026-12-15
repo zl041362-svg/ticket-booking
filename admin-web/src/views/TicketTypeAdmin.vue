@@ -15,13 +15,13 @@ const loading = ref(false)
 const loadError = ref('')
 
 const selectedCode = ref('')
-const createForm = reactive({ code: '', name: '', price: '', refundRule: '' })
+const createForm = reactive({ code: '', name: '', price: '', policy: '' })
 const createRequestId = ref(newRequestId('m21-tt'))
 const creating = ref(false)
 const createError = ref('')
 const createResult = ref(null)
 
-const editForm = reactive({ name: '', price: '', refundRule: '' })
+const editForm = reactive({ name: '', price: '', policy: '' })
 const editRequestId = ref('')
 const editing = ref(false)
 const editError = ref('')
@@ -46,7 +46,7 @@ async function load(requested = sessionCode.value) {
       selectedCode.value = ''
       editForm.name = ''
       editForm.price = ''
-      editForm.refundRule = ''
+      editForm.policy = ''
       editResult.value = null
     }
   } catch (error) {
@@ -61,7 +61,7 @@ function selectType(type, keepResult = false) {
   selectedCode.value = type.code
   editForm.name = type.name
   editForm.price = fenToYuanInput(type.unitPriceFen)
-  editForm.refundRule = type.refundRule
+  editForm.policy = ['FULL_REFUND_BEFORE_START', 'NO_REFUND'].includes(type.refundPolicyCode) ? type.refundPolicyCode : ''
   editRequestId.value = newRequestId('m21-tt-edit')
   if (!keepResult) {
     editError.value = ''
@@ -78,7 +78,7 @@ function createProblem() {
   if (parseYuanFen(createForm.price) === null) {
     return '单价需为整数分（最多两位小数，不超过 21474836.47 元）。'
   }
-  if (!isNonBlank(createForm.refundRule, 1, 255)) return '退票条件必填，最多 255 个字符。'
+  if (!isNonBlank(createForm.policy, 1, 255)) return '请选择退票策略。'
   if (!isRequestId(createRequestId.value.trim())) {
     return '请求标识需为 1–64 位字母、数字、下划线或连字符。'
   }
@@ -101,7 +101,7 @@ async function submitCreate() {
       code: createForm.code.trim().toUpperCase(),
       name: createForm.name.trim(),
       unitPriceFen: parseYuanFen(createForm.price),
-      refundRule: createForm.refundRule.trim(),
+      refundPolicyCode: createForm.policy,
     }, adminSession.token)
     createResult.value = result
     createRequestId.value = newRequestId('m21-tt')
@@ -122,7 +122,7 @@ function editProblem() {
   if (parseYuanFen(editForm.price) === null) {
     return '单价需为整数分（最多两位小数，不超过 21474836.47 元）。'
   }
-  if (!isNonBlank(editForm.refundRule, 1, 255)) return '退票条件必填，最多 255 个字符。'
+  if (!isNonBlank(editForm.policy, 1, 255)) return '请选择退票策略。'
   if (!isRequestId(editRequestId.value.trim())) {
     return '请求标识需为 1–64 位字母、数字、下划线或连字符。'
   }
@@ -143,7 +143,7 @@ async function submitEdit() {
       requestId: editRequestId.value.trim(),
       name: editForm.name.trim(),
       unitPriceFen: parseYuanFen(editForm.price),
-      refundRule: editForm.refundRule.trim(),
+      refundPolicyCode: editForm.policy,
     }, adminSession.token)
     editResult.value = result
     await load(data.value.sessionCode)
@@ -258,8 +258,11 @@ watch(() => adminSession.token, (token) => {
             </div>
             <div class="field form-wide">
               <label for="new-tt-refund">退票条件</label>
-              <textarea id="new-tt-refund" v-model="createForm.refundRule" rows="2" maxlength="255"
-                placeholder="如 场次开始前且整单未核销，可申请整单退票。" :disabled="creating" required></textarea>
+              <select id="new-tt-refund" v-model="createForm.policy" :disabled="creating" required>
+                <option disabled value="">请选择退票策略</option>
+                <option value="FULL_REFUND_BEFORE_START">开场前且全部未核销可整单全额退</option>
+                <option value="NO_REFUND">不可退</option>
+              </select>
             </div>
             <div class="field form-wide">
               <label for="new-tt-request-id">请求标识</label>
@@ -316,8 +319,11 @@ watch(() => adminSession.token, (token) => {
             </div>
             <div class="field form-wide">
               <label for="edit-tt-refund">退票条件</label>
-              <textarea id="edit-tt-refund" v-model="editForm.refundRule" rows="2" maxlength="255"
-                :disabled="editing" required></textarea>
+              <select id="edit-tt-refund" v-model="editForm.policy" :disabled="editing" required>
+                <option disabled value="">请选择退票策略</option>
+                <option value="FULL_REFUND_BEFORE_START">开场前且全部未核销可整单全额退</option>
+                <option value="NO_REFUND">不可退</option>
+              </select>
             </div>
             <div class="field form-wide">
               <label for="edit-tt-request-id">请求标识</label>

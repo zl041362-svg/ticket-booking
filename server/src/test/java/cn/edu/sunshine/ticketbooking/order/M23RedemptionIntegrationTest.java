@@ -153,6 +153,7 @@ class M23RedemptionIntegrationTest {
             jdbc.sql("DELETE FROM accounts WHERE username = :name").param("name", username).update();
         }
         for (long id : attractionIds) {
+            jdbc.sql("DELETE FROM attraction_closures WHERE attraction_id = :id").param("id", id).update();
             jdbc.sql("DELETE FROM attractions WHERE id = :id").param("id", id).update();
         }
     }
@@ -570,6 +571,78 @@ class M23RedemptionIntegrationTest {
     }
 
     // ---------- 辅助：HTTP ----------
+
+    private void restrict(int version, String kind, int from, int to) {
+        jdbc.sql("""
+                INSERT INTO attraction_closures(attraction_id,kind,starts_at,ends_at,published_at_utc,reason,notice,version)
+                VALUES(?,?,?,?,'2031-05-02 00:00:00','测试','测试',?)
+                """).params(attractionId, kind, SESSION_START.plusMinutes(from), SESSION_START.plusMinutes(to), version).update();
+    }
+
+    @Test
+    void overlappingClosuresRecheckAfterPreviewAndRespectMicroseconds() throws Exception {
+        String buyer = visitor("window");
+        String staff = checker("window", List.of(attractionCode));
+        String no = paidOrder(buyer, "window", 4);
+        String one = ticketCode(no, 1), two = ticketCode(no, 2), three = ticketCode(no, 3);
+        restrict(1, "TEMPORARY_CLOSURE", 10, 25);
+        restrict(2, "TEMPORARY_CLOSURE", 20, 30);
+        restrict(3, "TEMPORARY_CLOSURE", 60, 80);
+        restrict(4, "SALES_PAUSE", 0, 55);
+        String path = API + "/orders/" + no + "/issuance";
+        moveTo(START.minusNanos(1000));
+        assertCode(confirm(staff, one, requestId("early")), 409, "SESSION_NOT_STARTED");
+        moveTo(START.plusSeconds(600).minusNanos(1000));
+        assertCode(confirm(staff, one, requestId("ok")), 201, null);
+        assertThat(preview(staff, two).body().path("canRedeem").asBoolean()).isTrue();
+        moveTo(START.plusSeconds(600));
+        assertCode(confirm(staff, two, requestId("blocked")), 409, "TEMPORARY_CLOSURE");
+        var ticket = call(get(path).header("Authorization", buyer)).body().path("tickets").get(1);
+        assertThat(ticket.path("canDisplayCode").asBoolean(true)).isFalse();
+        assertThat(ticket.path("closureEndsAt").asText()).isEqualTo("2031-05-02T10:30:00+08:00");
+        moveTo(START.plusSeconds(600).plusNanos(1000));
+        assertThat(preview(staff, two).body().path("canConfirm").asBoolean(true)).isFalse();
+        moveTo(START.plusSeconds(1800).minusNanos(1000));
+        assertCode(confirm(staff, two, requestId("overlap")), 409, "TEMPORARY_CLOSURE");
+        moveTo(START.plusSeconds(1800));
+        assertCode(confirm(staff, two, requestId("restore")), 201, null);
+        moveTo(START.plusSeconds(1800).plusNanos(1000));
+        assertCode(confirm(staff, three, requestId("later")), 201, null);
+        assertCode(confirm(staff, one, requestId("again")), 409, "TICKET_ALREADY_USED");
+        assertThat(redemptionsOf(no)).isEqualTo(3);
+    }
+
+    @Test
+    void salePauseAllowsPaymentButFutureClosureBlocksUntilReopened() throws Exception {
+        String buyer = visitor("stop");
+        String no = createOrder(buyer, "before", 2);
+        restrict(1, "SALES_PAUSE", 0, 15);
+        Callable<Call> buy = () -> call(post(API + "/orders").header("Authorization", buyer)
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(Map.of(
+                        "requestId", "paused", "sessionCode", sessionCode, "ticketTypeCode", "ADULT", "quantity", 1))));
+        assertCode(buy.call(), 409, "SALES_PAUSED");
+        String path = API + "/orders/" + no;
+        Callable<Call> detail = () -> call(get(path).header("Authorization", buyer));
+        assertThat(detail.call().body().path("canPay").asBoolean()).isTrue();
+        restrict(2, "TEMPORARY_CLOSURE", 5, 20);
+        assertCode(buy.call(), 409, "TEMPORARY_CLOSURE");
+        assertThat(detail.call().body().path("canPay").asBoolean(true)).isFalse();
+        Callable<Call> pay = () -> call(post(path + "/mock-payment").header("Authorization", buyer)
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(Map.of(
+                        "requestId", "m51payment", "amountFen", 16000))));
+        assertCode(pay.call(), 409, "TEMPORARY_CLOSURE");
+        assertThat(jdbc.sql("SELECT reserved_count FROM visit_sessions WHERE id=?").param(sessionId)
+                .query(Integer.class).single()).isEqualTo(2);
+        jdbc.sql("UPDATE attraction_closures SET reopened_at_utc='2031-05-02 00:31:00' WHERE attraction_id=? AND version=2")
+                .param(attractionId).update();
+        advance(1);
+        var result = pay.call();
+        assertCode(result, 200, null);
+        assertThat(result.body().path("tickets").get(0).path("canDisplayCode").asBoolean()).isTrue();
+        assertThat(jdbc.sql("SELECT sold_count FROM visit_sessions WHERE id=?").param(sessionId)
+                .query(Integer.class).single()).isEqualTo(2);
+        assertCode(buy.call(), 409, "SALES_PAUSED");
+    }
 
     private record Call(int status, JsonNode body) { }
 

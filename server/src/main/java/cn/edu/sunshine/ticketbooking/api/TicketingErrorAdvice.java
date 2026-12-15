@@ -32,7 +32,8 @@ class TicketingErrorAdvice {
     @ExceptionHandler(TicketingException.class)
     ResponseEntity<Problem> ticketing(TicketingException exception) {
         return ResponseEntity.status(exception.status()).cacheControl(CacheControl.noStore())
-                .body(new Problem(exception.status().value(), exception.code(), exception.getMessage()));
+                .body(new Problem(exception.status().value(), exception.code(), exception.getMessage(),
+                        exception.latestOffer(), exception.nextBoundaryAt()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -70,5 +71,6 @@ class TicketingErrorAdvice {
         return ticketing(TicketingException.conflict("REQUEST_CONFLICT", exception.getMessage()));
     }
 
-    record Problem(int status, String code, String detail) { }
+    @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
+    record Problem(int status, String code, String detail, Object latestOffer, java.time.OffsetDateTime nextBoundaryAt) { }
 }

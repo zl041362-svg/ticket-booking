@@ -124,6 +124,8 @@ class M21AdminIntegrationTest {
             jdbc.sql("DELETE FROM accounts WHERE username = :name").param("name", username).update();
         }
         for (String code : allAttractions()) {
+            jdbc.sql("DELETE FROM attraction_closures WHERE attraction_id IN (SELECT id FROM attractions WHERE code=:code)")
+                    .param("code", code).update();
             jdbc.sql("DELETE FROM attractions WHERE code = :code").param("code", code).update();
         }
     }
@@ -608,6 +610,61 @@ class M21AdminIntegrationTest {
         return Map.of("requestId", requestId, "code", code, "name", "M2.1 新建景点",
                 "region", "测试省新建市", "description", "新建景点介绍", "openingHours", "08:00-18:00",
                 "notice", notice, "refundRule", REFUND_RULE);
+    }
+
+    @Test
+    void structuredTypesGenerateTermsAndReplayTheOriginalDecision() throws Exception {
+        String token = admin();
+        String session = createSession(token, attractionA, "M51-" + suffix, 5);
+        String path = API + "/admin/sessions/" + session + "/ticket-types";
+        var create = Map.of("requestId", prefix() + "-new", "code", "ADULT", "name", "普通票",
+                "unitPriceFen", 8000, "refundPolicyCode", "NO_REFUND", "refundRule", "无条件退款");
+        mvc.perform(post(path).header("Authorization", token).contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsBytes(create)))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.refundRule").value("不可退"));
+        mvc.perform(put(path + "/ADULT").header("Authorization", token).contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsBytes(Map.of("requestId", prefix() + "-edit", "name", "普通票",
+                                "unitPriceFen", 9000, "refundPolicyCode", "FULL_REFUND_BEFORE_START"))))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.refundRule").value("开场前且全部未核销可整单全额退"));
+        mvc.perform(post(path).header("Authorization", token).contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsBytes(create)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.replayed").value(true))
+                .andExpect(jsonPath("$.refundPolicyCode").value("NO_REFUND"));
+        mvc.perform(get(API + "/sessions/" + session + "/ticket-types"))
+                .andExpect(jsonPath("$.ticketTypes[0].refundPolicyCode").value("FULL_REFUND_BEFORE_START"))
+                .andExpect(jsonPath("$.ticketTypes[0].unitPriceFen").value(9000));
+        mvc.perform(put(path + "/ADULT/refund-policy").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(Map.of(
+                                "requestId", prefix() + "-rule", "code", "NO_REFUND"))))
+                .andExpect(status().isOk());
+        mvc.perform(get(API + "/sessions/" + session + "/ticket-types"))
+                .andExpect(jsonPath("$.ticketTypes[0].refundRule").value("不可退"));
+    }
+
+    @Test
+    void singleSessionRejectsPartialOverlapButAllowsTouchingWindows() throws Exception {
+        String token = admin();
+        jdbc.sql("""
+                INSERT INTO attraction_closures(attraction_id,kind,starts_at,ends_at,published_at_utc,reason,notice,version)
+                SELECT id,'SALES_PAUSE','2031-03-05 09:59:00','2031-03-05 11:00:00','2030-12-01','测试','测试',1
+                FROM attractions WHERE code=?
+                """).param(attractionA).update();
+        String code = "M51-" + suffix;
+        sessions.add(code);
+        var create = sessionBody(code, attractionA, 4, prefix() + "-slot", "测试");
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(create)))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("SALES_PAUSED"));
+        jdbc.sql("UPDATE attraction_closures SET starts_at='2031-03-05 10:00:00' WHERE attraction_id=(SELECT id FROM attractions WHERE code=?)")
+                .param(attractionA).update();
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(create)))
+                .andExpect(status().isCreated());
+        var collide = new java.util.HashMap<>(sessionBody(code + "-B", attractionA, 4, prefix() + "-slot2", "测试"));
+        collide.put("endsAt", "2031-03-05T09:30:00+08:00");
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(collide)))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("SESSION_SLOT_TAKEN"));
     }
 
     private Map<String, Object> sessionBody(String code, String attraction, int capacity,

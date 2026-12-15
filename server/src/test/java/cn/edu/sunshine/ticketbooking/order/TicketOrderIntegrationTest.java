@@ -247,6 +247,83 @@ class TicketOrderIntegrationTest {
         assertBalance(session, Integer.MAX_VALUE, 0, 0);
     }
 
+    @Test
+    void accountHistoryUsesStablePrivatePages() throws Exception {
+        String session = fixture(8,8000);
+        String a = visitor("alpha");
+        String b = login("/auth/login",users.get(0),VISITOR_PASSWORD);
+        String c = visitor("beta");
+        assertThat(b).isNotEqualTo(a);
+        mvc.perform(get(API+"/orders")).andExpect(status().isUnauthorized());
+        query(login("/admin/auth/login","m11_it_admin","Integration-only-Admin-42"),"/orders")
+                .andExpect(status().isForbidden());
+        var numbers = new ArrayList<String>();
+        for (int i=0;i<3;i++) {
+            numbers.add(read(order(a,session,"r"+i,"ADULT",2).andExpect(status().isCreated())
+                    .andReturn()).get("orderNo").asText());
+        }
+        String first = numbers.get(0);
+        String cursor = read(query(b,"/orders?limit=2").andExpect(status().isOk())
+                .andExpect(header().string("Cache-Control","no-store"))
+                .andExpect(jsonPath("$.items.length()").value(2))
+                .andExpect(jsonPath("$.items[0].orderNo").value(numbers.get(2)))
+                .andExpect(jsonPath("$.items[1].orderNo").value(numbers.get(1)))
+                .andExpect(jsonPath("$.items[0].totalPriceFen").value(16000))
+                .andExpect(jsonPath("$.items[0].ticketCode").doesNotExist()).andReturn()).get("nextCursor").asText();
+        order(a,session,"r3","ADULT",1).andExpect(status().isCreated());
+        query(b,"/orders?cursor="+cursor).andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].orderNo").value(first))
+                .andExpect(jsonPath("$.nextCursor").isEmpty());
+        query(c,"/orders").andExpect(jsonPath("$.items").isEmpty());
+        for (var path : List.of("/orders/"+first,"/orders/by-request/r0","/orders/"+first+"/refund",
+                "/orders/"+first+"/issuance")) query(c,path).andExpect(status().isNotFound());
+        query(c,"/orders?cursor="+cursor).andExpect(status().isBadRequest());
+        for (var bad : List.of("cursor="+cursor+"x","statusGroup=PAID&cursor="+cursor,"limit=101",
+                "accountId=1","statusGroup=OTHER","limit=0")) {
+            query(a,"/orders?"+bad).andExpect(status().isBadRequest());
+        }
+        for (var group : List.of("ALL","PENDING_PAYMENT","PAID","CLOSED","REFUND_PROCESSING","REFUNDED")) {
+            query(b,"/orders?statusGroup="+group).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.items.length()").value(
+                            group.equals("ALL") || group.equals("PENDING_PAYMENT") ? 4 : 0));
+        }
+    }
+
+    @Test
+    void quotesArePairedAndCheckedAgainstTheOriginalSnapshotBeforeCurrentPrice() throws Exception {
+        String session = fixture(6, 8000);
+        String buyer = visitor("offer");
+        var body = json.createObjectNode().put("requestId", "quote").put("sessionCode", session)
+                .put("ticketTypeCode", "ADULT").put("quantity", 2).put("expectedUnitPriceFen", 8000);
+        Callable<ResultActions> submit = () -> mvc.perform(post(API + "/orders").header("Authorization", buyer)
+                .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)));
+        submit.call().andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_INPUT"));
+        body.put("expectedPolicyCode", "FULL_REFUND_BEFORE_START");
+        jdbc.sql("UPDATE session_ticket_types SET unit_price_fen=9000 WHERE session_id=? AND code='ADULT'")
+                .param(sessionId(session)).update();
+        submit.call().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("OFFER_CHANGED"))
+                .andExpect(jsonPath("$.latestOffer.unitPriceFen").value(9000));
+        body.put("expectedUnitPriceFen", 9000).put("requestId", "newprice");
+        jdbc.sql("UPDATE session_ticket_types SET refund_policy_code='NO_REFUND', refund_rule='不可退' WHERE session_id=?")
+                .param(sessionId(session)).update();
+        submit.call().andExpect(status().isConflict()).andExpect(jsonPath("$.latestOffer.refundPolicyCode").value("NO_REFUND"));
+        assertBalance(session, 6, 0, 0);
+        body.put("expectedPolicyCode", "NO_REFUND").put("requestId", "final");
+        submit.call().andExpect(status().isCreated()).andExpect(jsonPath("$.canPay").value(true));
+        jdbc.sql("UPDATE session_ticket_types SET unit_price_fen=9500 WHERE session_id=?").param(sessionId(session)).update();
+        query(buyer, "/orders/by-request/final").andExpect(status().isOk()).andExpect(jsonPath("$.totalPriceFen").value(18000));
+        submit.call().andExpect(status().isOk()).andExpect(jsonPath("$.refundPolicy.code").value("NO_REFUND"));
+        body.put("expectedUnitPriceFen", 9500);
+        submit.call().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REQUEST_CONFLICT"));
+        body.put("quantity", 5).put("requestId", "large");
+        submit.call().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("QUOTA_INSUFFICIENT"));
+        jdbc.sql("UPDATE session_ticket_types SET refund_policy_code='LEGACY_UNSPECIFIED' WHERE session_id=?")
+                .param(sessionId(session)).update();
+        order(buyer, session, "unknown", "ADULT", 1).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("POLICY_UNCONFIRMED"));
+        assertBalance(session, 4, 2, 1);
+    }
+
     private String fixture(int capacity, int adultPrice) {
         String code = ("QA-ORDER-" + suffix + "-" + sessions.size()).toUpperCase(Locale.ROOT);
         LocalDateTime start = START.plusDays(sessions.size());

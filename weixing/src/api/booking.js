@@ -3,6 +3,11 @@ import { request } from './request.js'
 
 const orders = '/api/v1/orders'
 
+export function fetchOrders(token, group, cursor) {
+  const query = '?statusGroup=' + encodeURIComponent(group) + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '')
+  return request(orders + query, { token })
+}
+
 export function register(credentials) {
   return request('/api/v1/auth/register', { method: 'POST', data: credentials })
 }

@@ -10,7 +10,7 @@
       kind="error"
       title="无法显示电子票"
       :message="error"
-      :retry-text="orderNo && ticketCode ? '重新核对' : ''"
+      :retry-text="orderNo && ordinal ? '重新核对' : ''"
       @retry="verifyWithServer"
     />
 
@@ -124,9 +124,13 @@ export default {
   },
   onLoad(query) {
     const params = query || {}
-    this.ticketCode = typeof params.ticketCode === 'string' ? params.ticketCode : ''
+    this.ordinal = Number(params.ordinal) || 0
     this.orderNo = typeof params.orderNo === 'string' ? params.orderNo : ''
   },
+  onHide() {
+    this.invalidate()
+  },
+  onUnload() { this.invalidate() },
   onReady() {
     this.verifyWithServer()
   },
@@ -136,7 +140,17 @@ export default {
   },
   methods: {
     dateTime: beijingDateTime,
+    invalidate() {
+      clearTimeout(this.refreshTimer)
+      this.ticketCode = ''
+      this.sequence = (this.sequence || 0) + 1
+      this.matrix = null
+      this.verifying = true
+      this.loadedOnce = true
+    },
     async verifyWithServer() {
+      this.invalidate()
+      const seq = this.sequence
       this.verifying = true
       this.error = ''
       this.matrix = null
@@ -147,7 +161,7 @@ export default {
           this.error = '请返回订单页登录后再查看电子票。'
           return
         }
-        if (!this.ticketCode || !this.orderNo) {
+        if (!Number.isInteger(this.ordinal) || this.ordinal < 1 || !this.orderNo) {
           this.error = '请从电子票列表打开单张票。'
           return
         }
@@ -156,6 +170,10 @@ export default {
           fetchIssuance(this.orderNo, viewer.token),
           fetchOrder(this.orderNo, viewer.token).catch(() => null),
         ])
+        if (seq !== this.sequence || viewer.token !== loadSession()?.token) {
+          if (seq === this.sequence) this.error = '登录已变化，请重新核对。'
+          return
+        }
         if (res.statusCode === 401 || (orderRes && orderRes.statusCode === 401)) {
           this.error = '登录已失效，请返回订单页重新登录。'
           return
@@ -164,7 +182,7 @@ export default {
           this.error = '暂时无法核对这张票，请返回电子票列表或重试。'
           return
         }
-        const ticket = res.data.tickets.find((item) => item.ticketCode === this.ticketCode)
+        const ticket = res.data.tickets.find((item) => item.ordinal === this.ordinal)
         if (!res.data.payment || !ticket) {
           this.error = '订单中没有这张电子票。请返回电子票列表。'
           return
@@ -182,11 +200,24 @@ export default {
           this.applyBlocked(this.useState, ticket.status)
           return
         }
+        const end = Date.parse(ticket.endsAt)
+        if (ticket.canDisplayCode === false || !(end > Date.now())) {
+          this.blocked = true
+          this.blockedTitle = '暂不可出示'
+          this.blockedShort = ticket.redeemReason === 'TEMPORARY_CLOSURE' ? '临时闭园' : '已失效'
+          this.blockedMessage = ticket.closureEndsAt ? '预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重新核对。' : '场次已结束或当前不可入园。'
+          return
+        }
+        this.validUntil = Math.min(Date.now() + 30000, end, Date.parse(ticket.nextBoundaryAt) || end)
+        this.refreshTimer = setTimeout(() => this.verifyWithServer(), Math.max(500, this.validUntil - Date.now()))
+        this.ticketCode = ticket.ticketCode
         this.matrix = encodeQr(ticket.ticketCode, { ecLevel: 'M' })
-        this.verifyNote = '票码已与服务端出票记录核对一致。'
+        this.verifyNote = ticket.closureStartsAt ? '临时闭园时段 ' + this.dateTime(ticket.closureStartsAt) + ' 至 ' + this.dateTime(ticket.closureEndsAt) :
+          (ticket.canRedeem === false ? '尚未开场，请在入园时段使用。' : '票码已与服务端出票记录核对一致。')
       } catch (err) {
         this.error = '暂时无法核对电子票，请检查网络后重试。'
       } finally {
+        if (seq !== this.sequence) return
         this.verifying = false
         this.loadedOnce = true
         if (this.matrix) this.$nextTick(() => this.renderQr(0))
@@ -286,6 +317,7 @@ export default {
       }
     },
     copyCode() {
+      if (!this.matrix || this.verifying || this.blocked || Date.now() >= this.validUntil) return
       uni.setClipboardData({ data: this.ticketCode })
     },
   },

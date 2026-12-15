@@ -50,6 +50,7 @@
             <text class="amount">{{ amountText }}</text>
           </view>
           <text class="notice">{{ deadlineText }}</text>
+          <text v-if="order.payReason === 'TEMPORARY_CLOSURE'" class="notice">临时闭园，暂停付款。可取消订单或在原期限内刷新重试。</text>
           <button class="btn primary block mt" :disabled="!canPay" @tap="pay">
             {{ payButtonText }}
           </button>
@@ -355,7 +356,7 @@ export default {
     },
     canPay() {
       return this.order && this.order.status === 'PENDING_PAYMENT' &&
-        !this.paying && !this.checking && !this.deadlinePassed
+        this.order.canPay !== false && !this.paying && !this.checking && !this.deadlinePassed
     },
     statusLabel() {
       return (this.order && STATUS_LABELS[this.order.status]) || (this.order && this.order.status) || '—'
@@ -1115,6 +1116,12 @@ export default {
           await this.load(true)
           return 'stop'
         }
+        if (code === 'TEMPORARY_CLOSURE') {
+          this.message = '临时闭园，暂不可付款。'
+          this.messageKind = 'error'
+          await this.load(true)
+          return 'stop'
+        }
         if (code === 'PAYMENT_EXPIRED') {
           this.message = '订单已超过支付截止时间（PAYMENT_EXPIRED），不能再支付。'
           this.messageKind = 'error'
@@ -1282,12 +1289,7 @@ export default {
     openTicket(ticket) {
       const query = [
         'orderNo=' + encodeURIComponent(this.order.orderNo),
-        'ticketCode=' + encodeURIComponent(ticket.ticketCode),
-        'attractionName=' + encodeURIComponent(ticket.attractionName),
-        'startsAt=' + encodeURIComponent(ticket.startsAt),
-        'endsAt=' + encodeURIComponent(ticket.endsAt),
         'ordinal=' + encodeURIComponent(String(ticket.ordinal)),
-        'status=' + encodeURIComponent(ticket.status),
       ].join('&')
       uni.navigateTo({ url: '/pages/ticket/ticket?' + query })
     },

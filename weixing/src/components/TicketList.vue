@@ -35,14 +35,13 @@
 
     <text v-if="!issuance.tickets.length" class="muted">暂无出票。支付成功后这里会出现每张票的二维码入口。</text>
 
-    <view v-for="ticket in sortedTickets" :key="ticket.ticketCode" class="ticket-item" @tap="selectTicket(ticket)">
+    <view v-for="ticket in sortedTickets" :key="ticket.ordinal" class="ticket-item" @tap="selectTicket(ticket)">
       <view class="row">
         <text class="ticket-ordinal">第 {{ ticket.ordinal }} 张</text>
         <text class="pill" :class="statusClass(ticket.status)">{{ statusText(ticket.status) }}</text>
       </view>
       <text class="ticket-name">{{ ticket.attractionName }}</text>
       <text class="ticket-time">{{ dateTime(ticket.startsAt) }} 至 {{ dateTime(ticket.endsAt) }} · 北京时间</text>
-      <text v-if="canShowQr(ticket)" class="ticket-code mono">{{ ticket.ticketCode }}</text>
       <text v-if="canShowQr(ticket)" class="ticket-link">查看二维码 ›</text>
       <text v-else class="ticket-link disabled">{{ linkText(ticket) }}</text>
     </view>
@@ -95,9 +94,12 @@ export default {
     },
     // 逐票门禁：订单可用且该票仍未使用，才给二维码入口。
     canShowQr(ticket) {
-      return this.usable && ticket.status === 'UNUSED'
+      return this.usable && ticket.status === 'UNUSED' && ticket.canDisplayCode !== false &&
+        Date.parse(ticket.endsAt) > Date.now()
     },
     linkText(ticket) {
+      if (ticket.redeemReason === 'TEMPORARY_CLOSURE') return '临时闭园，预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重查'
+      if (ticket.status === 'UNUSED' && Date.parse(ticket.endsAt) <= Date.now()) return '场次已结束'
       if (ticket.status === 'USED') return '已核销，票码失效'
       if (ticket.status === 'VOID') return '已作废'
       if (this.frozen) return '退票中，暂停使用'

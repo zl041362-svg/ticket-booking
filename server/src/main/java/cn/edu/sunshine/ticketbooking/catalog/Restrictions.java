@@ -1,0 +1,89 @@
+package cn.edu.sunshine.ticketbooking.catalog;
+
+import cn.edu.sunshine.ticketbooking.api.TicketingException;
+import java.time.Clock;
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Service;
+
+@Service
+public class Restrictions {
+    private static final ZoneId ZONE = ZoneId.of("Asia/Shanghai");
+    private final JdbcClient jdbc;
+    private final Clock clock;
+
+    Restrictions(JdbcClient jdbc, Clock clock) {
+        this.jdbc = jdbc;
+        this.clock = clock;
+    }
+
+    public record Window(OffsetDateTime now, String sale, boolean closed, OffsetDateTime next,
+                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt) {
+        public OffsetDateTime until(OffsetDateTime limit) {
+            return limit.isAfter(now) && (next == null || limit.isBefore(next)) ? limit : next;
+        }
+        public void checkSale(boolean payment) {
+            if ("TEMPORARY_CLOSURE".equals(sale)) {
+                throw TicketingException.conflict(sale, "场次受临时闭园影响，暂不可交易").boundary(next);
+            }
+            if (!payment && sale != null) {
+                throw TicketingException.conflict(sale, "场次暂停销售").boundary(next);
+            }
+        }
+    }
+
+    public Window read(String session, OffsetDateTime start, OffsetDateTime end) {
+        long id = jdbc.sql("SELECT attraction_id FROM visit_sessions WHERE code = ?")
+                .param(session).query(Long.class).single();
+        return inspect(id, start.toLocalDateTime(), end.toLocalDateTime(), false);
+    }
+
+    public Window inspectForPreview(long id, OffsetDateTime start, OffsetDateTime end) {
+        return inspect(id, start.toLocalDateTime(), end.toLocalDateTime(), false);
+    }
+
+    public Window lock(long id, LocalDateTime start, LocalDateTime end, boolean scheduling) {
+        jdbc.sql("SELECT version FROM attraction_controls WHERE attraction_id = ?" +
+                (scheduling ? " FOR UPDATE" : " FOR SHARE")).param(id).query(Long.class).single();
+        return inspect(id, start, end, true);
+    }
+
+    private Window inspect(long id, LocalDateTime start, LocalDateTime end, boolean locking) {
+        // Take time after waiting for the control row. Current reads also work under REPEATABLE_READ.
+        var now = clock.instant().truncatedTo(ChronoUnit.MICROS).atZone(ZONE).toOffsetDateTime();
+        var utc = now.withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
+        var rows = jdbc.sql("""
+                SELECT kind, starts_at, ends_at FROM attraction_closures
+                WHERE attraction_id = ? AND starts_at < ? AND ends_at > ? AND ends_at > ?
+                  AND published_at_utc <= ? AND (reopened_at_utc IS NULL OR reopened_at_utc > ?)
+                ORDER BY starts_at, ends_at
+                """ + (locking ? " FOR SHARE" : ""))
+                .params(id, end, start, now.toLocalDateTime(), utc, utc)
+                .query((rs, i) -> new Interval(rs.getString(1), VisitSessionReader.readTicketingTime(rs,"starts_at"),
+                        VisitSessionReader.readTicketingTime(rs,"ends_at"))).list();
+        String sale = null;
+        OffsetDateTime next = null, from = null, to = null;
+        for (var row : rows) {
+            if ("TEMPORARY_CLOSURE".equals(row.kind())) {
+                sale = row.kind();
+                if (from == null) {
+                    from = row.start();
+                    to = row.end();
+                } else if (!row.start().isAfter(to) && row.end().isAfter(to)) {
+                    to = row.end();
+                }
+            } else if (sale == null) {
+                sale = "SALES_PAUSED";
+            }
+            var change = row.start().isAfter(now) ? row.start() : row.end();
+            if (next == null || change.isBefore(next)) next = change;
+        }
+        return new Window(now, sale, from != null && !from.isAfter(now), next, from, to);
+    }
+
+    private record Interval(String kind, OffsetDateTime start, OffsetDateTime end) { }
+}

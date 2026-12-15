@@ -17,13 +17,17 @@ class VisitSessionReader {
 
     private final JdbcClient jdbc;
 
-    VisitSessionReader(JdbcClient jdbc) {
+    private final Restrictions restrictions;
+
+    VisitSessionReader(JdbcClient jdbc, Restrictions restrictions) {
+        this.restrictions = restrictions;
         this.jdbc = jdbc;
     }
 
     Optional<VisitSession> findByCode(String code) {
         return jdbc.sql("""
-                SELECT s.code, a.code AS attraction_code, a.name AS attraction_name,
+                SELECT s.code, EXISTS(SELECT 1 FROM session_ticket_types t WHERE t.session_id=s.id
+                    AND t.refund_policy_code IN ('FULL_REFUND_BEFORE_START','NO_REFUND')) AS offered, a.code AS attraction_code, a.name AS attraction_name,
                        s.starts_at, s.ends_at, s.sales_cutoff_at,
                        s.capacity, s.available_count, s.reserved_count, s.sold_count
                 FROM visit_sessions s
@@ -35,7 +39,14 @@ class VisitSessionReader {
                 .optional();
     }
 
-    private static VisitSession mapSession(ResultSet row) throws SQLException {
+    private VisitSession mapSession(ResultSet row) throws SQLException {
+        var window = restrictions.read(row.getString("code"), readTicketingTime(row, "starts_at"),
+                readTicketingTime(row, "ends_at"));
+        var cutoff = readTicketingTime(row, "sales_cutoff_at");
+        String reason = window.sale();
+        if (!window.now().isBefore(cutoff)) reason = "SALES_CLOSED";
+        else if (reason == null && row.getInt("available_count") == 0) reason = "QUOTA_INSUFFICIENT";
+        else if (reason == null && !row.getBoolean("offered")) reason = "NO_TICKET_TYPE";
         return new VisitSession(
                 row.getString("code"),
                 row.getString("attraction_code"),
@@ -43,7 +54,7 @@ class VisitSessionReader {
                 readTicketingTime(row, "starts_at"),
                 readTicketingTime(row, "ends_at"),
                 readTicketingTime(row, "sales_cutoff_at"),
-                readQuota(row));
+                readQuota(row), reason == null, reason, window.until(cutoff));
     }
 
     static OffsetDateTime readTicketingTime(ResultSet row, String column) throws SQLException {

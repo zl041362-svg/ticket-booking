@@ -305,12 +305,7 @@ export default {
     openTicket(ticket) {
       const query = [
         'orderNo=' + encodeURIComponent(this.issuance.orderNo),
-        'ticketCode=' + encodeURIComponent(ticket.ticketCode),
-        'attractionName=' + encodeURIComponent(ticket.attractionName),
-        'startsAt=' + encodeURIComponent(ticket.startsAt),
-        'endsAt=' + encodeURIComponent(ticket.endsAt),
         'ordinal=' + encodeURIComponent(String(ticket.ordinal)),
-        'status=' + encodeURIComponent(ticket.status),
       ].join('&')
       uni.navigateTo({ url: '/pages/ticket/ticket?' + query })
     },

@@ -8,7 +8,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 
 import static cn.edu.sunshine.ticketbooking.api.TicketingInput.text;
 
-record OrderRequest(String requestId, String sessionCode, String ticketTypeCode, int quantity) {
+record OrderRequest(String requestId, String sessionCode, String ticketTypeCode, int quantity,
+                    Integer expectedUnitPriceFen, String expectedPolicyCode) {
     private static final Pattern REQUEST_ID = Pattern.compile("[A-Za-z0-9_-]{1,64}");
 
     static OrderRequest parse(JsonNode input) {
@@ -25,7 +26,18 @@ record OrderRequest(String requestId, String sessionCode, String ticketTypeCode,
         if (!quantity.isIntegralNumber() || !quantity.canConvertToInt() || quantity.intValue() <= 0) {
             throw TicketingException.invalid("购票数量必须为正整数");
         }
-        return new OrderRequest(requestId, sessionCode, ticketTypeCode, quantity.intValue());
+        Integer price = null;
+        String policy = null;
+        if (input.has("expectedUnitPriceFen") || input.has("expectedPolicyCode")) {
+            var amount = input.path("expectedUnitPriceFen");
+            policy = text(input,"expectedPolicyCode");
+            if (!amount.isIntegralNumber() || !amount.canConvertToInt() || amount.intValue()<0 ||
+                    !(RefundPolicy.FULL_REFUND_BEFORE_START.equals(policy) || RefundPolicy.NO_REFUND.equals(policy))) {
+                throw TicketingException.invalid("请同时提供有效单价和退票策略");
+            }
+            price = amount.intValue();
+        }
+        return new OrderRequest(requestId, sessionCode, ticketTypeCode, quantity.intValue(),price,policy);
     }
 
     static String requireRequestId(String requestId) {
@@ -37,6 +49,8 @@ record OrderRequest(String requestId, String sessionCode, String ticketTypeCode,
 
     boolean matches(TicketOrder order) {
         return sessionCode.equals(order.sessionCode()) && ticketTypeCode.equals(order.ticketTypeCode())
-                && quantity == order.quantity();
+                && quantity == order.quantity()
+                && (expectedUnitPriceFen == null || (expectedUnitPriceFen == order.unitPriceFen()
+                    && expectedPolicyCode.equals(order.refundPolicy().code())));
     }
 }

@@ -24,7 +24,7 @@ public class TicketTypeCatalog {
         }
         VisitSession session = sessions.findByCode(code).orElseThrow(() -> TicketingException.notFound("场次不存在"));
         List<TicketType> types = jdbc.sql("""
-                SELECT t.code, t.name, t.unit_price_fen, t.refund_rule
+                SELECT t.code, t.name, t.unit_price_fen, t.refund_rule, t.refund_policy_code
                 FROM session_ticket_types t JOIN visit_sessions s ON s.id = t.session_id
                 WHERE s.code = :code ORDER BY t.id
                 """)
@@ -53,7 +53,7 @@ public class TicketTypeCatalog {
     }
 
     public record Options(String sessionCode, VisitSession.Quota quota, List<TicketType> ticketTypes) { }
-    public record TicketType(String code, String name, int unitPriceFen, String refundRule) { }
+    public record TicketType(String code, String name, int unitPriceFen, String refundRule, String refundPolicyCode) { }
     public record Selection(String attractionName, String code, String name, int unitPriceFen, String refundRule,
                             String refundPolicyCode) { }
 }

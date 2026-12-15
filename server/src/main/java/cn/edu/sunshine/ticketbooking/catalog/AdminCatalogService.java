@@ -42,10 +42,15 @@ public class AdminCatalogService {
     private final OperationLogService logs;
     private final ObjectMapper json;
     private final PlatformTransactionManager transactions;
+    private final Restrictions restrictions;
+    private final cn.edu.sunshine.ticketbooking.report.ReportWriteGate gate;
 
     AdminCatalogService(JdbcClient jdbc, SessionQuotaCommands quota, AttractionCatalog catalog,
                         OperationLogService logs, ObjectMapper json,
-                        PlatformTransactionManager transactions) {
+                        PlatformTransactionManager transactions, Restrictions restrictions,
+                        cn.edu.sunshine.ticketbooking.report.ReportWriteGate gate) {
+        this.restrictions = restrictions;
+        this.gate = gate;
         this.jdbc = jdbc;
         this.quota = quota;
         this.catalog = catalog;
@@ -144,10 +149,11 @@ public class AdminCatalogService {
         return attractionView(entry.afterJson(), false);
     }
 
-    @Transactional
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
     public SessionView createSession(Principal admin, String requestId, String code, String attractionCode,
                                      OffsetDateTime startsAt, OffsetDateTime endsAt, OffsetDateTime cutoffAt,
                                      int capacity, String reason) {
+        gate.enterWriter();
         requireRequestId(requestId);
         if (!VisitSessionCode.isValid(code)) {
             throw TicketingException.invalid("场次编号格式无效");
@@ -187,6 +193,7 @@ public class AdminCatalogService {
         if (attractionId == null) {
             throw TicketingException.notFound("景点不存在");
         }
+        restrictions.lock(attractionId, starts, ends, true).checkSale(false);
         if (sessionSlotExists(attractionId, starts, ends)) {
             throw sessionSlotTaken();
         }
@@ -249,7 +256,7 @@ public class AdminCatalogService {
 
     @Transactional
     public TicketTypeCreated createTicketType(Principal admin, String sessionCode, String requestId,
-                                              String code, String name, int unitPriceFen, String refundRule) {
+                                              String code, String name, int unitPriceFen, String refundRule, String policy) {
         requireRequestId(requestId);
         if (!VisitSessionCode.isValid(code)) {
             throw TicketingException.invalid("票种编号格式无效");
@@ -258,9 +265,10 @@ public class AdminCatalogService {
         if (unitPriceFen < 0) {
             throw TicketingException.invalid("票价不能为负");
         }
-        String rule = requireText(refundRule, 255, "退票条件");
+        String rule = policyRule(policy, refundRule);
         String entityRef = sessionCode + "/" + code;
         ObjectNode after = ticketTypeJson(code, typeName, unitPriceFen, rule);
+        if (policy != null) after.put("refundPolicyCode", policy);
 
         Optional<Entry> prior = logs.find(admin.id(), requestId);
         if (prior.isPresent()) {
@@ -272,7 +280,8 @@ public class AdminCatalogService {
             JsonNode saved = read(entry.afterJson());
             return new TicketTypeCreated(sessionCode, saved.path("code").asText(),
                     saved.path("name").asText(), saved.path("unitPriceFen").asInt(),
-                    saved.path("refundRule").asText(), beijing(entry.occurredAtUtc()), true);
+                    saved.path("refundRule").asText(), saved.path("refundPolicyCode").asText(RefundPolicy.FULL_REFUND_BEFORE_START),
+                    beijing(entry.occurredAtUtc()), true);
         }
 
         LockedSession session = lockSession(sessionCode);
@@ -284,27 +293,29 @@ public class AdminCatalogService {
             throw TicketingException.conflict("TICKET_TYPE_CODE_TAKEN", "该场次已存在此票种编号");
         }
         jdbc.sql("""
-                INSERT INTO session_ticket_types (session_id, code, name, unit_price_fen, refund_rule)
-                VALUES (:sessionId, :code, :name, :price, :rule)
+                INSERT INTO session_ticket_types (session_id, code, name, unit_price_fen, refund_rule, refund_policy_code)
+                VALUES (:sessionId, :code, :name, :price, :rule, :policy)
                 """).param("sessionId", session.id()).param("code", code).param("name", typeName)
-                .param("price", unitPriceFen).param("rule", rule).update();
+                .param("price", unitPriceFen).param("rule", rule)
+                .param("policy", policy == null ? RefundPolicy.FULL_REFUND_BEFORE_START : policy).update();
         Entry entry = append(admin, "TICKET_TYPE_CREATED", "TICKET_TYPE", entityRef, session.attractionId(),
                 null, requestId, null, after);
         return new TicketTypeCreated(sessionCode, code, typeName, unitPriceFen, rule,
-                beijing(entry.occurredAtUtc()), false);
+                policy == null ? RefundPolicy.FULL_REFUND_BEFORE_START : policy, beijing(entry.occurredAtUtc()), false);
     }
 
     @Transactional
     public TicketTypeUpdated updateTicketType(Principal admin, String sessionCode, String requestId,
-                                              String code, String name, int unitPriceFen, String refundRule) {
+                                              String code, String name, int unitPriceFen, String refundRule, String policy) {
         requireRequestId(requestId);
         String typeName = requireText(name, 80, "票种名称");
         if (unitPriceFen < 0) {
             throw TicketingException.invalid("票价不能为负");
         }
-        String rule = requireText(refundRule, 255, "退票条件");
+        String rule = policyRule(policy, refundRule);
         String entityRef = sessionCode + "/" + code;
         ObjectNode after = ticketTypeJson(code, typeName, unitPriceFen, rule);
+        if (policy != null) after.put("refundPolicyCode", policy);
 
         Optional<Entry> prior = logs.find(admin.id(), requestId);
         if (prior.isPresent()) {
@@ -316,28 +327,33 @@ public class AdminCatalogService {
             JsonNode saved = read(entry.afterJson());
             return new TicketTypeUpdated(sessionCode, saved.path("code").asText(),
                     saved.path("name").asText(), saved.path("unitPriceFen").asInt(),
-                    saved.path("refundRule").asText(), beijing(entry.occurredAtUtc()), true);
+                    saved.path("refundRule").asText(), saved.path("refundPolicyCode").asText(RefundPolicy.FULL_REFUND_BEFORE_START),
+                    beijing(entry.occurredAtUtc()), true);
         }
 
         LockedSession session = lockSession(sessionCode);
         TicketTypeRow current = jdbc.sql("""
-                SELECT code, name, unit_price_fen, refund_rule
+                SELECT code, name, unit_price_fen, refund_rule, refund_policy_code
                 FROM session_ticket_types WHERE session_id = :sessionId AND code = :code FOR UPDATE
                 """).param("sessionId", session.id()).param("code", code)
                 .query((row, index) -> new TicketTypeRow(row.getString("code"), row.getString("name"),
-                        row.getInt("unit_price_fen"), row.getString("refund_rule")))
+                        row.getInt("unit_price_fen"), row.getString("refund_rule"), row.getString("refund_policy_code")))
                 .optional()
                 .orElseThrow(() -> TicketingException.notFound("该场次没有此票种"));
         ObjectNode before = ticketTypeJson(current.code(), current.name(), current.unitPriceFen(), current.refundRule());
+        before.put("refundPolicyCode", current.policy());
+        if (policy == null && !RefundPolicy.isRefundable(current.policy())) {
+            throw TicketingException.invalid("请明确选择退票策略");
+        }
         jdbc.sql("""
-                UPDATE session_ticket_types SET name = :name, unit_price_fen = :price, refund_rule = :rule
+                UPDATE session_ticket_types SET name = :name, unit_price_fen = :price, refund_rule = :rule, refund_policy_code = :policy
                 WHERE session_id = :sessionId AND code = :code
                 """).param("name", typeName).param("price", unitPriceFen).param("rule", rule)
-                .param("sessionId", session.id()).param("code", code).update();
+                .param("policy", policy == null ? current.policy() : policy).param("sessionId", session.id()).param("code", code).update();
         Entry entry = append(admin, "TICKET_TYPE_UPDATED", "TICKET_TYPE", entityRef, session.attractionId(),
                 null, requestId, before, after);
         return new TicketTypeUpdated(sessionCode, code, typeName, unitPriceFen, rule,
-                beijing(entry.occurredAtUtc()), false);
+                policy == null ? RefundPolicy.FULL_REFUND_BEFORE_START : policy, beijing(entry.occurredAtUtc()), false);
     }
 
     @Transactional
@@ -376,9 +392,9 @@ public class AdminCatalogService {
                 .orElseThrow(() -> TicketingException.notFound("该场次没有此票种"));
         ObjectNode before = json.createObjectNode().put("code", current);
         jdbc.sql("""
-                UPDATE session_ticket_types SET refund_policy_code = :code
+                UPDATE session_ticket_types SET refund_policy_code = :code, refund_rule = :rule
                 WHERE session_id = :sessionId AND code = :ticketTypeCode
-                """).param("code", normalized).param("sessionId", session.id())
+                """).param("code", normalized).param("rule", policyRule(normalized, null)).param("sessionId", session.id())
                 .param("ticketTypeCode", ticketTypeCode).update();
         Entry entry = append(admin, "TICKET_TYPE_REFUND_POLICY_UPDATED", "TICKET_TYPE", entityRef,
                 session.attractionId(), null, requestId, before, after);
@@ -403,7 +419,7 @@ public class AdminCatalogService {
     private boolean sessionSlotExists(long attractionId, LocalDateTime starts, LocalDateTime ends) {
         return jdbc.sql("""
                 SELECT 1 FROM visit_sessions
-                WHERE attraction_id = :attractionId AND starts_at = :starts AND ends_at = :ends
+                WHERE attraction_id = :attractionId AND starts_at < :ends AND ends_at > :starts LIMIT 1
                 """).param("attractionId", attractionId).param("starts", starts).param("ends", ends)
                 .query(Integer.class).optional().isPresent();
     }
@@ -578,6 +594,15 @@ public class AdminCatalogService {
         return node;
     }
 
+    private static String policyRule(String policy, String legacy) {
+        if (RefundPolicy.NO_REFUND.equals(policy)) return "不可退";
+        if (RefundPolicy.FULL_REFUND_BEFORE_START.equals(policy)) return "开场前且全部未核销可整单全额退";
+        if (policy == null && ("场次开始前且整单未核销，可申请整单退票。".equals(legacy)
+                || "场次开始前且整单未核销，可申请整单退票".equals(legacy)
+                || "场次开始前且整单未核销时可退票".equals(legacy))) return legacy;
+        throw TicketingException.invalid("请明确选择退票策略");
+    }
+
     private ObjectNode ticketTypeJson(String code, String name, int unitPriceFen, String refundRule) {
         ObjectNode node = json.createObjectNode();
         node.put("code", code);
@@ -656,10 +681,10 @@ public class AdminCatalogService {
     public record Operator(long accountId, String username) { }
 
     public record TicketTypeCreated(String sessionCode, String code, String name, int unitPriceFen,
-                                    String refundRule, OffsetDateTime createdAt, boolean replayed) { }
+                                    String refundRule, String refundPolicyCode, OffsetDateTime createdAt, boolean replayed) { }
 
     public record TicketTypeUpdated(String sessionCode, String code, String name, int unitPriceFen,
-                                    String refundRule, OffsetDateTime updatedAt, boolean replayed) { }
+                                    String refundRule, String refundPolicyCode, OffsetDateTime updatedAt, boolean replayed) { }
 
     public record RefundPolicyUpdated(String sessionCode, String ticketTypeCode, String code,
                                       OffsetDateTime updatedAt, boolean replayed) { }
@@ -671,5 +696,5 @@ public class AdminCatalogService {
 
     private record SessionConflict(boolean code, boolean slot) { }
 
-    private record TicketTypeRow(String code, String name, int unitPriceFen, String refundRule) { }
+    private record TicketTypeRow(String code, String name, int unitPriceFen, String refundRule, String policy) { }
 }

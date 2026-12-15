@@ -147,11 +147,11 @@ public class SessionQuotaCommands {
 
     private Optional<BookingSlot> lockSlot(String column, Object value) {
         return jdbc.sql("""
-                SELECT id, starts_at, ends_at, sales_cutoff_at, capacity, reserved_count, sold_count
+                SELECT id, attraction_id, starts_at, ends_at, sales_cutoff_at, capacity, reserved_count, sold_count
                 FROM visit_sessions WHERE %s = :value FOR UPDATE
                 """.formatted(column))
                 .param("value", value)
-                .query((row, index) -> new BookingSlot(row.getLong("id"),
+                .query((row, index) -> new BookingSlot(row.getLong("id"), row.getLong("attraction_id"),
                         row.getObject("starts_at", LocalDateTime.class),
                         row.getObject("ends_at", LocalDateTime.class),
                         row.getObject("sales_cutoff_at", LocalDateTime.class),
@@ -265,7 +265,7 @@ public class SessionQuotaCommands {
                 .update();
     }
 
-    public record BookingSlot(long id, LocalDateTime startsAt, LocalDateTime endsAt, LocalDateTime salesCutoffAt,
+    public record BookingSlot(long id, long attractionId, LocalDateTime startsAt, LocalDateTime endsAt, LocalDateTime salesCutoffAt,
                               SessionQuota quota) { }
 
     public static final class ClockOutOfSync extends IllegalStateException {

@@ -74,6 +74,7 @@
       :session-code="code"
       :session-ready="status === 'ready'"
       :available="available"
+      :book-reason="session?.bookReason || ''"
       @quota-changed="refreshAll"
     />
 

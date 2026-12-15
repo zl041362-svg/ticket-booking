@@ -7,5 +7,7 @@ public record OrderIssuance(String orderNo, Payment payment, List<Ticket> ticket
     public record Payment(String paymentNo, String status, long amountFen, OffsetDateTime paidAt) { }
 
     public record Ticket(String ticketCode, String status, String attractionName,
-                         OffsetDateTime startsAt, OffsetDateTime endsAt, int ordinal) { }
+                         OffsetDateTime startsAt, OffsetDateTime endsAt, int ordinal, boolean canDisplayCode,
+                         boolean canRedeem, String redeemReason, OffsetDateTime nextBoundaryAt,
+                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt) { }
 }

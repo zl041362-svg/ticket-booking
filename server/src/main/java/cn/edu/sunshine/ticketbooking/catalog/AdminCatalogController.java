@@ -82,7 +82,8 @@ public class AdminCatalogController {
         AccountService.Principal principal = accounts.require(header, Role.ADMIN);
         var view = admin.createTicketType(principal, sessionCode, text(body, "requestId"),
                 text(body, "code"), text(body, "name"), integer(body, "unitPriceFen"),
-                text(body, "refundRule"));
+                body.has("refundPolicyCode") ? null : text(body, "refundRule"),
+                body.has("refundPolicyCode") ? text(body, "refundPolicyCode") : null);
         return ResponseEntity.status(view.replayed() ? HttpStatus.OK : HttpStatus.CREATED)
                 .cacheControl(CacheControl.noStore()).body(view);
     }
@@ -94,7 +95,8 @@ public class AdminCatalogController {
         AccountService.Principal principal = accounts.require(header, Role.ADMIN);
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(admin.updateTicketType(principal, sessionCode, text(body, "requestId"), ticketTypeCode,
-                        text(body, "name"), integer(body, "unitPriceFen"), text(body, "refundRule")));
+                        text(body, "name"), integer(body, "unitPriceFen"), body.has("refundPolicyCode") ? null : text(body, "refundRule"),
+                body.has("refundPolicyCode") ? text(body, "refundPolicyCode") : null));
     }
 
     @PutMapping("/sessions/{sessionCode}/ticket-types/{ticketTypeCode}/refund-policy")

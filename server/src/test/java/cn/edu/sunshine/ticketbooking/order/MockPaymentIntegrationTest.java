@@ -119,6 +119,7 @@ class MockPaymentIntegrationTest {
             execute("DELETE FROM visit_sessions WHERE id = :id", sessionId);
         }
         if (attractionId != 0) {
+            execute("DELETE FROM attraction_closures WHERE attraction_id = :id", attractionId);
             execute("DELETE FROM attractions WHERE id = :id", attractionId);
         }
         for (String username : buyers) {
@@ -198,7 +199,16 @@ class MockPaymentIntegrationTest {
         expectConflict(pay(owner, other, "same-payment", 16000), "REQUEST_CONFLICT");
         expectConflict(pay(owner, order, "new-payment", 16000), "ORDER_ALREADY_PAID");
         when(clock.instant()).thenReturn(SALE_TIME.plusSeconds(3600));
-        assertThat(success(pay(owner, order, "same-payment", 16000), order, 2)).isEqualTo(first);
+        JsonNode later = success(pay(owner, order, "same-payment", 16000), order, 2);
+        // Replays keep the payment and tickets, but must not replay stale entry permission.
+        JsonNode expected = first.deepCopy();
+        for (JsonNode ticket : expected.path("tickets")) {
+            assertThat(ticket.path("canRedeem").booleanValue()).isFalse();
+            assertThat(ticket.path("redeemReason").asText()).isEqualTo("SESSION_NOT_STARTED");
+            ((com.fasterxml.jackson.databind.node.ObjectNode) ticket).put("canRedeem", true)
+                    .putNull("redeemReason").set("nextBoundaryAt", ticket.path("endsAt"));
+        }
+        assertThat(later).isEqualTo(expected);
         assertQuota(3, 1, 2);
         assertPersisted(order, "PAID", 2);
         assertPersisted(other, "PENDING_PAYMENT", 0);
@@ -274,6 +284,70 @@ class MockPaymentIntegrationTest {
         success(pay(owner, order, "retry-after-rollback", 16000), order, 2);
         assertQuota(4, 0, 2);
         assertPersisted(order, "PAID", 2);
+    }
+
+    @Autowired private org.springframework.transaction.PlatformTransactionManager transactionManager;
+
+    @Test
+    void paymentAndClosureSerializeInBothOrders() throws Exception {
+        String owner = buyer("lock");
+        String paid = place(owner, "before", 2).path("orderNo").asText();
+        String waiting = place(owner, "after", 2).path("orderNo").asText();
+        when(clock.instant()).thenReturn(PAY_TIME);
+        var tx = new org.springframework.transaction.support.TransactionTemplate(transactionManager);
+        var executor = Executors.newSingleThreadExecutor();
+        var entered = new java.util.concurrent.CountDownLatch(1);
+        var release = new java.util.concurrent.CountDownLatch(1);
+        doAnswer(invocation -> {
+            invocation.callRealMethod();
+            entered.countDown();
+            assertThat(release.await(10, TimeUnit.SECONDS)).isTrue();
+            return null;
+        }).when((SessionQuotaCommands) AopTestUtils.getUltimateTargetObject(quota))
+                .sellReservedForOrder(any(BookingSlot.class), anyLong(), anyLong(), anyInt(), any(Instant.class));
+        try {
+            var first = executor.submit(() -> success(pay(owner, paid, "paid", 16000), paid, 2));
+            assertThat(entered.await(10, TimeUnit.SECONDS)).isTrue();
+            // A separate publication transaction cannot take the exclusive control lock mid-payment.
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> tx.executeWithoutResult(s ->
+                    jdbc.sql("SELECT version FROM attraction_controls WHERE attraction_id=? FOR UPDATE NOWAIT")
+                            .param(attractionId).query(Long.class).single()))
+                    .hasRootCauseInstanceOf(java.sql.SQLException.class).hasStackTraceContaining("NOWAIT");
+            release.countDown();
+            first.get(10, TimeUnit.SECONDS);
+            assertPersisted(paid, "PAID", 2);
+            var attempted = new java.util.concurrent.CountDownLatch(1);
+            var second = tx.execute(s -> {
+                jdbc.sql("UPDATE attraction_controls SET version=version+1 WHERE attraction_id=?")
+                        .param(attractionId).update();
+                jdbc.sql("""
+                        INSERT INTO attraction_closures(attraction_id,kind,starts_at,ends_at,published_at_utc,reason,notice,version)
+                        VALUES(?,'TEMPORARY_CLOSURE',?,?,'2030-01-01 01:30:00','演练','演练',1)
+                        """).params(attractionId, START, START.plusHours(1)).update();
+                var pending = executor.submit(() -> {
+                    attempted.countDown();
+                    expectConflict(pay(owner, waiting, "blocked", 16000), "TEMPORARY_CLOSURE");
+                    return true;
+                });
+                try {
+                    assertThat(attempted.await(5, TimeUnit.SECONDS)).isTrue();
+                    org.assertj.core.api.Assertions.assertThatThrownBy(() -> pending.get(200, TimeUnit.MILLISECONDS))
+                            .isInstanceOf(java.util.concurrent.TimeoutException.class);
+                } catch (InterruptedException ex) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(ex);
+                }
+                return pending;
+            });
+            assertThat(second.get(10, TimeUnit.SECONDS)).isTrue();
+            assertQuota(2, 2, 2);
+            assertPersisted(waiting, "PENDING_PAYMENT", 0);
+            assertPersisted(paid, "PAID", 2);
+        } finally {
+            release.countDown();
+            executor.shutdownNow();
+            assertThat(executor.awaitTermination(5, TimeUnit.SECONDS)).isTrue();
+        }
     }
 
     private String buyer(String role) throws Exception {

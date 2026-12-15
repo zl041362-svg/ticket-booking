@@ -1,14 +1,13 @@
 package cn.edu.sunshine.ticketbooking.order;
 
-import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
-import java.time.temporal.ChronoUnit;
 import java.util.Locale;
 import java.util.UUID;
 
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
+import cn.edu.sunshine.ticketbooking.catalog.Restrictions;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands;
 import org.springframework.http.HttpStatus;
 import cn.edu.sunshine.ticketbooking.report.ReportWriteGate;
@@ -21,15 +20,15 @@ class MockPaymentService {
     private final TicketOrderRepository orders;
     private final MockPaymentRepository payments;
     private final SessionQuotaCommands quota;
-    private final Clock clock;
+    private final Restrictions restrictions;
     private final ReportWriteGate reportWriteGate;
 
     MockPaymentService(TicketOrderRepository orders, MockPaymentRepository payments,
-                       SessionQuotaCommands quota, Clock clock, ReportWriteGate reportWriteGate) {
+                       SessionQuotaCommands quota, Restrictions restrictions, ReportWriteGate reportWriteGate) {
         this.orders = orders;
         this.payments = payments;
         this.quota = quota;
-        this.clock = clock;
+        this.restrictions = restrictions;
         this.reportWriteGate = reportWriteGate;
     }
 
@@ -63,7 +62,9 @@ class MockPaymentService {
 
         var slot = quota.lockBookingSlot(locked.sessionId())
                 .orElseThrow(() -> new IllegalStateException("待支付订单对应的场次不存在"));
-        Instant now = clock.instant().truncatedTo(ChronoUnit.MICROS);
+        var w = restrictions.lock(slot.attractionId(), slot.startsAt(), slot.endsAt(), false);
+        Instant now = w.now().toInstant();
+        w.checkSale(true);
         if (!now.isBefore(order.payDeadlineAt().toInstant())) {
             throw TicketingException.conflict("PAYMENT_EXPIRED", "支付时间已到");
         }
@@ -77,7 +78,7 @@ class MockPaymentService {
         orders.recordTransition(locked.id(), "PAYMENT_SUCCEEDED", "PENDING_PAYMENT", "PAID",
                 paidAt, "account:" + accountId, requestId, null, null);
         quota.sellReservedForOrder(slot, locked.id(), accountId, order.quantity(), now);
-        return issuance(order);
+        return issuance(orders.findForTourist(accountId, orderNo).orElseThrow());
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
@@ -94,7 +95,14 @@ class MockPaymentService {
 
     private OrderIssuance issuance(TicketOrder order) {
         var payment = payments.paymentForOrder(order.orderNo()).orElse(null);
-        var tickets = payments.ticketsForOrder(order);
+        var w = restrictions.read(order.sessionCode(), order.startsAt(), order.endsAt());
+        var tickets = payments.ticketsForOrder(order).stream().map(t -> {
+            var denied = TicketRedemptionService.denial(order.status(), t.status(), t.startsAt(), t.endsAt(), w);
+            String reason = denied == null ? null : denied.code();
+            return new OrderIssuance.Ticket(t.ticketCode(), t.status(), t.attractionName(), t.startsAt(), t.endsAt(),
+                    t.ordinal(), denied == null || "SESSION_NOT_STARTED".equals(reason), denied == null, reason,
+                    TicketRedemptionService.boundary(w, t.startsAt(), t.endsAt()), w.closureStartsAt(), w.closureEndsAt());
+        }).toList();
         return new OrderIssuance(order.orderNo(), payment, tickets, tickets.size());
     }
 

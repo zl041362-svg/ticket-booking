@@ -2,6 +2,7 @@
   <view class="page">
     <view class="card hero">
       <text class="hero-title">找景点 · 订门票</text>
+      <button class="btn primary" @tap="openOrders">我的订单</button>
       <text class="section-sub">按景点名称或地区搜索，场次、余票与票价直接从后端读取。</text>
       <view class="search-row">
         <input
@@ -153,8 +154,16 @@ export default {
     this.load(true).finally(() => uni.stopPullDownRefresh())
   },
   methods: {
+    openOrders() {
+      uni.navigateTo({ url: '/pages/orders/orders' })
+    },
     refreshViewer() {
+      const previous = this.viewer
       this.viewer = loadSession()
+      if (previous?.token !== this.viewer?.token) {
+        this.lookupOrderNo = ''
+        this.latestOrder = null
+      }
       if (!this.viewer) {
         this.latestOrderNo = ''
         this.latestOrder = null
@@ -173,7 +182,9 @@ export default {
       if (!this.viewer || !this.latestOrderNo || this.latestBusy) return
       this.latestBusy = true
       try {
-        const res = await fetchOrder(this.latestOrderNo, this.viewer.token)
+        const token = this.viewer.token
+        const res = await fetchOrder(this.latestOrderNo, token)
+        if (this.viewer?.token !== token || loadSession()?.token !== token) return
         if (res.statusCode === 200 && validOrder(res.data) &&
             res.data.orderNo.toUpperCase() === this.latestOrderNo.toUpperCase()) {
           this.latestOrder = res.data
