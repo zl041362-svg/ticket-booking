@@ -1,0 +1,90 @@
+{
+  "capturedAt": "2026-12-15T13:55:09.998Z",
+  "health": "UP",
+  "adminReadOk": true,
+  "orders": [
+    {
+      "label": "pending",
+      "orderMasked": "TB-73F***",
+      "detailStatus": 200,
+      "status": "PENDING_PAYMENT",
+      "useState": "NOT_PAID",
+      "quantity": 1,
+      "totalPriceFen": 5000,
+      "issuanceStatus": 200,
+      "paymentPresent": false,
+      "paymentStatus": null,
+      "paymentAmountFen": null,
+      "ticketCount": 0,
+      "ticketStatuses": []
+    },
+    {
+      "label": "paid",
+      "orderMasked": "TB-44D***",
+      "detailStatus": 200,
+      "status": "PAID",
+      "useState": "USABLE",
+      "quantity": 2,
+      "totalPriceFen": 10000,
+      "issuanceStatus": 200,
+      "paymentPresent": true,
+      "paymentStatus": "SUCCEEDED",
+      "paymentAmountFen": 10000,
+      "ticketCount": 2,
+      "ticketStatuses": [
+        "UNUSED",
+        "UNUSED"
+      ]
+    },
+    {
+      "label": "partial",
+      "orderMasked": "TB-490***",
+      "detailStatus": 200,
+      "status": "PAID",
+      "useState": "USABLE",
+      "quantity": 2,
+      "totalPriceFen": 10000,
+      "issuanceStatus": 200,
+      "paymentPresent": true,
+      "paymentStatus": "SUCCEEDED",
+      "paymentAmountFen": 10000,
+      "ticketCount": 2,
+      "ticketStatuses": [
+        "USED",
+        "UNUSED"
+      ]
+    },
+    {
+      "label": "refunded",
+      "orderMasked": "TB-6F5***",
+      "detailStatus": 200,
+      "status": "REFUNDED",
+      "useState": "REFUNDED",
+      "quantity": 1,
+      "totalPriceFen": 5000,
+      "issuanceStatus": 200,
+      "paymentPresent": true,
+      "paymentStatus": "SUCCEEDED",
+      "paymentAmountFen": 5000,
+      "ticketCount": 1,
+      "ticketStatuses": [
+        "VOID"
+      ]
+    },
+    {
+      "label": "closed",
+      "orderMasked": "TB-5D2***",
+      "detailStatus": 200,
+      "status": "CLOSED",
+      "useState": "CLOSED",
+      "quantity": 1,
+      "totalPriceFen": 5000,
+      "issuanceStatus": 200,
+      "paymentPresent": false,
+      "paymentStatus": null,
+      "paymentAmountFen": null,
+      "ticketCount": 0,
+      "ticketStatuses": []
+    }
+  ]
+}

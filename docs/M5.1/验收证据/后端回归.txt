@@ -1,0 +1,16 @@
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.49 s -- in cn.edu.sunshine.ticketbooking.admin.M21AdminIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.939 s -- in cn.edu.sunshine.ticketbooking.catalog.AttractionCatalogIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.705 s -- in cn.edu.sunshine.ticketbooking.catalog.SessionQuotaIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.515 s -- in cn.edu.sunshine.ticketbooking.order.M22RefundIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.611 s -- in cn.edu.sunshine.ticketbooking.order.M23RedemptionIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.617 s -- in cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.419 s -- in cn.edu.sunshine.ticketbooking.order.M31CrossDayAcceptanceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.174 s -- in cn.edu.sunshine.ticketbooking.order.M32ClosingIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.873 s -- in cn.edu.sunshine.ticketbooking.order.M41CompetitionIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.045 s -- in cn.edu.sunshine.ticketbooking.order.MockPaymentIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.694 s -- in cn.edu.sunshine.ticketbooking.order.OrderCloseIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.346 s -- in cn.edu.sunshine.ticketbooking.order.OrderStateTransitionIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in cn.edu.sunshine.ticketbooking.order.OrderTransitionRecordedAtUtcTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.655 s -- in cn.edu.sunshine.ticketbooking.order.TicketOrderIntegrationTest
+[INFO] Tests run: 85, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

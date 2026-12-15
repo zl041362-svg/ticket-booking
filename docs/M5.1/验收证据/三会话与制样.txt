@@ -1,0 +1,19 @@
+verify-20261216-031946123
+preview=2	4	8	4	0 after=2	4	8	4	0 slots=60
+added=5,60,60,120 counts=7	64	128	64	1
+replay=0,0,0,0
+refused=digest
+refused=scenario
+refused=database
+refused=marker
+bookable / QUOTA_INSUFFICIENT / SALES_CLOSED verified
+available,reserved,sold,payments,tickets=6,0,0,0,0
+A 201 B 200 A replay 200 C 404x4 TB-356EE2EFD54343D3B3B696F881653B5F
+available,reserved,sold,payments,tickets=4,2,0,0,0
+available,reserved,sold,payments,tickets=4,0,2,1,2
+strict+refund replay=0,0,0,0
+resume=0,1,1,2
+conflict rejected
+available,reserved,sold,payments,tickets=2,2,2,1,2
+migrations,success,version,missing=24,24,18,0
+PASS M5.1 HTTP, restart and sample recovery
