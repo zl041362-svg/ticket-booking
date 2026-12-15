@@ -1,0 +1,53 @@
+{
+  "day": "2026-12-17",
+  "site": "M5-QA01-A",
+  "screenshots": [
+    "mp-01-home.png",
+    "mp-02-album.png",
+    "mp-03-second.png",
+    "mp-04-fallback.png",
+    "mp-05-calendar.png",
+    "mp-06-sessions.png",
+    "mp-07-alternative.png",
+    "mp-08-shortage.png",
+    "mp-09-switched.png"
+  ],
+  "checks": [
+    {
+      "test": "search, date, available only, ascending, price and availability",
+      "result": "青岚山QA01未标注地区¥50起余10张当日合计，按场次预订查看场次›"
+    },
+    {
+      "test": "simulated thumbnail error",
+      "result": "fallback visible"
+    },
+    {
+      "test": "two published originals and slide count",
+      "result": [
+        "/api/v1/media/d1387430-1c2c-4199-bd9a-44e209b7002f",
+        "/api/v1/media/c4d60115-c626-47b3-80b7-f06fec242fc8"
+      ]
+    },
+    {
+      "test": "selected day and sessions",
+      "result": "2026-12-17·¥50起当日余10张，每笔订单限一个场次、一种票。09:00入园可预订结束2026-12-1712:00·停售2026-12-1708:55¥50起·余6张选票下单›14:00入园可预订结束2026-12-1717:00·停售2026-12-1713:55¥70起·余4张选票下单›"
+    },
+    {
+      "test": "booking after simulated detail image error",
+      "result": "afternoon, 4 available"
+    },
+    {
+      "test": "same type alternative at quantity 5",
+      "result": "09:00·学生票¥50.00·余6张›"
+    },
+    {
+      "test": "no split at quantity 7",
+      "result": "本场无法一次购买7张，不能跨场合并。当天没有余票足够的同票种场次，请减少数量或返回日历改日。"
+    },
+    {
+      "test": "explicit redirect keeps quantity and ticket",
+      "result": "5 × 50 = 250"
+    }
+  ],
+  "ok": true
+}
