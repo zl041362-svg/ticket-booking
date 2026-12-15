@@ -104,9 +104,9 @@
 <script>
 import { fetchAttractions } from '../../api/attractions.js'
 import { fetchOrder } from '../../api/booking.js'
-import { validAttractionList } from '../../contracts.js'
-import { loadSession } from '../../session-store.js'
-import { beijingDateTime, orderStorageKeys, validOrder } from '../../booking.js'
+import { validAttractionList } from '../../services/contracts.js'
+import { loadSession } from '../../services/session-store.js'
+import { beijingDateTime, orderStorageKeys, validOrder } from '../../services/booking.js'
 import { SESSION_CODE } from '../../config/index.js'
 import StateCard from '../../components/StateCard.vue'
 

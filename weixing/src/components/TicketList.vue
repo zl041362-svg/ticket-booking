@@ -50,8 +50,8 @@
 </template>
 
 <script>
-import { beijingDateTime, beijingDateTimeFull, money } from '../booking.js'
-import { ticketStatusText } from '../contracts.js'
+import { beijingDateTime, beijingDateTimeFull, money } from '../services/booking.js'
+import { ticketStatusText } from '../services/contracts.js'
 
 export default {
   name: 'TicketList',

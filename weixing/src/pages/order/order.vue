@@ -243,16 +243,16 @@ import {
 import {
   orderUseState, refundPolicyCode, refundStatusText, validIssuance, validRefundApplication,
   validRefundProgress,
-} from '../../contracts.js'
+} from '../../services/contracts.js'
 import {
   beijingDateTime, beijingDateTimeFull, money, orderStorageKeys, parseInstant, validOrder,
-} from '../../booking.js'
-import { clearSession, loadSession } from '../../session-store.js'
+} from '../../services/booking.js'
+import { clearSession, loadSession } from '../../services/session-store.js'
 import {
   loadPaymentAttempt, newPaymentRequestId, savePaymentAttempt, clearPaymentAttempt,
   loadCancelRequest, newCancelRequestId, saveCancelRequest,
   forgetRefundAttempt, loadRefundAttempt, newRefundRequestId, saveRefundAttempt,
-} from '../../payment.js'
+} from '../../services/payment.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'

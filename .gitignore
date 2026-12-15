@@ -1,5 +1,7 @@
 /草稿/
 /admin-web/dist/
+/tourist-web/dist/
+/weixing/project.config.json
 /server/target/
 node_modules/
 .idea/

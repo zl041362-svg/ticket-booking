@@ -89,9 +89,9 @@
 <script>
 import { encodeQr } from '../../utils/qr.js'
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
-import { orderUseState, ticketStatusText, validIssuance } from '../../contracts.js'
-import { beijingDateTime, validOrder } from '../../booking.js'
-import { loadSession } from '../../session-store.js'
+import { orderUseState, ticketStatusText, validIssuance } from '../../services/contracts.js'
+import { beijingDateTime, validOrder } from '../../services/booking.js'
+import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 
 export default {

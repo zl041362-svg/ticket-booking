@@ -1,15 +1,15 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import AttractionAdmin from './AttractionAdmin.vue'
-import CheckerAdmin from './CheckerAdmin.vue'
-import CheckerDesk from './CheckerDesk.vue'
-import OperationLogAdmin from './OperationLogAdmin.vue'
-import OrderDesk from './OrderDesk.vue'
-import RefundDesk from './RefundDesk.vue'
-import ReportDesk from './ReportDesk.vue'
-import SessionAdmin from './SessionAdmin.vue'
-import TicketTypeAdmin from './TicketTypeAdmin.vue'
-import { fetchSession, sessionRequestAddress } from './session-api.js'
+import AttractionAdmin from './views/AttractionAdmin.vue'
+import CheckerAdmin from './views/CheckerAdmin.vue'
+import CheckerDesk from './views/CheckerDesk.vue'
+import OperationLogAdmin from './views/OperationLogAdmin.vue'
+import OrderDesk from './views/OrderDesk.vue'
+import RefundDesk from './views/RefundDesk.vue'
+import ReportDesk from './views/ReportDesk.vue'
+import SessionAdmin from './views/SessionAdmin.vue'
+import TicketTypeAdmin from './views/TicketTypeAdmin.vue'
+import { fetchSession, sessionRequestAddress } from './api/session-api.js'
 
 const pages = [
   { key: 'sessions', label: '场次查询' },

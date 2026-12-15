@@ -31,7 +31,7 @@ $environmentCode = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Local-Enviro
 Invoke-Expression $environmentCode
 $db = Get-TicketBookingDatabaseSettings -Profile test -Port 18080
 $dbUser = $db.TICKET_DB_USER
-$mysql = (Get-Command 'mysql.exe' -ErrorAction Stop).Source
+$mysql = Get-TicketBookingMysqlClient
 $escapedSession = $SessionCode.Replace("'", "''")
 
 function Invoke-M31QueryRows([string]$Sql) {

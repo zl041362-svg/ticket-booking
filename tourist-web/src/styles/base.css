@@ -1,0 +1,15 @@
+:root {
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
+  color: #193b36;
+  background: #f4f8f6;
+}
+
+body {
+  margin: 0;
+}
+
+.home {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 6vw, 5rem);
+}

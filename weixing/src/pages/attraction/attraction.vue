@@ -102,9 +102,9 @@
 <script>
 import { fetchAttraction } from '../../api/attractions.js'
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
-import { orderUseState, validAttractionDetail, validIssuance } from '../../contracts.js'
-import { beijingDateTime, orderStorageKeys, parseInstant, validOrder } from '../../booking.js'
-import { loadSession } from '../../session-store.js'
+import { orderUseState, validAttractionDetail, validIssuance } from '../../services/contracts.js'
+import { beijingDateTime, orderStorageKeys, parseInstant, validOrder } from '../../services/booking.js'
+import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'

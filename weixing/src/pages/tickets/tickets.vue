@@ -83,9 +83,9 @@
 
 <script>
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
-import { orderUseState, validIssuance } from '../../contracts.js'
-import { money, orderStorageKeys, validOrder } from '../../booking.js'
-import { clearSession, loadSession } from '../../session-store.js'
+import { orderUseState, validIssuance } from '../../services/contracts.js'
+import { money, orderStorageKeys, validOrder } from '../../services/booking.js'
+import { clearSession, loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'

@@ -17,7 +17,7 @@
 <script>
 import { login, register } from '../api/booking.js'
 import { resolveBaseUrl } from '../config/index.js'
-import { saveSession } from '../session-store.js'
+import { saveSession } from '../services/session-store.js'
 
 export default {
   name: 'LoginForm',

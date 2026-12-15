@@ -1,0 +1,13 @@
+# 开发、构建、验证与部署脚本
+
+在仓库根目录执行，已公布的根级 PowerShell 入口可继续使用。
+
+| 目录 | 当前入口 |
+| --- | --- |
+| `dev/` | `Start-Local.ps1` 启动后端，`New-WeChatPreview.ps1` 生成真机预览 |
+| `build/` | `Build-WeChat.ps1` 编译小程序，产物写入 `草稿/weixing-build/runs` |
+| `test/` | 基础验证、M0 联调和订单样本脚本 |
+| `deploy/` | `Test-Environment.ps1` 检查本机依赖和可选的微信 CLI |
+| 现有验收入口 | 根级 M3、M4 验收脚本、`Check-M41DeliveryPages.cjs` 及 `m42/` 按归档路径复验 |
+
+[本机与换机配置](<../docs/部署说明/开发环境.md>) · [需求验收索引](<../docs/需求验收索引.md>)

@@ -108,8 +108,8 @@ import {
 } from '../api/booking.js'
 import {
   beijingDateTime, matchesRequest, money, newRequestId, orderStorageKeys, parseInstant, validOrder, validTicketTypes,
-} from '../booking.js'
-import { clearSession, loadSession, saveSession } from '../session-store.js'
+} from '../services/booking.js'
+import { clearSession, loadSession, saveSession } from '../services/session-store.js'
 
 const rejectedOrderCodes = {
   400: ['INVALID_INPUT'],
