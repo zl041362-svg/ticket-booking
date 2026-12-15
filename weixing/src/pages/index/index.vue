@@ -5,7 +5,7 @@
         <text class="title">{{ attractionName }}</text>
         <text class="badge">{{ code }}</text>
       </view>
-      <text class="sub">演示库场次 · 北京时间 UTC+8</text>
+      <text class="sub">场次详情 · 北京时间 UTC+8</text>
       <view class="nav-row">
         <text class="nav-link" @tap="goSearch">‹ 景点搜索</text>
         <text class="nav-link" @tap="goTickets">我的电子票 ›</text>
@@ -14,7 +14,7 @@
 
     <view v-if="status === 'loading'" class="card state">
       <view class="spinner"></view>
-      <text class="state-title">正在读取演示库…</text>
+      <text class="state-title">正在查询场次…</text>
       <text class="state-sub">{{ requestUrl }}</text>
     </view>
 
@@ -74,6 +74,10 @@
       :session-code="code"
       :session-ready="status === 'ready'"
       :available="available"
+      :initial-quantity="initialQuantity"
+      :initial-ticket="initialTicket"
+      :same-day="sameDay"
+      :schedule-state="scheduleState"
       :book-reason="session?.bookReason || ''"
       @quota-changed="refreshAll"
     />
@@ -103,11 +107,10 @@ import { fetchSession } from '../../api/session.js'
 import { isValidSession } from '../../../../shared/session-contract.mjs'
 import BookingPanel from '../../components/BookingPanel.vue'
 
-function formatBeijing(iso) {
-  if (!iso) return '—'
-  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(String(iso))
-  return m ? `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}` : String(iso)
-}
+import { beijingDateTime as formatBeijing } from '../../utils/time.js'
+import { fetchCalendar } from '../../api/attractions.js'
+import { calendarDays, boundaryDelay } from '../../services/availability.js'
+
 function clockText() {
   const d = new Date()
   const p = (n) => String(n).padStart(2, '0')
@@ -119,6 +122,7 @@ export default {
   data() {
     return {
       code: SESSION_CODE,
+      initialQuantity: 1, initialTicket: '', sameDay: [], scheduleState: '', scheduleSerial: 0, timer: null, visible: false,
       status: 'loading',
       error: '',
       requestUrl: '',
@@ -169,9 +173,21 @@ export default {
   onLoad(query) {
     const requested = query && typeof query.code === 'string' ? query.code.trim() : ''
     if (requested) this.code = requested
+    const quantity = Number(query?.quantity)
+    if (Number.isSafeInteger(quantity) && quantity > 0) this.initialQuantity = quantity
+    if (typeof query?.ticket === 'string') this.initialTicket = query.ticket
     this.load()
   },
+  onHide() {
+    this.visible = false
+    clearTimeout(this.timer)
+  },
+  onUnload() {
+    this.visible = false
+    clearTimeout(this.timer)
+  },
   onShow() {
+    this.visible = true
     this.$refs.booking?.refreshOnShow()
     // 从订单/电子票页返回时重新拉取场次票额与票种，后台调额或改价后立即看到新值。
     if (this.loaded && !this.requestPending) {
@@ -183,6 +199,24 @@ export default {
     this.refreshAll().finally(() => uni.stopPullDownRefresh())
   },
   methods: {
+    async loadSameDay(session) {
+      const serial = ++this.scheduleSerial
+      const date = formatBeijing(session.startsAt).slice(0, 10)
+      const month = date.slice(0, 7)
+      this.sameDay = []
+      this.scheduleState = 'loading'
+      try {
+        const res = await fetchCalendar(session.attractionCode, month)
+        if (serial !== this.scheduleSerial) return
+        if (res.statusCode !== 200) throw new Error()
+        const day = calendarDays(res.data, month).find(item => item.date === date)
+        if (!day) throw new Error()
+        this.sameDay = day.sessions
+        this.scheduleState = 'ready'
+      } catch {
+        if (serial === this.scheduleSerial) this.scheduleState = 'error'
+      }
+    },
     refreshAll() {
       return Promise.all([this.load(), this.$refs.booking?.loadTicketTypes()])
     },
@@ -196,6 +230,7 @@ export default {
     },
     load(silent = false) {
       if (this.requestPending) return Promise.resolve()
+      clearTimeout(this.timer)
       this.requestPending = true
       if (!silent) this.status = 'loading'
       this.error = ''
@@ -208,6 +243,9 @@ export default {
           this.loadCount += 1
           if (res.statusCode === 200 && isValidSession(res.data, this.code)) {
             this.session = res.data
+            this.loadSameDay(res.data)
+            const delay = boundaryDelay(res.serverTime, [res.data.nextBoundaryAt, res.data.salesCutoffAt])
+            if (delay && this.visible) this.timer = setTimeout(() => this.refreshAll(), delay)
             this.status = 'ready'
             return
           }

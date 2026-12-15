@@ -43,10 +43,7 @@ class VisitSessionReader {
         var window = restrictions.read(row.getString("code"), readTicketingTime(row, "starts_at"),
                 readTicketingTime(row, "ends_at"));
         var cutoff = readTicketingTime(row, "sales_cutoff_at");
-        String reason = window.sale();
-        if (!window.now().isBefore(cutoff)) reason = "SALES_CLOSED";
-        else if (reason == null && row.getInt("available_count") == 0) reason = "QUOTA_INSUFFICIENT";
-        else if (reason == null && !row.getBoolean("offered")) reason = "NO_TICKET_TYPE";
+        String reason = window.bookReason(cutoff, row.getInt("available_count"), row.getBoolean("offered"));
         return new VisitSession(
                 row.getString("code"),
                 row.getString("attraction_code"),

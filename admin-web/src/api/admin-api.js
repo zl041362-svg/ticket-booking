@@ -95,9 +95,9 @@ function buildError(status, data) {
   return new AdminRequestError(message, { status, code, detail, notImplemented })
 }
 
-async function request(path, { method = 'GET', body, token, query } = {}) {
-  const headers = { Accept: 'application/json, application/problem+json' }
-  if (body) headers['Content-Type'] = 'application/json'
+async function request(path, { method = 'GET', body, token, query, image = false, multipart = false } = {}) {
+  const headers = { Accept: image ? 'image/*, application/problem+json' : 'application/json, application/problem+json' }
+  if (body && !multipart) headers['Content-Type'] = 'application/json'
   if (token) headers.Authorization = `Bearer ${token}`
 
   const search = new URLSearchParams()
@@ -113,7 +113,7 @@ async function request(path, { method = 'GET', body, token, query } = {}) {
   let response
   try {
     response = await fetch(`/api/v1${path}${suffix}`, {
-      method, headers, body: body ? JSON.stringify(body) : undefined,
+      method, headers, body: multipart ? body : JSON.stringify(body),
       cache: 'no-store', credentials: 'omit', signal,
     })
   } catch {
@@ -123,9 +123,42 @@ async function request(path, { method = 'GET', body, token, query } = {}) {
   }
 
   if (response.status === 204) return null
+  if (image && response.ok) return response.blob()
   const data = await response.json().catch(() => null)
   if (!response.ok) throw buildError(response.status, data)
   return data
+}
+
+function galleryPath(code) {
+  return `/admin/attractions/${encodeURIComponent(code)}`
+}
+
+function validateGallery(data) {
+  if (!isRecord(data) || !isCount(data.version) || !Array.isArray(data.images)
+    || !data.images.every(item => isRecord(item) && isText(item.id) && isText(item.alt)
+      && ['DRAFT', 'PUBLISHED', 'WITHDRAWN'].includes(item.status)
+      && ['DEMO', 'PUBLIC'].includes(item.usage))
+    || new Set(data.images.map(item => item.id)).size !== data.images.length
+    || (data.coverId != null && !data.images.some(item => item.id === data.coverId && item.status === 'PUBLISHED'))) {
+    throw new AdminRequestError('相册数据不完整，请刷新后重试。')
+  }
+  return data
+}
+
+export async function fetchGallery(code, token) {
+  return validateGallery(await request(`${galleryPath(code)}/gallery`, { token }))
+}
+
+export function uploadGalleryImage(code, body, token) {
+  return request(`${galleryPath(code)}/images`, { method: 'POST', body, token, multipart: true })
+}
+
+export async function updateGallery(code, body, token) {
+  return validateGallery(await request(`${galleryPath(code)}/gallery`, { method: 'PUT', body, token }))
+}
+
+export function fetchGalleryThumbnail(id, token) {
+  return request(`/media/${encodeURIComponent(id)}`, { token, query: { size: 'thumb' }, image: true })
 }
 
 export async function fetchAttractions() {

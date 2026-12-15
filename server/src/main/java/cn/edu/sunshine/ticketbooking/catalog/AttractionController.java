@@ -14,9 +14,29 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/attractions")
 public class AttractionController {
     private final AttractionCatalog catalog;
+    private final TicketCalendar calendar;
 
-    AttractionController(AttractionCatalog catalog) {
+    private final GalleryService gallery;
+
+    AttractionController(AttractionCatalog catalog, TicketCalendar calendar, GalleryService gallery) {
+        this.gallery = gallery;
         this.catalog = catalog;
+        this.calendar = calendar;
+    }
+
+    @GetMapping("/availability")
+    public ResponseEntity<TicketCalendar.Search> availability(
+            @RequestParam(defaultValue = "") String keyword,
+            @RequestParam(required = false) String date,
+            @RequestParam(defaultValue = "false") String availableOnly,
+            @RequestParam(defaultValue = "CODE_ASC") String sort) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(calendar.search(keyword, date, availableOnly, sort));
+    }
+
+    @GetMapping("/{code}/calendar")
+    public ResponseEntity<TicketCalendar.Month> calendar(@PathVariable String code, @RequestParam String month) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(calendar.month(code, month));
     }
 
     @GetMapping
@@ -25,7 +45,7 @@ public class AttractionController {
     }
 
     @GetMapping("/{code}")
-    public ResponseEntity<AttractionCatalog.Attraction> get(@PathVariable String code) {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(catalog.get(code));
+    public ResponseEntity<GalleryService.Detail> get(@PathVariable String code) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(gallery.detail(code));
     }
 }

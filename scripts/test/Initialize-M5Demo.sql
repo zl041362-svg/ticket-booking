@@ -7,7 +7,7 @@ SET @m5_guard = JSON_EXTRACT(IF(
     AND NOT EXISTS (SELECT 1 FROM ticket_orders)
     AND NOT EXISTS (SELECT 1 FROM accounts WHERE role='TOURIST')
     AND NOT EXISTS (SELECT 1 FROM flyway_schema_history WHERE success=0)
-    AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history)=18,
+    AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history) IN (18,19),
     'true', 'invalid demo database'), '$');
 
 CREATE TABLE m5_demo_identity (

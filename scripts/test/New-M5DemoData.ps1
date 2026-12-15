@@ -6,10 +6,12 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[A-Z0-9]{2,10}$', Options='None')][string]$Batch,
     [ValidateSet('All','Calendar','Order','Live')][string]$Scenario='All',
     [string]$Mysql='mysql.exe',
+    [switch]$CalendarExample,
     [switch]$Apply,
     [string]$Digest
 )
 $ErrorActionPreference='Stop'
+if ($CalendarExample -and $Scenario -notin 'All','Calendar') { throw '日历样例只适用于 All / Calendar' }
 if (!$env:TICKET_DB_USER -or !$env:TICKET_DB_PASSWORD) { throw '缺少专库账号配置' }
 function Invoke-DemoQuery([string]$Sql) {
     $previous = $env:MYSQL_PWD
@@ -23,7 +25,7 @@ $identity = @"
 SELECT server_uuid FROM m5_demo_identity
  WHERE purpose='M5_DEMO_ONLY' AND server_uuid=@@server_uuid AND schema_name=DATABASE()
  AND DATABASE()='$Database' AND server_port=@@port AND @@port=$Port
- AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history WHERE success=1)=18
+ AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history WHERE success=1) IN (18,19)
  AND NOT EXISTS (SELECT 1 FROM flyway_schema_history WHERE success=0)
 "@
 $uuid=Invoke-DemoQuery $identity
@@ -50,7 +52,10 @@ if ($Scenario -in 'Calendar','All') {
         foreach ($i in 0..13) {
             foreach ($h in 9,14) {
                 $start=$day.AddDays($i).AddHours($h)
-                Add-DemoSlot $site $(if ($site -eq 'A') {'青岚山'} else {'云湖公园'}) "$i-$h" $start $start.AddHours(3) $start.AddMinutes(-5) 20
+                $example=$CalendarExample -and $site -eq 'A' -and $i -eq 1
+                $capacity=if (!$example) {20} elseif ($h -eq 9) {6} else {4}
+                Add-DemoSlot $site $(if ($site -eq 'A') {'青岚山'} else {'云湖公园'}) "$i-$h" $start $start.AddHours(3) $start.AddMinutes(-5) $capacity
+                if ($example -and $h -eq 14) { $rows[$rows.Count-1]['premiumFen']=2000 }
             }
         }
     }
@@ -78,7 +83,8 @@ SET @manifest=CONVERT(0x$hex USING utf8mb4);
 $slots=@'
 JSON_TABLE(@manifest,'$.slots[*]' COLUMNS(
  site VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin PATH '$.site', title VARCHAR(120) PATH '$.name', sc VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin PATH '$.code',
- st DATETIME PATH '$.start', en DATETIME PATH '$.end', cut DATETIME PATH '$.cutoff', cap INT PATH '$.capacity')) p
+ st DATETIME PATH '$.start', en DATETIME PATH '$.end', cut DATETIME PATH '$.cutoff', cap INT PATH '$.capacity',
+ premium INT PATH '$.premiumFen')) p
 '@
 $types="(SELECT 'ADULT' AS tc,'普通票' AS tn,8000 AS price UNION ALL SELECT 'STUDENT','学生票',5000) t"
 $check=@"
@@ -90,7 +96,7 @@ SELECT DISTINCT CONCAT(p.sc,'/',COALESCE(t.code,'-')) FROM $slots
  OR (s.id IS NOT NULL AND (a.id IS NULL OR s.attraction_id<>a.id OR s.starts_at<>p.st OR s.ends_at<>p.en
      OR s.sales_cutoff_at<>p.cut OR s.capacity<>p.cap))
  OR EXISTS(SELECT 1 FROM visit_sessions v WHERE v.attraction_id=a.id AND v.code<>p.sc AND v.starts_at<p.en AND v.ends_at>p.st)
- OR (t.id IS NOT NULL AND (t.code NOT IN ('ADULT','STUDENT') OR t.unit_price_fen<>IF(t.code='ADULT',8000,5000)
+ OR (t.id IS NOT NULL AND (t.code NOT IN ('ADULT','STUDENT') OR t.unit_price_fen<>IF(t.code='ADULT',8000,5000)+COALESCE(p.premium,0)
      OR t.name<>IF(t.code='ADULT','普通票','学生票') OR t.refund_policy_code<>'FULL_REFUND_BEFORE_START'
      OR t.refund_rule<>'开场前且全部未核销可整单全额退'))
 "@
@@ -126,7 +132,7 @@ INSERT INTO session_quota_events(session_id,event_kind,occurred_at_utc,capacity,
  WHERE NOT EXISTS(SELECT 1 FROM session_quota_events e WHERE e.session_id=s.id) AND s.sold_count=0 AND s.reserved_count=0;
 SET @e=ROW_COUNT();
 INSERT INTO session_ticket_types(session_id,code,name,unit_price_fen,refund_rule,refund_policy_code)
- SELECT s.id,tc,tn,price,'开场前且全部未核销可整单全额退','FULL_REFUND_BEFORE_START'
+ SELECT s.id,tc,tn,price+COALESCE(p.premium,0),'开场前且全部未核销可整单全额退','FULL_REFUND_BEFORE_START'
  FROM $slots JOIN visit_sessions s ON s.code=sc CROSS JOIN $types
  WHERE NOT EXISTS(SELECT 1 FROM session_ticket_types z WHERE z.session_id=s.id AND z.code=t.tc);
 SET @t=ROW_COUNT();

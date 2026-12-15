@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import AdminAccount from '../components/AdminAccount.vue'
 import AdminError from '../components/AdminError.vue'
+import AttractionGallery from '../components/AttractionGallery.vue'
 import { adminSession } from '../services/admin-session.js'
 import { createAttraction, fetchAttractions, updateAttraction } from '../api/admin-api.js'
 import { formatDateTime } from '../utils/admin-format.js'
@@ -219,7 +220,7 @@ onMounted(() => {
     <header class="page-header">
       <div>
         <h1 id="attractions-title">景点维护</h1>
-        <p>编辑景点的名称、地区、简介、开放时间、公告与退票条件，或新建景点。</p>
+        <p>编辑景点信息、相册与退票条件，或新建景点。</p>
       </div>
       <span class="zone">北京时间 <small>UTC+8</small></span>
     </header>
@@ -332,6 +333,8 @@ onMounted(() => {
           </div>
         </form>
       </div>
+
+      <AttractionGallery v-if="selected" :key="selectedCode" :code="selectedCode" :name="selected.name" />
 
       <form class="panel create-panel" @submit.prevent="submitCreate">
         <div class="panel-head">

@@ -17,6 +17,17 @@
     />
 
     <template v-else-if="status === 'ready'">
+      <view class="album">
+        <swiper v-if="images.length" class="slides" :current="slide" @change="slide = $event.detail.current">
+          <swiper-item v-for="image in images" :key="image.id">
+            <image v-if="image.src" class="slides" mode="aspectFill" :src="image.src"
+              :aria-label="image.alt || attraction.name" @error="imageFailed(image.id, image.src)" />
+            <view v-else class="placeholder">{{ image.alt || attraction.name }}</view>
+          </swiper-item>
+        </swiper>
+        <view v-else class="placeholder">{{ attraction.name }}</view>
+        <text v-if="images.length" class="slide-count">{{ slide + 1 }} / {{ images.length }}</text>
+      </view>
       <view class="card head">
         <view class="row">
           <text class="title">{{ attraction.name }}</text>
@@ -32,6 +43,52 @@
         </view>
       </view>
 
+      <view class="card calendar">
+        <view class="row">
+          <button class="month-btn" :disabled="month <= today.slice(0,7)" @tap="shiftMonth(-1)">上月</button>
+          <picker mode="date" fields="month" :value="month" :start="today.slice(0,7)" @change="chooseMonth">
+            <text class="section-title">{{ month }} ▾</text>
+          </picker>
+          <button class="month-btn next-month" @tap="shiftMonth(1)">下月</button>
+        </view>
+        <text class="hint">北京时间 · 日历显示当日起价和余票</text>
+        <text v-if="calendarBusy" class="muted">正在查询排期…</text>
+        <button v-else-if="calendarError" class="btn" @tap="loadCalendar()">排期读取失败，点此重试</button>
+        <template v-else>
+          <view class="days">
+            <text v-for="week in weeks" :key="week" class="weekday">{{ week }}</text>
+            <view v-for="blank in offset" :key="'blank' + blank"></view>
+            <view v-for="day in days" :key="day.date" class="day"
+              :class="['day-' + day.date, { past: day.date < today, chosen: day.date === date, bookable: day.open }]"
+              @tap="pickDate(day.date)">
+              <text>{{ day.number }}</text>
+              <text class="small">{{ day.date < today ? '已过' : day.compact }}</text>
+              <text v-if="day.open && day.date >= today" class="small">余{{ day.available }}</text>
+            </view>
+          </view>
+          <view v-if="selectedDay" class="day-summary">
+            <text class="section-title">{{ date }} · {{ selectedDay.price }}</text>
+            <text v-if="selectedDay.open" class="muted">当日余 {{ selectedDay.available }} 张，每笔订单限一个场次、一种票。</text>
+            <button v-else-if="selectedDay.nextAvailableDate" class="btn next-date" @tap="pickDate(selectedDay.nextAvailableDate)">
+              查看最近可售日 · {{ selectedDay.nextAvailableDate }} ›
+            </button>
+            <text v-else class="muted">未来 30 天暂无可售场次，请换日期。</text>
+            <view v-for="session in selectedDay.sessions" :key="session.sessionCode" class="session"
+              :class="{ closed: !session.open }" @tap="openSession(session)">
+              <view class="row">
+                <text class="session-time">{{ session.time }} 入园</text>
+                <text class="pill" :class="session.open ? 'ok' : 'gray'">{{ session.stateText }}</text>
+              </view>
+              <text class="session-sub">结束 {{ dateTime(session.endsAt) }} · 停售 {{ dateTime(session.salesCutoffAt) }}</text>
+              <view v-if="session.open" class="row session-foot">
+                <text class="session-quota">{{ session.price }} · 余 {{ session.available }} 张</text>
+                <text class="session-link">选票下单 ›</text>
+              </view>
+            </view>
+          </view>
+        </template>
+      </view>
+
       <view class="card">
         <text class="section-title">开放时间</text>
         <text class="muted">{{ openingHoursText }}</text>
@@ -45,34 +102,6 @@
       <view class="card">
         <text class="section-title">退票条件</text>
         <text class="muted">{{ attraction.refundRule || '暂无退票说明。' }}</text>
-      </view>
-
-      <view class="card">
-        <view class="row">
-          <text class="section-title">场次与余票</text>
-          <text class="hint inline">共 {{ sessionsWithState.length }} 场</text>
-        </view>
-        <text class="muted">点可预订场次进入选票下单（票种、数量、提交订单沿用 M1.1 流程）。</text>
-        <text v-if="!sessionsWithState.length" class="muted">该景点暂未排期。</text>
-        <view
-          v-for="session in sessionsWithState"
-          :key="session.sessionCode"
-          class="session"
-          :class="{ closed: session.state !== 'open' }"
-          @tap="openSession(session)"
-        >
-          <view class="row">
-            <text class="session-time">{{ dateTime(session.startsAt) }}</text>
-            <text class="pill" :class="session.state === 'open' ? 'ok' : 'gray'">{{ session.stateText }}</text>
-          </view>
-          <text class="session-sub">
-            至 {{ dateTime(session.endsAt) }} · 停售 {{ dateTime(session.salesCutoffAt) }} · 北京时间
-          </text>
-          <view class="row session-foot">
-            <text class="session-quota">可用 {{ session.quota.available }} / {{ session.quota.capacity }} 张</text>
-            <text class="session-link">{{ session.state === 'open' ? '选票下单 ›' : '不可预订' }}</text>
-          </view>
-        </view>
       </view>
 
       <view class="card">
@@ -100,10 +129,11 @@
 </template>
 
 <script>
-import { fetchAttraction } from '../../api/attractions.js'
+import { boundaryDelay, beijingToday, monthStep, calendarDays, mediaUrl, validDate } from '../../services/availability.js'
+import { fetchAttraction, fetchCalendar } from '../../api/attractions.js'
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
 import { orderUseState, validAttractionDetail, validIssuance } from '../../services/contracts.js'
-import { beijingDateTime, orderStorageKeys, parseInstant, validOrder } from '../../services/booking.js'
+import { beijingDateTime, orderStorageKeys, validOrder } from '../../services/booking.js'
 import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
@@ -126,8 +156,9 @@ export default {
       loaded: false,
       refreshedAt: '',
       attraction: { sessions: [] },
-      nowTick: Date.now(),
-      timer: null,
+      images: [], slide: 0, today: beijingToday(), date: '', days: [],
+      calendarBusy: false, calendarError: false, calendarSerial: 0, timer: null, visible: false,
+      weeks: ['一','二','三','四','五','六','日'],
       viewer: null,
       orderNoInput: '',
       lookupBusy: false,
@@ -150,19 +181,9 @@ export default {
         ? '更新于 ' + this.refreshedAt + ' · 每次进入或下拉都重新请求'
         : '每次进入或下拉都重新请求后端，不使用缓存'
     },
-    sessionsWithState() {
-      const sessions = this.attraction.sessions || []
-      return sessions.map((session) => {
-        const start = parseInstant(session.startsAt)
-        const cutoff = parseInstant(session.salesCutoffAt)
-        let state = 'open'
-        if (Number.isFinite(start) && start <= this.nowTick) state = 'started'
-        else if (session.quota.available <= 0) state = 'soldout'
-        else if (Number.isFinite(cutoff) && cutoff <= this.nowTick) state = 'closed'
-        const label = { open: '可预订', started: '已开始', soldout: '已售罄', closed: '已停售' }
-        return { ...session, state, stateText: label[state] }
-      })
-    },
+    month() { return this.date.slice(0, 7) },
+    offset() { return (new Date(this.month + '-01T00:00:00Z').getUTCDay() + 6) % 7 },
+    selectedDay() { return this.days.find(day => day.date === this.date) },
   },
   onLoad(query) {
     this.code = (query && typeof query.code === 'string') ? query.code.trim() : ''
@@ -171,21 +192,27 @@ export default {
       this.error = '缺少景点编号，请从搜索页进入。'
       return
     }
+    this.date = validDate(query.date) ? query.date : this.today
     this.viewer = loadSession()
     this.prefillOrderNo()
     this.load()
   },
+  onHide() {
+    this.visible = false
+    clearTimeout(this.timer)
+  },
+  onUnload() {
+    this.visible = false
+    clearTimeout(this.timer)
+  },
   onShow() {
+    this.visible = true
     this.viewer = loadSession()
     this.prefillOrderNo()
-    if (this.status === 'ready') this.nowTick = Date.now()
     // 从下单/电子票页返回时也重新拉取，保证公告、开放时间、票价与票额是最新值。
     if (this.loaded && !this.busy) this.load(true)
     // 已展开的电子票也要重查，退票冻结/作废不能沿用上次结果。
     if (this.issuance && this.orderNoInput.trim()) this.loadIssuance()
-  },
-  onUnload() {
-    clearInterval(this.timer)
   },
   onPullDownRefresh() {
     this.load(true).finally(() => uni.stopPullDownRefresh())
@@ -204,9 +231,54 @@ export default {
         // 本地存储不可用时保持手工输入。
       }
     },
+    imageFailed(id, src) {
+      const image = this.images.find(item => item.id === id && item.src === src)
+      if (image) image.src = ''
+    },
+    shiftMonth(step) {
+      return this.chooseMonth({ detail: { value: monthStep(this.month, step) } })
+    },
+    chooseMonth(event) {
+      const first = event.detail.value + '-01'
+      return this.pickDate(first < this.today ? this.today : first)
+    },
+    pickDate(date) {
+      if (!validDate(date) || date < this.today) return
+      const sameMonth = this.month === date.slice(0, 7)
+      this.date = date
+      if (!sameMonth) return this.loadCalendar()
+    },
+    async loadCalendar() {
+      clearTimeout(this.timer)
+      const serial = ++this.calendarSerial
+      const month = this.month
+      this.calendarBusy = true
+      this.calendarError = false
+      try {
+        const res = await fetchCalendar(this.code, month)
+        if (serial !== this.calendarSerial) return
+        if (res.statusCode !== 200) throw new Error('calendar unavailable')
+        if (validDate(res.data?.today)) this.today = res.data.today
+        if (this.date < this.today) {
+          this.date = this.today
+          if (month !== this.month) return this.loadCalendar()
+        }
+        this.days = calendarDays(res.data, month)
+        if (!this.selectedDay) throw new Error('missing day')
+        const boundaries = this.days.flatMap(day => day.sessions.filter(slot => slot.open).map(slot => slot.salesCutoffAt))
+        boundaries.push(new Date(Date.parse(this.today + 'T00:00:00+08:00') + 86400000).toISOString())
+        const delay = boundaryDelay(res.serverTime, boundaries)
+        if (delay && this.visible) this.timer = setTimeout(() => this.loadCalendar(), delay)
+      } catch {
+        if (serial === this.calendarSerial) this.calendarError = true
+      } finally {
+        if (serial === this.calendarSerial) this.calendarBusy = false
+      }
+    },
     async load(silent = false) {
       if (this.busy) return
       this.busy = true
+      const refreshDays = this.loadCalendar()
       if (!silent) this.status = 'loading'
       this.error = ''
       try {
@@ -215,9 +287,8 @@ export default {
           this.attraction = res.data
           this.status = 'ready'
           this.refreshedAt = clockText()
-          this.nowTick = Date.now()
-          clearInterval(this.timer)
-          this.timer = setInterval(() => { this.nowTick = Date.now() }, 30000)
+          this.slide = 0
+          this.images = (res.data.images || []).map(image => ({ ...image, src: mediaUrl(image.url) }))
           return
         }
         this.status = 'error'
@@ -234,12 +305,13 @@ export default {
         this.status = 'error'
         this.error = '无法连接景点服务（' + ((err && err.errMsg) || '网络错误') + '），请稍后重试。'
       } finally {
+        await refreshDays
         this.busy = false
         this.loaded = true
       }
     },
     openSession(session) {
-      if (session.state !== 'open') {
+      if (!session.open) {
         uni.showToast({ title: session.stateText + '，无法预订', icon: 'none' })
         return
       }
@@ -314,6 +386,21 @@ export default {
 </script>
 
 <style>
+.album { position: relative; border-radius: 22rpx; overflow: hidden; margin-bottom: 18rpx; }
+.slides, .placeholder { width: 100%; height: 330rpx; }
+.placeholder { display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg,#cde1ff,#e1faf4); color: #315e83; font-size: 40rpx; }
+.slide-count { position: absolute; right: 18rpx; bottom: 18rpx; padding: 6rpx 18rpx; color: #fff; background: rgba(17,33,61,.65); border-radius: 32rpx; font-size: 24rpx; }
+.month-btn { margin: 0; background: #eef4ff; font-size: 26rpx; color: #184991; }
+.calendar { padding: 24rpx 16rpx; }
+.days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 5rpx; text-align: center; margin-top: 22rpx; }
+.weekday { color: #67768d; font-size: 22rpx; padding-bottom: 10rpx; }
+.day { display: flex; flex-direction: column; padding: 10rpx 0; min-height: 80rpx; background: #f5f7fb; border-radius: 12rpx; font-size: 26rpx; color: #636f82; }
+.day.bookable { background: #e2f4ef; color: #086a56; }
+.day.chosen { background: #1f5fd8; color: #fff; }
+.day.past { opacity: .5; background: transparent; }
+.small { font-size: 20rpx; line-height: 1.3; word-break: break-all; }
+.day-summary { border-top: 1rpx solid #e3e9f2; margin-top: 24rpx; padding: 24rpx 8rpx 0; }
+.next-date { margin-top: 16rpx; color: #1f5fd8; background: #e8f0ff; }
 .title {
   font-size: 40rpx;
   font-weight: 700;

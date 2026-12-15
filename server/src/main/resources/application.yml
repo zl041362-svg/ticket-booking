@@ -6,6 +6,11 @@ server:
     include-stacktrace: never
 
 spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 5MB
   application:
     name: ticket-booking
   datasource:
@@ -20,6 +25,10 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+
+ticketing:
+  media:
+    root: ${TICKET_MEDIA_ROOT:${user.home}/.ticket-booking/media}
 
 management:
   endpoints:

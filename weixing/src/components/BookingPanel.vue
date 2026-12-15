@@ -78,7 +78,7 @@
           <view class="stepper">
             <button class="step" aria-label="减少一张" :disabled="quantity <= 1 || orderBusy" @tap="quantity -= 1">−</button>
             <text class="quantity">{{ quantity }}</text>
-            <button class="step" aria-label="增加一张" :disabled="quantity >= available || orderBusy" @tap="quantity += 1">+</button>
+            <button class="step" aria-label="增加一张" :disabled="orderBusy" @tap="quantity += 1">+</button>
           </view>
         </view>
         <view class="row order-summary">
@@ -91,6 +91,19 @@
         <text v-else-if="selectedTicket && selectedTicket.refundPolicyCode === 'LEGACY_UNSPECIFIED'" class="notice">退票条件待确认，请选择其他票种。</text>
         <text v-else-if="!available" class="notice">本场余票已用完。</text>
         <text v-else-if="!viewer" class="muted">登录后可提交本次预订。</text>
+        <view v-if="quantity > available || bookReason" class="shortage">
+          <text class="notice">本场无法一次购买 {{ quantity }} 张，不能跨场合并。</text>
+          <text v-if="scheduleState === 'loading'" class="muted">正在查询当天其他场次…</text>
+          <text v-else-if="scheduleState === 'error'" class="muted">暂时无法查询其他场次，请下拉刷新。</text>
+          <template v-else-if="alternatives.length">
+            <text class="muted">当天还有以下场次可选，换场后请确认票价与退票规则。</text>
+            <button v-for="option in alternatives" :key="option.sessionCode" class="action outline alternative"
+              :disabled="orderBusy" @tap="switchSession(option)">
+              {{ option.time }} · {{ option.ticket.name }} {{ formatMoney(option.ticket.unitPriceFen) }} · 余 {{ option.available }} 张 ›
+            </button>
+          </template>
+          <text v-else class="muted">当天没有余票足够的同票种场次，请减少数量或返回日历改日。</text>
+        </view>
         <button v-if="viewer" class="action main" :disabled="!canBook" :loading="orderBusy" @tap="submitBooking">提交订单</button>
         <text v-if="bookingMessage" class="notice">{{ bookingMessage }}</text>
       </view>
@@ -128,6 +141,10 @@ export default {
     bookReason: { type: String, default: '' },
     sessionReady: { type: Boolean, required: true },
     available: { type: Number, required: true },
+    initialQuantity: { type: Number, default: 1 },
+    initialTicket: { type: String, default: '' },
+    sameDay: { type: Array, default: () => [] },
+    scheduleState: { type: String, default: '' },
   },
   emits: ['quota-changed'],
   data() {
@@ -141,6 +158,13 @@ export default {
     }
   },
   computed: {
+    alternatives() {
+      if (!this.selectedCode || (!this.bookReason && this.quantity <= this.available)) return []
+      return this.sameDay
+        .filter(slot => slot.open && slot.sessionCode !== this.sessionCode && slot.available >= this.quantity)
+        .map(slot => ({ ...slot, ticket: slot.ticketTypes.find(type => type.code === this.selectedCode) }))
+        .filter(slot => slot.ticket)
+    },
     selectedTicket() { return this.ticketTypes.find((ticket) => ticket.code === this.selectedCode) },
     estimate() { return this.selectedTicket ? money(this.selectedTicket.unitPriceFen * this.quantity) : '—' },
     canBook() {
@@ -158,10 +182,9 @@ export default {
       return '剩余 ' + Math.floor(remaining / 60) + ' 分 ' + String(remaining % 60).padStart(2, '0') + ' 秒'
     },
   },
-  watch: {
-    available(value) { this.quantity = Math.max(1, Math.min(this.quantity, value)) },
-  },
   mounted() {
+    this.quantity = this.initialQuantity
+    this.selectedCode = this.initialTicket
     this.loadTicketTypes()
     this.timer = setInterval(() => { this.tick = Date.now() }, 1000)
     this.restoreSession()
@@ -172,6 +195,13 @@ export default {
   methods: {
     dateTime: beijingDateTime,
     formatMoney: money,
+    switchSession(option) {
+      if (this.pending || this.orderBusy || !this.alternatives.some(slot => slot.sessionCode === option.sessionCode)) return
+      uni.redirectTo({
+        url: '/pages/index/index?code=' + encodeURIComponent(option.sessionCode) +
+          '&quantity=' + this.quantity + '&ticket=' + encodeURIComponent(this.selectedCode),
+      })
+    },
     async loadTicketTypes() {
       if (this.typesBusy) return
       this.typesBusy = true
@@ -186,6 +216,10 @@ export default {
           return
         }
         this.ticketTypes = res.data.ticketTypes
+        if (this.selectedCode && !this.selectedTicket) {
+          this.bookingMessage = '所选票种已不可用，请重新选择。'
+          return
+        }
         if (!this.selectedTicket) this.selectedCode = this.ticketTypes[0]?.code || ''
       } catch {
         this.typesError = '无法连接票种服务，请检查网络后重试。'
@@ -196,6 +230,7 @@ export default {
     },
     selectTicket(code) {
       this.selectedCode = code
+      this.bookingMessage = ''
     },
     async authenticate(createAccount) {
       if (this.authBusy || this.viewer) return

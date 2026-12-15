@@ -1,66 +1,62 @@
 <template>
   <view class="page">
     <view class="card hero">
-      <text class="hero-title">找景点 · 订门票</text>
-      <button class="btn primary" @tap="openOrders">我的订单</button>
-      <text class="section-sub">按景点名称或地区搜索，场次、余票与票价直接从后端读取。</text>
+      <view class="row">
+        <text class="hero-title">景点门票</text>
+        <text class="link" @tap="openOrders">我的订单 ›</text>
+      </view>
+      <picker class="date-picker" mode="date" :value="date || today" :start="today" @change="changeDate">
+        <view class="row">
+          <text>游玩日期 · 北京时间</text>
+          <text>{{ date || '今天' }} ▾</text>
+        </view>
+      </picker>
       <view class="search-row">
-        <input
-          v-model="keyword"
-          class="field search-field"
-          confirm-type="search"
-          maxlength="120"
-          placeholder="景点名称或地区，例如：青岚山 / 福州"
-          :disabled="busy"
-          @confirm="search"
-        />
-        <button class="btn primary search-btn" :class="{ disabled: busy }" :disabled="busy" @tap="search">
-          {{ busy ? '查询中…' : '搜索' }}
-        </button>
+        <input v-model="keyword" class="field search-field" confirm-type="search" maxlength="120"
+          placeholder="搜索景点名称或地区" @confirm="search" />
+        <button class="btn primary search-btn" @tap="search">搜索</button>
+      </view>
+      <view class="row filters">
+        <picker class="sort-picker" :range="sortLabels" :value="sortIndex" @change="changeSort">
+          <text>{{ sortLabels[sortIndex] }} ▾</text>
+        </picker>
+        <view class="only-open" :class="{ active: availableOnly }" @tap="toggleOpen">
+          {{ availableOnly ? '✓ ' : '' }}仅看可订
+        </view>
       </view>
       <view class="row meta-row">
-        <text class="hint left">共 {{ attractions.length }} 个景点{{ keyword ? ' · 关键词“' + keyword + '”' : '' }}</text>
+        <text class="hint left">共 {{ attractions.length }} 个景点</text>
         <view class="meta-links">
           <text class="link" @tap="refresh">刷新</text>
-          <text v-if="keyword" class="link" @tap="reset">查看全部</text>
+          <text v-if="keyword || availableOnly || sortIndex" class="link" @tap="reset">查看全部</text>
         </view>
       </view>
     </view>
 
-    <StateCard
-      v-if="status === 'loading'"
-      kind="loading"
-      title="正在读取景点…"
-      :message="'GET /api/v1/attractions'"
-    />
-    <StateCard
-      v-else-if="status === 'error'"
-      kind="error"
-      title="景点服务暂不可用"
-      :message="error"
-      retry-text="重新加载"
-      :busy="busy"
-      @retry="load"
-    />
-    <StateCard
-      v-else-if="status === 'empty'"
-      kind="empty"
-      title="没有找到匹配的景点"
-      :message="'没有名称或地区包含“' + keyword + '”的景点，换个关键词试试。'"
-      retry-text="查看全部景点"
-      :busy="busy"
-      @retry="reset"
-    />
-
+    <StateCard v-if="status === 'loading'" kind="loading" title="正在查询当天票价和余票…" />
+    <StateCard v-else-if="status === 'error'" kind="error" title="景点服务暂不可用"
+      :message="error" retry-text="重新加载" :busy="busy" @retry="load" />
+    <StateCard v-else-if="status === 'empty'" kind="empty" title="没有找到匹配的景点"
+      :message="availableOnly ? '当天没有符合条件的可订景点，试试其他日期。' : '试试其他景点名称或地区。'"
+      retry-text="查看全部景点" :busy="busy" @retry="reset" />
     <view v-else class="list">
       <view v-for="item in attractions" :key="item.code" class="card item" @tap="openDetail(item.code)">
-        <view class="row">
-          <text class="item-name">{{ item.name }}</text>
-          <text class="pill">{{ item.region || '未标注地区' }}</text>
+        <view class="result">
+          <image v-if="item.cover" :src="item.cover" class="cover" mode="aspectFill" :aria-label="item.name" @error="coverFailed(item.code, item.cover)" />
+          <view v-else class="cover placeholder">{{ item.name.slice(0, 1) }}</view>
+          <view class="result-copy">
+            <text class="item-name">{{ item.name }}</text>
+            <text class="item-desc">{{ item.region || '未标注地区' }}</text>
+            <view class="row item-foot">
+              <text class="day-price" :class="{ unavailable: !item.open }">{{ item.price }}</text>
+              <text v-if="item.open" class="pill ok">余 {{ item.available }} 张</text>
+            </view>
+          </view>
         </view>
-        <text class="item-desc">{{ summary(item.description) }}</text>
         <view class="row item-foot">
-          <text class="item-code mono">{{ item.code }}</text>
+          <text v-if="item.open" class="item-desc">当日合计，按场次预订</text>
+          <text v-else-if="item.nextAvailableDate" class="link next-date" @tap.stop="openDetail(item.code, item.nextAvailableDate)">最近可售 {{ item.nextAvailableDate }} ›</text>
+          <text v-else class="item-desc">未来 30 天暂无可售，请换日期</text>
           <text class="item-link">查看场次 ›</text>
         </view>
       </view>
@@ -103,9 +99,9 @@
 </template>
 
 <script>
-import { fetchAttractions } from '../../api/attractions.js'
+import { fetchAvailability } from '../../api/attractions.js'
 import { fetchOrder } from '../../api/booking.js'
-import { validAttractionList } from '../../services/contracts.js'
+import { beijingToday, offer, mediaUrl, validDate } from '../../services/availability.js'
 import { loadSession } from '../../services/session-store.js'
 import { beijingDateTime, orderStorageKeys, validOrder } from '../../services/booking.js'
 import { SESSION_CODE } from '../../config/index.js'
@@ -115,7 +111,8 @@ export default {
   components: { StateCard },
   data() {
     return {
-      keyword: '',
+      keyword: '', date: '', today: beijingToday(), availableOnly: false, serial: 0,
+      sortIndex: 0, sortLabels: ['默认排序', '起价从低到高', '起价从高到低'],
       attractions: [],
       status: 'loading',
       error: '',
@@ -203,18 +200,39 @@ export default {
       }
       return labels[reason] || reason || '未提供关闭原因'
     },
-    summary(description) {
-      const text = (description || '').trim()
-      if (!text) return '暂无简介。'
-      return text.length > 60 ? text.slice(0, 60) + '…' : text
+    coverFailed(code, url) {
+      const item = this.attractions.find(row => row.code === code && row.cover === url)
+      if (item) item.cover = ''
     },
-    async load(silent = false) {
-      if (this.busy) return
+    changeDate(event) {
+      if (!validDate(event.detail.value) || event.detail.value < this.today) return
+      this.date = event.detail.value
+      return this.load()
+    },
+    changeSort(event) {
+      this.sortIndex = Number(event.detail.value)
+      return this.load()
+    },
+    toggleOpen() {
+      this.availableOnly = !this.availableOnly
+      return this.load()
+    },
+    async load() {
+      const serial = ++this.serial
       this.busy = true
-      if (!silent) this.status = 'loading'
+      this.status = 'loading'
       this.error = ''
       try {
-        const res = await fetchAttractions(this.keyword)
+        const res = await fetchAvailability({
+          keyword: this.keyword, date: this.date, availableOnly: this.availableOnly,
+          sort: ['CODE_ASC', 'PRICE_ASC', 'PRICE_DESC'][this.sortIndex],
+        })
+        if (serial !== this.serial) return
+        if (validDate(res.data?.today)) this.today = res.data.today
+        if (this.date && (this.date < this.today || (res.statusCode === 400 && this.date === this.today))) {
+          this.date = ''
+          return this.load()
+        }
         if (res.statusCode !== 200) {
           this.status = 'error'
           this.error = res.statusCode === 404
@@ -222,19 +240,23 @@ export default {
             : `服务返回 ${res.statusCode}${res.data && res.data.detail ? '：' + res.data.detail : ''}`
           return
         }
-        if (!validAttractionList(res.data)) {
+        if (!Array.isArray(res.data?.items) || !validDate(res.data.date)) {
           this.status = 'error'
           this.error = '景点列表数据格式异常，请稍后重试。'
           return
         }
-        this.attractions = res.data
-        this.status = res.data.length ? 'ready' : 'empty'
+        this.date = res.data.date
+        this.attractions = res.data.items.map(item => ({ ...offer(item), cover: mediaUrl(item.coverUrl) }))
+        this.status = this.attractions.length ? 'ready' : 'empty'
       } catch (err) {
+        if (serial !== this.serial) return
         this.status = 'error'
         this.error = '无法连接景点服务（' + ((err && err.errMsg) || '网络错误') + '），请检查后端地址与网络。'
       } finally {
-        this.busy = false
-        this.loaded = true
+        if (serial === this.serial) {
+          this.busy = false
+          this.loaded = true
+        }
       }
     },
     refresh() {
@@ -245,10 +267,12 @@ export default {
     },
     reset() {
       this.keyword = ''
+      this.availableOnly = false
+      this.sortIndex = 0
       this.load()
     },
-    openDetail(code) {
-      uni.navigateTo({ url: '/pages/attraction/attraction?code=' + encodeURIComponent(code) })
+    openDetail(code, date = this.date) {
+      uni.navigateTo({ url: '/pages/attraction/attraction?code=' + encodeURIComponent(code) + '&date=' + date })
     },
     openOrder() {
       const orderNo = this.lookupOrderNo.trim()
@@ -273,6 +297,17 @@ export default {
 </script>
 
 <style>
+.hero { background: linear-gradient(155deg,#e7f3ff,#fff 65%); }
+.date-picker { margin: 24rpx 0 16rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; font-size: 26rpx; color: #184991; }
+.filters { font-size: 26rpx; margin-top: 22rpx; }
+.only-open { padding: 12rpx 20rpx; background: #f1f4fa; border-radius: 30rpx; }
+.only-open.active { background: #1f5fd8; color: white; }
+.result { display: flex; gap: 24rpx; align-items: center; }
+.cover { width: 172rpx; height: 164rpx; border-radius: 16rpx; flex-shrink: 0; }
+.placeholder { background: linear-gradient(145deg,#cde1ff,#e1faf4); color: #477b95; font-size: 68rpx; line-height: 164rpx; text-align: center; }
+.result-copy { flex: 1; min-width: 0; }
+.day-price { font-size: 30rpx; font-weight: bold; color: #b64c19; }
+.day-price.unavailable { color: #55677d; font-size: 26rpx; }
 .hero-title {
   display: block;
   font-size: 44rpx;
@@ -339,10 +374,6 @@ export default {
 
 .item-foot {
   margin-top: 16rpx;
-}
-
-.item-code {
-  color: #8a919c;
 }
 
 .item-link {

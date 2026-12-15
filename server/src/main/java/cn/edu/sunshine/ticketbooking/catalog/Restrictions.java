@@ -7,6 +7,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,13 @@ public class Restrictions {
 
     public record Window(OffsetDateTime now, String sale, boolean closed, OffsetDateTime next,
                          OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt) {
+        String bookReason(OffsetDateTime cutoff, int available, boolean offered) {
+            if (!now.isBefore(cutoff)) return "SALES_CLOSED";
+            if (sale != null) return sale;
+            if (available == 0) return "QUOTA_INSUFFICIENT";
+            return offered ? null : "NO_TICKET_TYPE";
+        }
+
         public OffsetDateTime until(OffsetDateTime limit) {
             return limit.isAfter(now) && (next == null || limit.isBefore(next)) ? limit : next;
         }
@@ -54,7 +62,7 @@ public class Restrictions {
 
     private Window inspect(long id, LocalDateTime start, LocalDateTime end, boolean locking) {
         // Take time after waiting for the control row. Current reads also work under REPEATABLE_READ.
-        var now = clock.instant().truncatedTo(ChronoUnit.MICROS).atZone(ZONE).toOffsetDateTime();
+        var now = now();
         var utc = now.withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
         var rows = jdbc.sql("""
                 SELECT kind, starts_at, ends_at FROM attraction_closures
@@ -65,6 +73,15 @@ public class Restrictions {
                 .params(id, end, start, now.toLocalDateTime(), utc, utc)
                 .query((rs, i) -> new Interval(rs.getString(1), VisitSessionReader.readTicketingTime(rs,"starts_at"),
                         VisitSessionReader.readTicketingTime(rs,"ends_at"))).list();
+        return evaluate(now, rows);
+    }
+
+    OffsetDateTime now() {
+        return clock.instant().truncatedTo(ChronoUnit.MICROS).atZone(ZONE).toOffsetDateTime();
+    }
+
+    // Only published, unreopened and intersecting intervals, ordered by start then end.
+    static Window evaluate(OffsetDateTime now, List<Interval> rows) {
         String sale = null;
         OffsetDateTime next = null, from = null, to = null;
         for (var row : rows) {
@@ -85,5 +102,5 @@ public class Restrictions {
         return new Window(now, sale, from != null && !from.isAfter(now), next, from, to);
     }
 
-    private record Interval(String kind, OffsetDateTime start, OffsetDateTime end) { }
+    record Interval(String kind, OffsetDateTime start, OffsetDateTime end) { }
 }

@@ -6,6 +6,7 @@ import cn.edu.sunshine.ticketbooking.auth.AccountController;
 import cn.edu.sunshine.ticketbooking.auth.CheckerController;
 import cn.edu.sunshine.ticketbooking.catalog.AdminCatalogController;
 import cn.edu.sunshine.ticketbooking.catalog.AttractionController;
+import cn.edu.sunshine.ticketbooking.catalog.GalleryController;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.AdjustmentConflict;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.CapacityUnchanged;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.ClockOutOfSync;
@@ -27,7 +28,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice(assignableTypes = {AccountController.class, CheckerController.class,
         AttractionController.class, AdminCatalogController.class, AdminCheckerController.class,
         OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class,
-        ReportController.class})
+        GalleryController.class, ReportController.class})
 class TicketingErrorAdvice {
     @ExceptionHandler(TicketingException.class)
     ResponseEntity<Problem> ticketing(TicketingException exception) {

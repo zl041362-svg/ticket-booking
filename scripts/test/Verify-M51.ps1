@@ -4,11 +4,14 @@
 param(
     [Parameter(Mandatory)][string]$MySqlBin,
     [Parameter(Mandatory)][string]$JarPath,
+    [switch]$CalendarExample,
+    [string]$PreviousJarPath,
     [string]$JavaHome=$env:JAVA_HOME
 )
 $ErrorActionPreference='Stop'
 $bin=(Resolve-Path -LiteralPath $MySqlBin).Path
 $jar=(Resolve-Path -LiteralPath $JarPath).Path
+$firstJar=if ($PreviousJarPath) { (Resolve-Path -LiteralPath $PreviousJarPath).Path } else { $jar }
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $java=(Resolve-Path "$JavaHome/bin/java.exe").Path
 $opts=@('--no-defaults','-h127.0.0.1','-P33571','-uroot')
@@ -41,7 +44,10 @@ function Test-M51Port($port,$processId) {
 if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -match '^(33571|18084)$') {
     throw '33571 或 18084 已被占用，请保留已有服务'
 }
-$run=New-Item -ItemType Directory "$root/草稿/M5.1/verify-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+$phase=if ($CalendarExample) { 'M5.2' } else { 'M5.1' }
+$run=New-Item -ItemType Directory "$root/草稿/$phase/verify-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+$env:TICKET_MEDIA_ROOT="$run/media"
+if ($CalendarExample) { $argsDemo.CalendarExample=$true }
 $run.FullName
 $data=New-Item -ItemType Directory "$run/data"
 Push-Location $data.FullName
@@ -66,7 +72,8 @@ try {
     $env:SERVER_ADDRESS='127.0.0.1'
     foreach ($round in 1,2) {
         $env:TICKETING_OFFER_REQUIRED=($round -eq 2).ToString()
-        $app=Start-Process $java -WorkingDirectory $run.FullName -ArgumentList "-Duser.timezone=Asia/Shanghai -jar `"$jar`"" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$run/http$round.log" -RedirectStandardError "$run/err$round.log"
+        $artifact=if ($round -eq 1) { $firstJar } else { $jar }
+        $app=Start-Process $java -WorkingDirectory $run.FullName -ArgumentList "-Duser.timezone=Asia/Shanghai -jar `"$artifact`"" -WindowStyle Hidden -PassThru -RedirectStandardOutput "$run/http$round.log" -RedirectStandardError "$run/err$round.log"
         try {
             $ok=$false
             for ($i=0;$i -lt 60 -and !$app.HasExited;$i++) {
@@ -148,6 +155,7 @@ try {
                 $again=& $seed @argsDemo -Apply -Digest $p.Digest
                 if($again.Added -ne '0,0,0,0'){throw 'replay after sale'}
                 "strict+refund replay=$($again.Added)"
+                $argsDemo.Remove('CalendarExample')
                 $argsDemo.Batch='QA02'
                 $p2=& $seed @argsDemo -Scenario Order
                 $snap=ConvertTo-Json -Compress -Depth 5 -InputObject ([ordered]@{slots=$p2.Manifest;ADULT=8000;STUDENT=5000;policy='FULL_REFUND_BEFORE_START'})
@@ -162,8 +170,12 @@ try {
                 'conflict rejected'
                 Assert-M51Counts "2,2,2,1,2"
                 $state=Invoke-M51Sql "use m5demoqa01;select concat_ws(',',count(*),sum(success),max(cast(version as unsigned)),(select count(*) from attractions a left join attraction_controls c on a.id=c.attraction_id where c.attraction_id is null)) from flyway_schema_history;"
-                if ($state -ne '24,24,18,0') { throw "迁移或控制行不完整 $state" }
+                if ($state -notin '24,24,18,0','25,25,19,0') { throw "迁移或控制行不完整 $state" }
                 "migrations,success,version,missing=$state"
+                if ($CalendarExample) {
+                    if ($state -ne '25,25,19,0') { throw 'M5.2 缺少 V19 或 local 种子' }
+                    & "$PSScriptRoot/Check-M52Calendar.ps1"
+                }
             }
         } finally {
             if (!$app.HasExited) { $app.Kill($true); [void]$app.WaitForExit(10000) }

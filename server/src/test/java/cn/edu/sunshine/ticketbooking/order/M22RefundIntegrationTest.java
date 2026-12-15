@@ -434,6 +434,48 @@ class M22RefundIntegrationTest {
                 + " WHERE o.order_no = :no AND e.event_kind = 'VOIDED'", orderNo)).isEqualTo(2);
     }
 
+    @Test
+    void publicCalendarRestocksLastPaidTicketOnlyAfterRefundAndAllowsResale() throws Exception {
+        String token = visitor("resale");
+        String admin = admin();
+        paidOrder(token, "first-five", 5);
+        assertPublicStock(1);
+        String last = paidOrder(token, "last", 1);
+        assertThat(sold()).isEqualTo(6);
+        assertPublicStock(0);
+        String refund = apply(token, last, requestId("last-apply"), "退回最后一张");
+        approve(admin, refund, requestId("last-approve"));
+        assertPublicStock(0);
+        scanner.scanOnce();
+        assertThat(orderStatus(last)).isEqualTo("REFUNDED");
+        assertThat(ticketStatuses(last)).containsExactly("VOID");
+        assertPublicStock(1);
+        String resale = paidOrder(token, "resale", 1);
+        assertThat(resale).isNotEqualTo(last);
+        assertThat(sold()).isEqualTo(6);
+        assertPublicStock(0);
+    }
+
+    private void assertPublicStock(int expected) throws Exception {
+        assertThat(available()).isEqualTo(expected);
+        JsonNode items = read(mvc.perform(get(API + "/attractions/availability")
+                .param("date", "2031-04-01").param("keyword", "M2.2 独立测试景区"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+                .andReturn()).path("items");
+        JsonNode item = java.util.stream.StreamSupport.stream(items.spliterator(), false)
+                .filter(row -> attractionCode.equals(row.path("code").asText())).findFirst().orElseThrow();
+        JsonNode day = read(mvc.perform(get(API + "/attractions/{code}/calendar", attractionCode)
+                .param("month", "2031-04"))
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isOk())
+                .andReturn()).path("days").path(0);
+        for (var row : List.of(item, day, day.path("sessions").path(0))) {
+            assertThat(row.path("available").asInt(-1)).isEqualTo(expected);
+            assertThat(row.path("status").asText()).isEqualTo(expected == 0 ? "SOLD_OUT" : "AVAILABLE");
+            if (expected == 0) assertThat(row.path("minPriceFen").isNull()).isTrue();
+            else assertThat(row.path("minPriceFen").asInt()).isEqualTo(8000);
+        }
+    }
+
     // ---------- 10. 写入中途抛异常，整单原子回滚 ----------
 
     @Test
@@ -615,11 +657,15 @@ class M22RefundIntegrationTest {
     }
 
     private String paidOrder(String token, String tag) throws Exception {
+        return paidOrder(token, tag, 2);
+    }
+
+    private String paidOrder(String token, String tag, int quantity) throws Exception {
         advance(30);
         MvcResult created = mvc.perform(post(API + "/orders").header("Authorization", token)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsBytes(Map.of("requestId", requestId(tag + "-order"),
-                                "sessionCode", sessionCode, "ticketTypeCode", "ADULT", "quantity", 2))))
+                                "sessionCode", sessionCode, "ticketTypeCode", "ADULT", "quantity", quantity))))
                 .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.status().isCreated())
                 .andReturn();
         JsonNode order = read(created);
