@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>景点门票 · 青岚山</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:#193637;font:16px/1.55 "Microsoft YaHei",sans-serif}
+header{background:#fff;border-bottom:1px solid #dee8e4}nav,main{width:min(1100px,92%);margin:auto}nav,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{min-height:76px}strong{font-size:21px}strong i{display:inline-block;background:#006b61;color:white;border-radius:11px;padding:2px 8px;margin-right:9px;font-style:normal}
+small,label,summary{font-size:14px;color:#506762}h1{font-size:32px;letter-spacing:1px;margin:24px 0 16px}h2{font-size:20px;margin:0 0 12px}p{margin:8px 0}button,input,select{font:inherit;border:1px solid #c9d9d4;border-radius:10px;background:white;padding:10px 15px;color:inherit;min-height:46px;min-width:0}
+button,summary,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:#027367;background:#e4f5ef;color:#00554f}button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #027367;font-weight:bold}
+.primary{background:#00695f;border-color:#00695f;color:white;font-weight:bold;padding-inline:26px}.primary:hover{background:#004941;color:white}button:disabled{opacity:.55;cursor:default}
+main{padding:16px 0 150px}.panel,details{background:white;border:1px solid #dee8e4;padding:24px;border-radius:18px;margin-bottom:18px;box-shadow:0 4px 15px #14463c06}
+form{display:grid;grid-template-columns:1fr 270px auto;align-items:end;gap:16px}input,select{display:block;width:100%;margin-top:4px;font-size:16px}
+.result{display:grid;grid-template-columns:240px 1fr;gap:26px;align-items:center}.cover,.hero{display:block;width:100%;object-fit:cover;aspect-ratio:4/3;border-radius:13px}.hero{aspect-ratio:16/9}.alt{filter:hue-rotate(155deg) saturate(.65)}
+.cols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 18px}.days{grid-template-columns:repeat(4,1fr)}.days button{padding:8px 2px;font-size:14px}
+b{color:#00675c}em{font-style:normal;font-weight:700;font-size:24px;color:#00675c}.warn{color:#a74b00}.error{color:#a32024;background:#fff1ec;padding:12px;border-radius:10px}.note{padding:12px;background:#edf6f2;border-radius:10px;margin:14px 0}
+.bar{padding-top:16px;border-top:1px dashed #b4ccc4;margin-top:18px}hr{border:none;border-top:1px solid #e1ebe5;margin:18px 0}.link{background:transparent;border:0;color:#00675c;padding:4px 0}.step{display:flex;gap:16px;align-items:center}.step button{min-width:46px}
+details{padding:14px 20px;background:transparent}summary{min-height:44px;line-height:44px}details select{max-width:350px}.fine{font-size:14px;color:#506762}button small{display:block}
+@media(max-width:760px){
+nav{min-height:62px}strong{font-size:18px}strong i{margin-right:5px}nav small{font-size:14px}h1{font-size:24px;margin:8px 0 14px}
+.cols,.result,form{grid-template-columns:1fr;gap:12px}.panel{padding:16px;margin-bottom:12px}.result{grid-template-columns:100px 1fr}.result .row{grid-column:1/-1}.result h2{margin-bottom:2px}
+.days{grid-template-columns:repeat(3,1fr);gap:6px}.choices button{padding-inline:4px}.bar{position:fixed;bottom:0;left:0;right:0;background:white;padding:12px 4% calc(12px + env(safe-area-inset-bottom));border-top:1px solid #c9d9d4;z-index:1}.primary{padding-inline:15px}em{font-size:21px}.cols{gap:0}.row{flex-wrap:wrap;gap:6px}
+}
+@media(min-width:761px){.result .row{grid-column:2}.result img{grid-row:span 2}}
+</style>
+<header><nav><strong><i>山</i>景点门票</strong><small>交互原型　·　模拟支付</small></nav></header>
+<main id="main"></main>
+<script>
+const main=document.querySelector('main')
+const dates=['12 月 15 日 周二','12 月 16 日 周三','12 月 17 日 周四','12 月 18 日 周五','12 月 19 日 周六','12 月 20 日 周日','12 月 21 日 周一','12 月 22 日 周二']
+const status=['已停售','','已售罄','','暂停销售','临时闭园','无排期','']
+const times=['10:00–11:00','14:00–15:00'],types=['普通票','学生票']
+let page=0,day=0,session=0,type=0,n=2,query='',mode='',pic=0,changed=false,low=false,waiting=false,notice='',orders=0
+const money=v=>'¥'+v.toFixed(2)
+const btn=(label,fn,css='',extra='')=>'<button type="button" class="'+css+'" onclick="'+fn+'" '+extra+'>'+label+'</button>'
+function choose(key,i){
+ if(key==='type')type=i
+ if(key==='session')session=i
+ if(key==='day')day=i
+ notice=''
+ render(false)
+}
+const choice=(label,key,i,selected)=>btn(label,"choose('"+key+"',"+i+")",'','aria-pressed="'+(i===selected)+'"')
+const next=()=>status.findIndex((s,i)=>i>day&&!s)
+const remaining=i=>low&&day===1&&!i?1:i?4:6
+const price=(s,t)=>(s?[100,70]:[80,50])[t]+(changed&&!s&&!t&&day===1?10:0)
+const rule=()=>session?'不可退':'开场前且全部未核销可整单全额退'
+const available=()=>!status[day]&&n<=remaining(session)
+const total=()=>money(n*price(session,type))
+const warning=()=>notice?'<p role="alert" class="error">'+notice+'</p>':''
+const options=()=>dates.map((d,i)=>'<option value="'+i+'" '+(i===day?'selected':'')+'>'+(i===0?'今天 · ':i===1?'明天 · ':'')+d+'</option>').join('')
+function jump(to){page=to;notice='';mode='';render()}
+function nearest(){day=next();notice='';render()}
+function noSale(){return '<p class="warn">'+status[day]+' · '+['已过 13:55，请换日期','','两场票已售完','','暂停新购，已购票按原条件入园','全天闭园，入园受限','当天没有场次'][day]+'</p>'+(next()>-1?btn('查看最近可售日 · 12 月 '+(15+next())+' 日','nearest()','link'):'请换日期')}
+function search(e){
+ e.preventDefault();day=Number(e.target.date.value);query=e.target.keyword.value.trim()
+ if(mode==='失败重试'){mode='';notice='查询失败，已保留搜索条件。';render();return}
+ waiting=true;notice='';render();setTimeout(()=>{waiting=false;render(false)},320)
+}
+function home(){
+ const has='青岚山景区 福建 福州'.includes(query)
+ return '<h1>想去哪儿玩？</h1><form class="panel" onsubmit="search(event)"><label>景点或城市<input name="keyword" placeholder="输入景点或城市，如青岚山" maxlength="30"></label><label>游玩日期 · 北京时间<select name="date">'+options()+'</select></label><button class="primary" '+(waiting?'disabled':'')+'>'+(waiting?'查询中…':'查询门票')+'</button></form>'+
+ (waiting?'<p role="status">正在加载场次…</p>':notice?warning()+btn('重新查询','document.forms[0].requestSubmit()'):!has?'<p>未找到相关景点，请更换关键词。</p>'+btn('查看全部景点',"query='';render()"):
+ '<div class="row"><h2>'+dates[day]+'</h2><small>1 个景点</small></div><section class="panel result"><img class="cover" src="山湖.svg" alt="青岚山湖光"><div><h2>青岚山景区</h2><small>福建 · 福州　山湖步道</small><p>'+(status[day]?status[day]:'2 个可购场次 · 余 '+(remaining(0)+4)+' 张')+'</p></div><div class="row">'+(status[day]?noSale():'<span><em>¥50</em> 起</span>'+btn('选票','jump(1)','primary'))+'</div></section>')
+}
+function bar(label,action){
+ return '<div class="bar"><div><small>合计 · '+n+' 张</small><br><em>'+(available()?total():'—')+'</em></div>'+btn(label,action,'primary',available()&&!waiting?'':'disabled')+'</div>'
+}
+function detail(){
+ const slots=times.map((t,i)=>choice(t+'<small class="'+(remaining(i)<=4?'warn':'')+'">余 '+remaining(i)+' 张 · ¥'+price(i,1)+' 起</small>','session',i,session)).join('')
+ const tickets=types.map((t,i)=>choice(t+'<small>'+money(price(session,i))+'</small>','type',i,type)).join('')
+ return btn('← 返回查票','jump(0)','link')+'<h1>青岚山景区</h1><div class="cols"><section class="panel"><img class="hero '+(pic?'alt':'')+'" alt="山湖与帆船" src="山湖.svg"><div class="row"><small>'+(pic?'暮色':'晴日')+' · '+(pic+1)+' / 2</small>'+btn('切换图片','pic=1-pic;render(false)','link')+'</div><h2>游玩日期 · 2026 年 12 月</h2><div class="choices days">'+dates.map((d,i)=>choice((i+15)+' 日 '+d.slice(-2)+'<small>'+(status[i]||'¥50 起')+'</small>','day',i,day)).join('')+'</div></section>'+
+ '<section class="panel"><h2>'+dates[day]+'</h2>'+(status[day]?noSale():'入园场次<div class="choices">'+slots+'</div>票种<div class="choices">'+tickets+'</div><div class="row">购票数量<div class="step">'+btn('−','n--;render(false)','',n===1?'disabled':'')+n+btn('+','n++;render(false)','',n>=99?'disabled':'')+'</div></div><div class="note">当天 '+(session?'13:55':'09:55')+' 停售<br>'+rule()+'</div>'+(!available()?'<p class="error">该场余票不足，请减少张数或更换场次。</p>'+(remaining(1-session)>=n?btn('改选 '+times[1-session],'session=1-session;render(false)'):btn('重新选日期','window.scrollTo(0,0)')):''))+bar('下一步','jump(2)')+'</section></div>'
+}
+function confirmOrder(){
+ if(waiting||!available())return
+ const reason=mode;mode=''
+ if(reason==='登录失效'){jump(3);return}
+ if(reason==='改价'&&day===1&&!session&&!type&&!changed){changed=true;notice='普通票由 ¥80.00 调至 ¥90.00。尚未下单，请核对新总价后重新确认。';render();return}
+ if(reason==='余票不足'&&day===1&&!session&&n>1){low=true;notice='上午场仅余 1 张，尚未下单。请返回选票，下午场余 4 张。';render();return}
+ if(reason){notice='此场景请重置后选择明天上午普通票 2 张。';render();return}
+ waiting=true;notice='';render()
+ setTimeout(()=>{orders++;waiting=false;jump(4)},650)
+}
+function review(){
+ return btn('← 返回选票','jump(1)','link')+'<h1>确认订单</h1><div class="cols"><section class="panel"><h2>青岚山景区</h2><p>'+dates[day]+'　'+times[session]+'</p><p>'+types[type]+' × '+n+' 张</p><hr><b>退票条件</b><p>'+rule()+'</p><small>按北京时间入园，每张电子票仅限使用一次。</small></section><section class="panel"><h2>付款摘要</h2><p>'+money(price(session,type))+' × '+n+' 张</p><p class="note">模拟支付，不发生真实扣款</p>'+warning()+(!available()?btn('返回更换场次','jump(1)'):'')+bar(waiting?'提交中…':notice&&available()?'确认新报价':'确认下单','confirmOrder()')+'</section></div>'
+}
+function render(top=true){
+ const screens=[home,detail,review,
+ ()=>'<section class="panel"><h2>登录已失效</h2><p>选票信息已保留，登录后请重新确认。</p>'+btn('模拟登录并返回','jump(2)','primary')+btn('返回选票','jump(1)','link')+'</section>',
+ ()=>'<section class="panel"><h2>待支付 · 已创建 '+orders+' 笔订单</h2><p>青岚山景区 · '+types[type]+' × '+n+' 张</p>'+btn('模拟支付 '+total(),'jump(5)','primary')+'</section>',
+ ()=>'<section class="panel"><h2>模拟支付成功</h2><p>青岚山景区 · '+n+' 张 · '+total()+'</p><p>正式版可登录同一账号，从“我的订单”取票。</p>'+btn('重新体验','location.reload()')+'</section>']
+ main.innerHTML=screens[page]()+(!waiting&&[0,2].includes(page)?'<details><summary>走查工具 · '+(mode||'正常流程')+'</summary><label>模拟下一次操作<select onchange="mode=this.value;this.closest(\'details\').open=false;this.closest(\'details\').querySelector(\'summary\').textContent=\'走查工具 · \'+(mode||\'正常流程\')"><option value="">正常流程</option>'+(page===0?'<option>失败重试</option>':'<option>登录失效</option><option>改价</option><option>余票不足</option>')+'</select></label><p class="fine">固定今天为 2026 年 12 月 15 日。改价和余票不足使用明天上午普通票 2 张。</p>'+btn('重置样本','location.reload()','link')+'</details>':'')
+ if(!page)document.forms[0].elements.keyword.value=query
+ if(top)window.scrollTo(0,0)
+}
+render()
+</script></html>
