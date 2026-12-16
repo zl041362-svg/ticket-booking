@@ -60,6 +60,7 @@
           </view>
           <text class="ticket-code mono" selectable>{{ ticketCode }}</text>
           <button class="btn block mt" @tap="copyCode">复制票码</button>
+          <button v-if="nextOrdinal" class="btn primary block mt" @tap="switchTicket">下一张未用票 · 第 {{ nextOrdinal }} 张</button>
           <view class="divider"></view>
           <view class="kv">
             <text class="kv-key">景点</text>
@@ -103,7 +104,7 @@ export default {
       attractionName: '',
       startsAt: '',
       endsAt: '',
-      ordinal: 1,
+      ordinal: 1, nextOrdinal: 0,
       status: 'UNUSED',
       matrix: null,
       error: '',
@@ -140,9 +141,15 @@ export default {
   },
   methods: {
     dateTime: beijingDateTime,
+    switchTicket() {
+      if (!this.nextOrdinal || this.verifying) return
+      this.ordinal = this.nextOrdinal
+      this.verifyWithServer()
+    },
     invalidate() {
       clearTimeout(this.refreshTimer)
       this.ticketCode = ''
+      this.nextOrdinal = 0
       this.sequence = (this.sequence || 0) + 1
       this.matrix = null
       this.verifying = true
@@ -192,6 +199,9 @@ export default {
         this.endsAt = ticket.endsAt
         this.ordinal = ticket.ordinal
         this.status = ticket.status
+        const others = res.data.tickets.filter(t => t.ordinal !== this.ordinal &&
+          t.status === 'UNUSED' && t.canDisplayCode === true)
+        this.nextOrdinal = (others.find(t => t.ordinal > this.ordinal) || others[0])?.ordinal || 0
         const order = orderRes && orderRes.statusCode === 200 && validOrder(orderRes.data) &&
           orderRes.data.orderNo.toUpperCase() === this.orderNo.toUpperCase() ? orderRes.data : null
         this.useState = orderUseState(order)

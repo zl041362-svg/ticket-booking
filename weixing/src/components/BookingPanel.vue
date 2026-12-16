@@ -349,6 +349,15 @@ export default {
       if (orderNo) await this.queryOrder(orderNo)
     },
     refreshOnShow() {
+      const current = loadSession()
+      if (current?.token !== this.viewer?.token) {
+        this.viewer = null
+        this.order = this.pending = null
+        this.orderLookup = this.orderMessage = this.bookingMessage = ''
+        this.recoveryLoaded = false
+        if (current) this.restoreSession()
+        return
+      }
       const viewer = this.activeViewer()
       if (!viewer || this.orderBusy || this.authBusy) return
       if (this.pending) this.checkPending()

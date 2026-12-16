@@ -1,15 +1,40 @@
-# 游客购票网站
+# 山水行 · 游客购票网站
 
-使用 Vue 3 和 Vite，开发端口为 5174，构建预览端口为 4179。项目使用自己的依赖锁文件，共用仓库中的接口约定。
+电脑和手机浏览器使用同一 Vue 3 站点。游客使用与微信小程序相同的账号，登录会话独立。网站从服务端查询当前账户的订单、支付、票据及退票进度。管理和核销仍由 admin-web 提供。
+
+## 本地启动
+
+使用 Node 20.19+ 或 22.12+。先按[开发环境](../docs/部署说明/开发环境.md)启动后端，M5.3 沿用 V19。已有匹配锁文件的 node_modules 可直接启动。在仓库根目录运行以下命令。
 
 ```powershell
-Set-Location tourist-web
-npm.cmd ci --prefer-offline
-npm.cmd run dev
-npm.cmd run build
-npm.cmd run preview
+# 仅在尚未准备依赖时执行
+npm.cmd --prefix tourist-web ci --prefer-offline
+# 默认后端为 http://127.0.0.1:8080，其他端口按实际配置
+$env:TICKET_API_ORIGIN='http://127.0.0.1:8080'
+npm.cmd --prefix tourist-web run dev
 ```
 
-开发及预览环境的 `/api/` 请求代理到后端，默认地址是 `http://127.0.0.1:8080`。需要覆盖时设置 `TICKET_API_ORIGIN`。构建产物位于仓库的 `草稿/tourist-web-build/`。
+打开 [本机开发站](http://127.0.0.1:5174/)。构建和预览用以下命令。
 
-`src/views` 存放页面，`src/styles` 存放基础样式。接口、路由、会话和公共组件随 M5.3 业务开发加入。当前首页用于验证开发入口和构建链路。
+```powershell
+npm.cmd --prefix tourist-web run build
+npm.cmd --prefix tourist-web run preview
+```
+
+[本机预览站](http://127.0.0.1:4179/) 使用仓库内的 草稿/tourist-web-build 目录。交付时用独立静态站点托管构建目录，根路径提供 index.html，/api/ 保留路径代理到同一个门票后端，透传 Authorization 与 Date 响应头。私有请求禁止缓存。建议使用 HTTPS，站点与管理后台使用独立源。开发和预览默认只监听回环地址，手机需要另行配置可达的演示站点。
+
+## 页面和数据
+
+| 入口 | 用途 |
+| --- | --- |
+| #/ | 按名称、地区和北京日期查票，筛选、排序及查看最近可售日期 |
+| #/attraction/{code}?date=YYYY-MM-DD | 图集、场次、日期和票种。没有景区图时使用站内山水插画 |
+| #/login、#/confirm | 登录或注册，返回后重新查价并核对订单。按原请求号回查不确定结果 |
+| #/orders、#/order/{orderNo} | 本人列表、订单快照、待付收银、主动取消、支付记录及整单退票 |
+| #/tickets、#/ticket/{orderNo} | 选择同单电子票、切换未用票、出示或复制有效票码，查询冻结或作废原因 |
+
+每个标签页使用自己的 sessionStorage。普通新标签首次访问私有入口需登录。浏览器复制标签时可能复制会话，但必须再次向后端验证。使用同一登录凭据的标签通过退出事件同步失效，独立登录不受影响。切换账号后不继承前一个账号的待办。请在共享设备上主动退出。
+
+服务端时间来自 HTTP Date，计时和余票仅供参考，最终以下单、支付和退票事务为准。中断时可回查或用同一请求标识重试。无真实扣款。二维码由浏览器本地绘制，禁止把完整凭证作为演示截图公开。
+
+共享实现见 [shared](../shared/)。浏览器请求、会话、路由、票面和布局在本目录，各页面按需加载公开和私有数据。演示样本与相册配置见 [M5.2](../docs/M5.2/接口与复跑.md)。

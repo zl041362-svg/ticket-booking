@@ -4,7 +4,7 @@
       v-if="status === 'loading'"
       kind="loading"
       title="正在读取景点详情…"
-      :message="code ? 'GET /api/v1/attractions/' + code : ''"
+      message="正在更新场次和票价"
     />
     <StateCard
       v-else-if="status === 'error'"
@@ -161,7 +161,7 @@ export default {
       weeks: ['一','二','三','四','五','六','日'],
       viewer: null,
       orderNoInput: '',
-      lookupBusy: false,
+      lookupBusy: false, lookupVersion: 0,
       lookupError: '',
       issuance: null,
       order: null,
@@ -198,6 +198,9 @@ export default {
     this.load()
   },
   onHide() {
+    this.lookupVersion++
+    this.lookupBusy = false
+    this.issuance = this.order = null
     this.visible = false
     clearTimeout(this.timer)
   },
@@ -207,7 +210,12 @@ export default {
   },
   onShow() {
     this.visible = true
-    this.viewer = loadSession()
+    const current = loadSession()
+    if (current?.token !== this.viewer?.token) {
+      this.orderNoInput = ''
+      this.issuance = this.order = null
+    }
+    this.viewer = current
     this.prefillOrderNo()
     // 从下单/电子票页返回时也重新拉取，保证公告、开放时间、票价与票额是最新值。
     if (this.loaded && !this.busy) this.load(true)
@@ -334,6 +342,8 @@ export default {
         return
       }
       this.lookupBusy = true
+      const token = this.viewer.token
+      const version = ++this.lookupVersion
       this.lookupError = ''
       try {
         // 出票与订单并行读取；订单只用于冻结/退款判定，读不到就失败关闭、不放出二维码入口。
@@ -341,6 +351,7 @@ export default {
           fetchIssuance(orderNo, this.viewer.token),
           fetchOrder(orderNo, this.viewer.token).catch(() => null),
         ])
+        if (version !== this.lookupVersion || loadSession()?.token !== token) return
         if (res.statusCode === 401 || (orderRes && orderRes.statusCode === 401)) {
           this.viewer = null
           this.issuance = null

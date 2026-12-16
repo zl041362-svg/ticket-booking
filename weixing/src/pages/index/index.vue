@@ -5,7 +5,7 @@
         <text class="title">{{ attractionName }}</text>
         <text class="badge">{{ code }}</text>
       </view>
-      <text class="sub">场次详情 · 北京时间 UTC+8</text>
+      <text class="sub">场次详情 · 北京时间 · 仅模拟交易</text>
       <view class="nav-row">
         <text class="nav-link" @tap="goSearch">‹ 景点搜索</text>
         <text class="nav-link" @tap="goTickets">我的电子票 ›</text>
@@ -15,26 +15,26 @@
     <view v-if="status === 'loading'" class="card state">
       <view class="spinner"></view>
       <text class="state-title">正在查询场次…</text>
-      <text class="state-sub">{{ requestUrl }}</text>
+      <text v-if="debug" class="state-sub">{{ requestUrl }}</text>
     </view>
 
     <view v-else-if="status === 'error'" class="card state">
       <text class="state-title error">读取失败</text>
       <text class="state-sub">{{ error }}</text>
-      <text class="state-sub">{{ requestUrl }}</text>
+      <text v-if="debug" class="state-sub">{{ requestUrl }}</text>
       <view class="btn primary" @tap="load">重试</view>
     </view>
 
     <view v-else class="card">
       <view class="quota">
         <text class="quota-num">{{ quota.available }}</text>
-        <text class="quota-label">可用余票 / 共 {{ quota.capacity }} 张</text>
+        <text class="quota-label">张可用余票</text>
       </view>
-      <view class="bar">
+      <view v-if="debug" class="bar">
         <view class="bar-sold" :style="{ width: soldPercent + '%' }"></view>
         <view class="bar-reserved" :style="{ width: reservedPercent + '%' }"></view>
       </view>
-      <view class="grid">
+      <view v-if="debug" class="grid">
         <view class="cell">
           <text class="cell-num">{{ quota.capacity }}</text>
           <text class="cell-label">总票额</text>
@@ -83,15 +83,15 @@
     />
 
     <view class="card">
-      <view class="line">
+      <view v-if="debug" class="line">
         <text class="line-key">数据来源</text>
         <text class="line-val mono">{{ requestUrl }}</text>
       </view>
-      <view class="line">
+      <view v-if="debug" class="line">
         <text class="line-key">HTTP</text>
         <text class="line-val mono">{{ httpLine }}</text>
       </view>
-      <view class="line">
+      <view v-if="debug" class="line">
         <text class="line-key">刷新次数</text>
         <text class="line-val mono">{{ loadCount }}</text>
       </view>
@@ -121,6 +121,7 @@ export default {
   components: { BookingPanel },
   data() {
     return {
+      debug: typeof process !== 'undefined' && process.env.NODE_ENV === 'development',
       code: SESSION_CODE,
       initialQuantity: 1, initialTicket: '', sameDay: [], scheduleState: '', scheduleSerial: 0, timer: null, visible: false,
       status: 'loading',
@@ -226,7 +227,7 @@ export default {
       })
     },
     goTickets() {
-      uni.navigateTo({ url: '/pages/tickets/tickets' })
+      uni.navigateTo({ url: '/pages/orders/orders?tickets=1' })
     },
     load(silent = false) {
       if (this.requestPending) return Promise.resolve()
@@ -257,7 +258,7 @@ export default {
           } else if (res.statusCode === 200) {
             this.error = '场次或票额数据格式异常，请稍后重试。'
           } else {
-            this.error = `服务返回 ${res.statusCode}，响应不是有效场次数据`
+            this.error = '暂时无法读取场次，请刷新后重试。'
           }
         })
         .catch((err) => {
@@ -266,7 +267,7 @@ export default {
           this.statusCode = 0
           this.updatedAt = clockText()
           this.status = 'error'
-          this.error = '无法连接场次服务。请核对下方请求地址、后端监听地址和当前网络。'
+          this.error = '暂时无法查询场次，请检查网络后重试。'
         })
         .finally(() => {
           this.requestPending = false

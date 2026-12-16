@@ -13,7 +13,7 @@
           <text v-if="viewer" class="pill ok">{{ viewer.username }}</text>
         </view>
         <text class="muted">
-          输入订单号查询支付记录与逐张电子票。二维码内容就是票码本身，全部在本机生成。
+          可按订单号查询支付记录与逐张电子票。请妥善保管入园凭证。
         </text>
         <input v-model="inputOrderNo" class="field" maxlength="64" placeholder="订单号（TB-…）" />
         <view class="btn-row">
@@ -29,7 +29,7 @@
         v-if="status === 'loading'"
         kind="loading"
         title="正在读取出票结果…"
-        :message="orderNo ? 'GET /api/v1/orders/' + orderNo + '/issuance' : ''"
+        message="正在核对电子票状态"
       />
       <StateCard
         v-else-if="status === 'idle'"
@@ -75,7 +75,7 @@
           <TicketList :issuance="issuance" :use-state="useState" @select="openTicket" />
         </view>
 
-        <text class="hint">二维码内容 = ticketCode；生成过程不联网。</text>
+        <text class="hint">每张票独立核销，请按入园人数逐张出示。</text>
       </template>
     </template>
   </view>
@@ -102,7 +102,7 @@ export default {
       error: '',
       busy: false,
       loaded: false,
-      issuance: null,
+      issuance: null, version: 0,
       order: null,
     }
   },
@@ -139,9 +139,26 @@ export default {
     if (this.orderNo) this.load()
   },
   onShow() {
+    const current = loadSession()
+    if (this.viewer?.token !== current?.token) {
+      this.viewer = current
+      this.needsLogin = !current
+      this.inputOrderNo = this.orderNo = ''
+      this.status = 'idle'
+      this.issuance = this.order = null
+      return
+    }
     // 从二维码页返回时重新查询，票状态与订单快照价都取最新值。
     if (this.loaded && this.orderNo && !this.busy) this.load(true)
   },
+  onHide() {
+    this.version++
+    this.issuance = this.order = null
+    this.busy = false
+    this.loaded = true
+    this.status = 'idle'
+  },
+  onUnload() { this.version++ },
   onPullDownRefresh() {
     if (!this.orderNo) {
       uni.stopPullDownRefresh()
@@ -188,6 +205,7 @@ export default {
         return
       }
       this.busy = true
+      const version = ++this.version
       if (!silent) this.status = 'loading'
       this.error = ''
       try {
@@ -196,6 +214,7 @@ export default {
           fetchIssuance(this.orderNo, viewer.token),
           fetchOrder(this.orderNo, viewer.token).catch(() => null),
         ])
+        if (version !== this.version || loadSession()?.token !== viewer.token) return
         if (res.statusCode === 401) {
           clearSession()
           this.viewer = null
@@ -228,8 +247,10 @@ export default {
         this.status = 'error'
         this.error = '无法连接出票服务（' + ((err && err.errMsg) || '网络错误') + '），请稍后重试。'
       } finally {
-        this.busy = false
-        this.loaded = true
+        if (version === this.version) {
+          this.busy = false
+          this.loaded = true
+        }
       }
     },
     saveLatest(orderNo) {

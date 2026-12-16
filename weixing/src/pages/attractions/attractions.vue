@@ -4,6 +4,7 @@
       <view class="row">
         <text class="hero-title">景点门票</text>
         <text class="link" @tap="openOrders">我的订单 ›</text>
+        <text class="link" @tap="myTickets">我的电子票 ›</text>
       </view>
       <picker class="date-picker" mode="date" :value="date || today" :start="today" @change="changeDate">
         <view class="row">
@@ -66,7 +67,8 @@
       <view class="row">
         <text class="section-title">我的订单与电子票</text>
         <text v-if="viewer" class="pill ok">{{ viewer.username }}</text>
-        <text v-else class="pill gray">未登录</text>
+        <text v-else class="link" @tap="openOrders">登录 / 注册</text>
+        <text v-if="viewer" class="link" @tap="signOut">退出登录</text>
       </view>
       <text class="muted">
         已支付订单在这里恢复：输入订单号可查看支付记录与逐张电子票。{{ latestOrderNo ? '最近订单已带入下方输入框。' : '' }}
@@ -88,7 +90,7 @@
       </view>
     </view>
 
-    <view class="card demo-entry" @tap="openDemoSession">
+    <view v-if="debug" class="card demo-entry" @tap="openDemoSession">
       <view class="row">
         <text class="demo-title">场次票额演示页</text>
         <text class="demo-link">M1.1 下单流程 ›</text>
@@ -100,9 +102,9 @@
 
 <script>
 import { fetchAvailability } from '../../api/attractions.js'
-import { fetchOrder } from '../../api/booking.js'
+import { fetchOrder, logout } from '../../api/booking.js'
 import { beijingToday, offer, mediaUrl, validDate } from '../../services/availability.js'
-import { loadSession } from '../../services/session-store.js'
+import { loadSession, clearSession } from '../../services/session-store.js'
 import { beijingDateTime, orderStorageKeys, validOrder } from '../../services/booking.js'
 import { SESSION_CODE } from '../../config/index.js'
 import StateCard from '../../components/StateCard.vue'
@@ -111,6 +113,7 @@ export default {
   components: { StateCard },
   data() {
     return {
+      debug: typeof process !== 'undefined' && process.env.NODE_ENV === 'development',
       keyword: '', date: '', today: beijingToday(), availableOnly: false, serial: 0,
       sortIndex: 0, sortLabels: ['默认排序', '起价从低到高', '起价从高到低'],
       attractions: [],
@@ -134,6 +137,7 @@ export default {
       const labels = {
         PENDING_PAYMENT: '待支付', PAID: '已支付', CLOSED: '已关闭',
         CANCELLED: '已取消', EXPIRED: '已过期', REFUNDED: '已退款',
+        REFUND_REVIEWING: '退票审核中', REFUNDING: '退款中',
       }
       return labels[this.latestOrder.status] || this.latestOrder.status || ''
     },
@@ -151,6 +155,18 @@ export default {
     this.load(true).finally(() => uni.stopPullDownRefresh())
   },
   methods: {
+    async signOut() {
+      const viewer = this.viewer
+      if (!viewer) return
+      clearSession()
+      this.refreshViewer()
+      try { await logout(viewer.token) } catch {
+        uni.showToast({title:'本机已退出，请检查网络',icon:'none'})
+      }
+    },
+    myTickets() {
+      uni.navigateTo({ url: '/pages/orders/orders?tickets=1' })
+    },
     openOrders() {
       uni.navigateTo({ url: '/pages/orders/orders' })
     },
@@ -236,7 +252,7 @@ export default {
         if (res.statusCode !== 200) {
           this.status = 'error'
           this.error = res.statusCode === 404
-            ? '景点接口尚未上线（404），请稍后重试。'
+            ? '暂时无法查询景点，请稍后重试。'
             : `服务返回 ${res.statusCode}${res.data && res.data.detail ? '：' + res.data.detail : ''}`
           return
         }

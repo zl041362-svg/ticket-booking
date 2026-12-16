@@ -11,7 +11,7 @@
         v-if="status === 'loading'"
         kind="loading"
         title="正在读取订单…"
-        :message="'GET /api/v1/orders/' + orderNo"
+        message="正在核对订单状态"
       />
       <StateCard
         v-else-if="status === 'error'"
@@ -97,7 +97,7 @@
             <text class="usage">{{ usageText }}</text>
           </view>
           <button class="btn primary block mt" @tap="goTickets(order.orderNo)">查看电子票列表</button>
-          <button v-if="usable" class="btn block mt" :class="{ disabled: replaying }" :disabled="replaying" @tap="replayPayment">
+          <button v-if="usable && debug" class="btn block mt" :class="{ disabled: replaying }" :disabled="replaying" @tap="replayPayment">
             {{ replaying ? '重复提交中…' : '重复提交原请求（幂等校验）' }}
           </button>
           <text v-if="replayResult" class="notice ok">{{ replayResult }}</text>
@@ -314,6 +314,7 @@ export default {
       issuance: null,
       paying: false,
       checking: false,
+      debug: typeof process !== 'undefined' && process.env.NODE_ENV === 'development',
       replaying: false,
       needsVerify: false,
       attempt: null,
@@ -494,6 +495,15 @@ export default {
     this.load()
   },
   onShow() {
+    const current = loadSession()
+    if (this.viewer?.token !== current?.token) {
+      this.viewer = current
+      this.needsLogin = !current
+      this.order = this.issuance = this.refund = this.refundLatest = null
+      this.attempt = null
+      if (current) this.load()
+      return
+    }
     // 契约 §2.5：回到前台必须重查订单与出票，不能沿用内存里的旧状态。
     if (this.order && !this.loadBusy && !this.paying && !this.checking && !this.cancelling &&
         !this.cancelChecking && !this.refunding && !this.refundChecking) {
@@ -726,7 +736,7 @@ export default {
         return 'stop'
       }
       if (res.statusCode === 404) {
-        this.message = '取消接口暂不可用（404）：本单暂不支持在线取消，请稍后再试或联系工作人员。'
+        this.message = '本单暂时无法在线取消，请稍后再试。'
         this.messageKind = 'error'
         return 'stop'
       }
@@ -1134,7 +1144,7 @@ export default {
       }
       if (res.statusCode >= 500) return 'recover'
       if (res.statusCode === 404) {
-        this.message = '支付接口暂不可用（404），请确认后端版本后重试。'
+        this.message = '当前暂时无法支付，请刷新订单后重试。'
         this.messageKind = 'error'
         return 'stop'
       }

@@ -4,7 +4,7 @@
     <block v-else>
       <view class="card">
         <view class="row">
-          <text class="section-title">{{ viewer.username }} 的订单</text>
+          <text class="section-title">{{ viewer.username }} 的{{ tickets ? '电子票' : '订单' }}</text>
           <text class="link" @tap="refresh">刷新</text>
         </view>
         <picker :range="labels" :value="filter" @change="select">
@@ -16,7 +16,7 @@
           <text class="pill">{{ states[item.status] }}</text></view>
         <text class="line">{{ item.visit }} · {{ item.ticketTypeName }} × {{ item.quantity }}</text>
         <text class="line">{{ item.total }} · 已使用 {{ item.usedCount }}/{{ item.quantity }}</text>
-        <button class="btn primary" @tap="open(item.orderNo)">查看订单与电子票</button>
+        <button class="btn primary" @tap="open(item.orderNo)">{{ tickets ? '查看电子票' : '查看订单与电子票' }}</button>
       </view>
       <button v-if="cursor && !busy && !error" class="btn" @tap="more">加载更多</button>
       <text v-if="busy" class="line">正在查询订单…</text>
@@ -40,7 +40,11 @@ export default {
   components: { LoginForm },
   data() {
     return { labels:['全部','待支付','已支付','退票处理中','已退款','已关闭'], states,
-      filter:0, items:[], cursor:null, busy:false, error:'', viewer:null, version:0 }
+      filter:0, tickets:false, items:[], cursor:null, busy:false, error:'', viewer:null, version:0 }
+  },
+  onLoad(query) {
+    this.tickets = query?.tickets === '1'
+    if (this.tickets) uni.setNavigationBarTitle({ title:'我的电子票' })
   },
   onShow() { this.login(loadSession()) },
   onHide() { this.invalidate() },
@@ -55,7 +59,7 @@ export default {
       this.viewer = null
     },
     login(viewer) {
-      if (this.viewer?.username !== viewer?.username) this.filter = 0
+      if (this.viewer?.username !== viewer?.username) this.filter = this.tickets ? 2 : 0
       this.viewer = viewer
       return this.refresh()
     },
@@ -94,7 +98,8 @@ export default {
     },
     open(no) {
       if (loadSession()?.token !== this.viewer?.token) return this.login(loadSession())
-      uni.navigateTo({url:'/pages/order/order?orderNo=' + encodeURIComponent(no)})
+      const path = this.tickets ? '/pages/tickets/tickets' : '/pages/order/order'
+      uni.navigateTo({url:path + '?orderNo=' + encodeURIComponent(no)})
     }
   }
 }
