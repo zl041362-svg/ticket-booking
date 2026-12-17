@@ -7,6 +7,8 @@
 | `dev/` | `Start-Local.ps1` 启动后端，`New-WeChatPreview.ps1` 生成真机预览 |
 | `build/` | `Build-WeChat.ps1` 编译小程序，产物写入 `草稿/weixing-build/runs` |
 | `test/` | 基础验证、M0 联调和订单样本脚本。[M5.1 复跑](<../docs/M5.1/制样与复跑.md>) 使用 Verify-M51.ps1、Check-M51Pages.cjs、Initialize-M5Demo.sql 和 New-M5DemoData.ps1。[M5.2](<../docs/M5.2/接口与复跑.md>) 增加 Check-M52Pages.cjs，Verify-M51.ps1 加 -CalendarExample 时自动调用 Check-M52Calendar.ps1 |
+| M5.3 页面回归 | [Check-M53Pages.cjs](test/Check-M53Pages.cjs) · [验收记录与复跑条件](<../docs/M5.3/验收记录.md>) |
+| M5.4 批量排期回归 | [后端隔离库测试及证据](<../docs/M5.4/验收记录.md#正式后端回归>) · [后台操作与恢复](<../docs/M5.4/排期与恢复.md>) |
 | `deploy/` | `Test-Environment.ps1` 检查本机依赖和可选的微信 CLI |
 | 现有验收入口 | 根级 M3、M4 验收脚本、`Check-M41DeliveryPages.cjs` 及 `m42/` 按归档路径复验 |
 
