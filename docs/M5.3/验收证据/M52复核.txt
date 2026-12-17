@@ -1,0 +1,17 @@
+jarSha256=8D27FE89EB640A13D0B78FEE72DB329F90927E130271A90CC2CC93D2E246BDFC
+replay=0,0,0,0
+refused=digest
+refused=scenario
+refused=database
+refused=marker
+bookable / QUOTA_INSUFFICIENT / SALES_CLOSED verified
+available,reserved,sold,payments,tickets=6,0,0,0,0
+available,reserved,sold,payments,tickets=4,2,0,0,0
+available,reserved,sold,payments,tickets=4,0,2,1,2
+strict+refund replay=0,0,0,0
+available,reserved,sold,payments,tickets=2,2,2,1,2
+migrations,success,version,missing=25,25,19,0
+PASS M5.2 SQL, availability and calendar 2026-12-17 available=10 minPriceFen=5000
+PASS M5.2 SQL, availability and calendar 2026-12-17 available=4 minPriceFen=7000
+PASS M5.1 HTTP, restart and sample recovery
+BASELINE OK

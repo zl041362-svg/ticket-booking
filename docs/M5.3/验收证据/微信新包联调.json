@@ -1,0 +1,399 @@
+[
+  {
+    "runId": "R-20261217-1815-x01-reg",
+    "caseId": "x01",
+    "startedAt": "2026-12-17T09:59:03.761Z",
+    "endedAt": "2026-12-17T09:59:24.209Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-072DCD02BE5A4C30A88CB761DD535850"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x01-web-register-login",
+        "ok": true,
+        "facts": {
+          "registered": true,
+          "loggedIn": true
+        }
+      },
+      {
+        "id": "x01-web-create-order",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-072DCD02BE5A4C30A88CB761DD535850",
+          "totalFen": 16000,
+          "dbStatus": "PENDING_PAYMENT",
+          "payments": 0
+        }
+      },
+      {
+        "id": "x01-mp-fresh-session",
+        "ok": true,
+        "facts": {
+          "hadAuth": false
+        }
+      },
+      {
+        "id": "x01-mp-login-from-orders",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-072DCD02BE5A4C30A88CB761DD535850",
+          "status": "PENDING_PAYMENT",
+          "totalPriceFen": 16000,
+          "hadAuthBefore": false
+        }
+      },
+      {
+        "id": "x01-mp-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-072DCD02BE5A4C30A88CB761DD535850",
+          "status": "PAID",
+          "paymentAmountFen": 16000,
+          "issuedTicketCount": 2,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "C3EE",
+              "sha256_12": "718d0c5d8166"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "68FD",
+              "sha256_12": "f85ecd08131a"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x01-db-facts",
+        "ok": true,
+        "facts": {
+          "status": "PAID",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "C3EE",
+              "sha256_12": "718d0c5d8166"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "68FD",
+              "sha256_12": "f85ecd08131a"
+            }
+          ],
+          "totalPriceFen": 16000
+        }
+      },
+      {
+        "id": "x01-web-refresh",
+        "ok": true,
+        "facts": {
+          "paidShown": true,
+          "amountShown": true,
+          "webTicketCount": 0
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261217-1820-x05-reg",
+    "caseId": "x05",
+    "startedAt": "2026-12-17T09:59:27.58Z",
+    "endedAt": "2026-12-17T10:00:31.281Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-673249CFE2654E0085EE6F588D1659FD",
+      "TB-06EC791D01684BA9B0008C5EA5B990A0",
+      "TB-19977CABF7FA47A79FD1C41C40437411"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x05-web-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-673249CFE2654E0085EE6F588D1659FD",
+          "status": "PAID",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000
+        }
+      },
+      {
+        "id": "x05-mp-fresh-login",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x05-mp-apply-refund",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-673249CFE2654E0085EE6F588D1659FD",
+          "refundNo": "RA-A6B3F319702F4624BFE1B3EED92C8BDE",
+          "orderStatus": "REFUND_REVIEWING",
+          "applicationStatus": "PENDING_REVIEW",
+          "attemptNo": 1
+        }
+      },
+      {
+        "id": "x05-admin-approve",
+        "ok": true,
+        "facts": {
+          "approvalStatus": 202,
+          "applicationStatus": "SUCCEEDED",
+          "orderStatus": "REFUNDED",
+          "refundAmountFen": 16000,
+          "refundTicketCount": 2
+        }
+      },
+      {
+        "id": "x05-db-final",
+        "ok": true,
+        "facts": {
+          "status": "REFUNDED",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID",
+              "last4": "0640",
+              "sha256_12": "afdda2f4a8ef"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID",
+              "last4": "1F93",
+              "sha256_12": "392ac1951172"
+            }
+          ],
+          "refundTransactions": {
+            "count": 1,
+            "amountFen": 16000,
+            "ticketCount": 2
+          },
+          "refundRequests": [
+            {
+              "refundNo": "RA-A6B3F319702F4624BFE1B3EED92C8BDE",
+              "status": "SUCCEEDED",
+              "attemptNo": 1,
+              "lastErrorCode": null
+            }
+          ],
+          "quota": "6/0/0/6",
+          "restockEvents": 1
+        }
+      },
+      {
+        "id": "x05-mp-refresh",
+        "ok": true,
+        "facts": {
+          "orderStatus": "REFUNDED",
+          "refundNo": "RA-A6B3F319702F4624BFE1B3EED92C8BDE",
+          "refundAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x05-web-refresh",
+        "ok": true,
+        "facts": {
+          "refundShown": true,
+          "refundNoVisible": true,
+          "amount160": true
+        }
+      },
+      {
+        "id": "x05-admin-report",
+        "ok": true,
+        "facts": {
+          "tradeDay": "2026-12-17",
+          "mode": "TRADE",
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 16000,
+          "netFen": 0,
+          "issued": 2,
+          "voided": 2,
+          "redeemed": 0
+        }
+      },
+      {
+        "id": "x05-b53rej-setup",
+        "ok": true,
+        "facts": {
+          "rejectOrderNo": "TB-06EC791D01684BA9B0008C5EA5B990A0",
+          "failOrderNo": "TB-19977CABF7FA47A79FD1C41C40437411",
+          "rejectTotalFen": 16000,
+          "failTotalFen": 16000,
+          "injection": "CHANNEL_FAIL"
+        }
+      },
+      {
+        "id": "x05-b53rej-login",
+        "ok": true,
+        "facts": {
+          "loggedIn": true,
+          "side": "mp"
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-06EC791D01684BA9B0008C5EA5B990A0",
+          "refundNo": "RA-0F758E45E0254F5D9E284D2435F106C7",
+          "applicationStatus": "PENDING_REVIEW",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": {
+            "orderStatus": "REFUND_REVIEWING",
+            "refundNo": "RA-0F758E45E0254F5D9E284D2435F106C7",
+            "applicationStatus": "PENDING_REVIEW",
+            "attemptNo": 1
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-admin",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "REJECTED",
+          "reviewReason": "M5.3 C 驳回样本 x05-b53rej",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-ui-retry",
+        "ok": true,
+        "facts": {
+          "title": "退票申请已驳回，订单恢复为已支付",
+          "secondAttemptNo": 2,
+          "secondStatus": "PENDING_REVIEW",
+          "mpRefundHistory": {
+            "attempts": 2,
+            "first": {
+              "refundNo": "RA-0F758E45E0254F5D9E284D2435F106C7",
+              "status": "已驳回"
+            },
+            "second": {
+              "refundNo": "RA-B054AF3B57C54922B13495C3FA730D19",
+              "status": "审核中"
+            },
+            "renderedText": "退票申请记录 第 1 次申请 已驳回 退票单号 RA-0F758E45E0254F5D9E284D2435F106C7 申请原因 M5.3 C 驳回样本 x05-b53rej 第 2 次申请 审核中 退票单号 RA-B054AF3B57C54922B13495C3FA730D19 申请原因 M5.3 C 驳回后再次申请 x05-b53rej 退票申请已提交，退票单号 RA-B054AF3B57C54922B13495C3FA730D19，等待管理员审核。"
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-19977CABF7FA47A79FD1C41C40437411",
+          "refundNo": "RA-493ADB615F2B4877B5D97556D49AA514",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": {
+            "orderStatus": "REFUND_REVIEWING",
+            "refundNo": "RA-493ADB615F2B4877B5D97556D49AA514",
+            "applicationStatus": "PENDING_REVIEW",
+            "attemptNo": 1
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-admin-approve",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "FAILED",
+          "lastErrorCode": "REFUND_FAILED",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ],
+          "refundTransactions": {
+            "count": 0,
+            "amountFen": 0,
+            "ticketCount": 0
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-ui-recovery",
+        "ok": true,
+        "facts": {
+          "title": "退款处理失败，订单恢复为已支付",
+          "retryAttemptNo": 2,
+          "retryStatus": "PENDING_REVIEW",
+          "retryRefundNo": "RA-A61EEC40EF2841959A2C0DB4C0B5007B"
+        }
+      },
+      {
+        "id": "x05-b53rej-db-summary",
+        "ok": true,
+        "facts": {
+          "quota": "6/0/4/2",
+          "rejectRefundRequests": [
+            {
+              "status": "REJECTED",
+              "attemptNo": 1,
+              "lastErrorCode": null
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ],
+          "failRefundRequests": [
+            {
+              "status": "FAILED",
+              "attemptNo": 1,
+              "lastErrorCode": "REFUND_FAILED"
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

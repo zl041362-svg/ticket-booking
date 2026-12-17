@@ -1,0 +1,980 @@
+[
+  {
+    "runId": "R-20261216-1844",
+    "caseId": "x01",
+    "startedAt": "2026-12-16T09:21:53.444Z",
+    "endedAt": "2026-12-16T09:22:18.393Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-E1FDFFB924004257994F33A5B3F4E586"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x01-web-register-login",
+        "ok": true,
+        "facts": {
+          "registered": true,
+          "loggedIn": true
+        }
+      },
+      {
+        "id": "x01-web-create-order",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-E1FDFFB924004257994F33A5B3F4E586",
+          "totalFen": 16000,
+          "dbStatus": "PENDING_PAYMENT",
+          "payments": 0
+        }
+      },
+      {
+        "id": "x01-mp-fresh-session",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x01-mp-login-from-orders",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-E1FDFFB924004257994F33A5B3F4E586",
+          "status": "PENDING_PAYMENT",
+          "totalPriceFen": 16000,
+          "hadAuthBefore": true
+        }
+      },
+      {
+        "id": "x01-mp-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-E1FDFFB924004257994F33A5B3F4E586",
+          "status": "PAID",
+          "paymentAmountFen": 16000,
+          "issuedTicketCount": 2,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "A24D",
+              "sha256_12": "a2263622a02b"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "A01C",
+              "sha256_12": "d6cb4895f5c2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x01-db-facts",
+        "ok": true,
+        "facts": {
+          "status": "PAID",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "A24D",
+              "sha256_12": "a2263622a02b"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "A01C",
+              "sha256_12": "d6cb4895f5c2"
+            }
+          ],
+          "totalPriceFen": 16000
+        }
+      },
+      {
+        "id": "x01-web-refresh",
+        "ok": true,
+        "facts": {
+          "paidShown": true,
+          "amountShown": true,
+          "webTicketCount": 0
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261216-1854",
+    "caseId": "x02",
+    "startedAt": "2026-12-16T09:23:02.537Z",
+    "endedAt": "2026-12-16T09:23:32.033Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-088E9AAF1C514CDB84333A246EC3D40E"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x02-mp-fresh-session",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x02-mp-register-via-ui",
+        "ok": true,
+        "facts": {
+          "registered": true
+        }
+      },
+      {
+        "id": "x02-mp-create-order",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-088E9AAF1C514CDB84333A246EC3D40E",
+          "status": "PENDING_PAYMENT",
+          "totalPriceFen": 16000,
+          "reserved": 2,
+          "sold": 0
+        }
+      },
+      {
+        "id": "x02-web-login-enter-order",
+        "ok": true,
+        "facts": {
+          "loggedIn": true,
+          "orderNo": "TB-088E9AAF1C514CDB84333A246EC3D40E"
+        }
+      },
+      {
+        "id": "x02-web-pay",
+        "ok": true,
+        "facts": {
+          "status": "PAID",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "4C19",
+              "sha256_12": "8e6c0045e19d"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "3E10",
+              "sha256_12": "ed2967f883c2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x02-mp-refresh-original",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-088E9AAF1C514CDB84333A246EC3D40E",
+          "status": "PAID",
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "4C19",
+              "sha256_12": "8e6c0045e19d"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "3E10",
+              "sha256_12": "ed2967f883c2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261216-1903",
+    "caseId": "x03",
+    "startedAt": "2026-12-16T09:24:29.053Z",
+    "endedAt": "2026-12-16T09:25:23.858Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-DEC971A50D4E4EBEAB10E10C0FC02600"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x03-web-order-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-DEC971A50D4E4EBEAB10E10C0FC02600"
+        }
+      },
+      {
+        "id": "x03-db-paid",
+        "ok": true,
+        "facts": {
+          "status": "PAID",
+          "paymentCount": 1,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "E381",
+              "sha256_12": "b560b3250efc"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "B6C9",
+              "sha256_12": "d6ed4d507d24"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x03-mp-fresh-login",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x03-mp-tickets-from-orders",
+        "ok": true,
+        "facts": {
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "canDisplayCode": true,
+              "last4": "E381",
+              "sha256_12": "b560b3250efc"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "canDisplayCode": true,
+              "last4": "B6C9",
+              "sha256_12": "d6ed4d507d24"
+            }
+          ],
+          "items": [
+            {
+              "ordinal": 1,
+              "active": true,
+              "linkText": "查看二维码 ›"
+            },
+            {
+              "ordinal": 2,
+              "active": true,
+              "linkText": "查看二维码 ›"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x03-ticket-1",
+        "ok": true,
+        "facts": {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "last4": "E381",
+          "sha256_12": "b560b3250efc",
+          "qrShown": true
+        }
+      },
+      {
+        "id": "x03-ticket-2",
+        "ok": true,
+        "facts": {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "last4": "B6C9",
+          "sha256_12": "d6ed4d507d24",
+          "qrShown": true
+        }
+      },
+      {
+        "id": "x03-two-codes-distinct",
+        "ok": true,
+        "facts": {
+          "refs": [
+            {
+              "ordinal": 1,
+              "last4": "E381",
+              "sha256_12": "b560b3250efc"
+            },
+            {
+              "ordinal": 2,
+              "last4": "B6C9",
+              "sha256_12": "d6ed4d507d24"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261216-1907",
+    "caseId": "x04",
+    "startedAt": "2026-12-16T09:25:26.77Z",
+    "endedAt": "2026-12-16T09:25:56.56Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-0B5C4F091D8D484A99D22B624A374520"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x04-mp-fresh-session",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x04-mp-register-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-0B5C4F091D8D484A99D22B624A374520",
+          "status": "PAID",
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "E2B1",
+              "sha256_12": "c5850838f3ec"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "F650",
+              "sha256_12": "bfa7d87cea6b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x04-db-paid",
+        "ok": true,
+        "facts": {
+          "status": "PAID",
+          "paymentCount": 1,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "E2B1",
+              "sha256_12": "c5850838f3ec"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "F650",
+              "sha256_12": "bfa7d87cea6b"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x04-web-login",
+        "ok": true,
+        "facts": {
+          "loggedIn": true
+        }
+      },
+      {
+        "id": "x04-web-tickets-from-orders",
+        "ok": true,
+        "facts": {
+          "entry": "我的订单 -> 查看订单 -> 查看电子票",
+          "tabCount": 2,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "last4": "E2B1",
+              "sha256_12": "c5850838f3ec",
+              "qrVisible": true
+            },
+            {
+              "ordinal": 2,
+              "last4": "F650",
+              "sha256_12": "bfa7d87cea6b",
+              "qrVisible": true
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261217-1755-x05",
+    "caseId": "x05",
+    "startedAt": "2026-12-17T09:52:17.792Z",
+    "endedAt": "2026-12-17T09:53:31.346Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-E5B334D8583A43C9A25CE17C616B3293",
+      "TB-2A4CDD9076F044FF8509D7295A8C3AE7",
+      "TB-75EE65221F6A418C9C260E639FB29692"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x05-web-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-E5B334D8583A43C9A25CE17C616B3293",
+          "status": "PAID",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000
+        }
+      },
+      {
+        "id": "x05-mp-fresh-login",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x05-mp-apply-refund",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-E5B334D8583A43C9A25CE17C616B3293",
+          "refundNo": "RA-BE8CBD74736448A1B57539503644DFE6",
+          "orderStatus": "REFUND_REVIEWING",
+          "applicationStatus": "PENDING_REVIEW",
+          "attemptNo": 1
+        }
+      },
+      {
+        "id": "x05-admin-approve",
+        "ok": true,
+        "facts": {
+          "approvalStatus": 202,
+          "applicationStatus": "SUCCEEDED",
+          "orderStatus": "REFUNDED",
+          "refundAmountFen": 16000,
+          "refundTicketCount": 2
+        }
+      },
+      {
+        "id": "x05-db-final",
+        "ok": true,
+        "facts": {
+          "status": "REFUNDED",
+          "paymentCount": 1,
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID",
+              "last4": "117C",
+              "sha256_12": "26e09aedc072"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID",
+              "last4": "3EED",
+              "sha256_12": "23124ac30db1"
+            }
+          ],
+          "refundTransactions": {
+            "count": 1,
+            "amountFen": 16000,
+            "ticketCount": 2
+          },
+          "refundRequests": [
+            {
+              "refundNo": "RA-BE8CBD74736448A1B57539503644DFE6",
+              "status": "SUCCEEDED",
+              "attemptNo": 1,
+              "lastErrorCode": null
+            }
+          ],
+          "quota": "6/0/0/6",
+          "restockEvents": 1
+        }
+      },
+      {
+        "id": "x05-mp-refresh",
+        "ok": true,
+        "facts": {
+          "orderStatus": "REFUNDED",
+          "refundNo": "RA-BE8CBD74736448A1B57539503644DFE6",
+          "refundAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x05-web-refresh",
+        "ok": true,
+        "facts": {
+          "refundShown": true,
+          "refundNoVisible": true,
+          "amount160": true
+        }
+      },
+      {
+        "id": "x05-admin-report",
+        "ok": true,
+        "facts": {
+          "tradeDay": "2026-12-17",
+          "mode": "TRADE",
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 16000,
+          "netFen": 0,
+          "issued": 2,
+          "voided": 2,
+          "redeemed": 0
+        }
+      },
+      {
+        "id": "x05-b53rej-setup",
+        "ok": true,
+        "facts": {
+          "rejectOrderNo": "TB-2A4CDD9076F044FF8509D7295A8C3AE7",
+          "failOrderNo": "TB-75EE65221F6A418C9C260E639FB29692",
+          "rejectTotalFen": 16000,
+          "failTotalFen": 16000,
+          "injection": "CHANNEL_FAIL"
+        }
+      },
+      {
+        "id": "x05-b53rej-login",
+        "ok": true,
+        "facts": {
+          "loggedIn": true,
+          "side": "mp"
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-2A4CDD9076F044FF8509D7295A8C3AE7",
+          "refundNo": "RA-2DE69A84B7124EFAA42145436473F3C7",
+          "applicationStatus": "PENDING_REVIEW",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": {
+            "orderStatus": "REFUND_REVIEWING",
+            "refundNo": "RA-2DE69A84B7124EFAA42145436473F3C7",
+            "applicationStatus": "PENDING_REVIEW",
+            "attemptNo": 1
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-admin",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "REJECTED",
+          "reviewReason": "M5.3 C 驳回样本 x05-b53rej",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x05-b53rej-reject-ui-retry",
+        "ok": true,
+        "facts": {
+          "title": "退票申请已驳回，订单恢复为已支付",
+          "secondAttemptNo": 2,
+          "secondStatus": "PENDING_REVIEW"
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-75EE65221F6A418C9C260E639FB29692",
+          "refundNo": "RA-AA57B2E4161F4DA0A71D84740D94FC68",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": {
+            "orderStatus": "REFUND_REVIEWING",
+            "refundNo": "RA-AA57B2E4161F4DA0A71D84740D94FC68",
+            "applicationStatus": "PENDING_REVIEW",
+            "attemptNo": 1
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-admin-approve",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "FAILED",
+          "lastErrorCode": "REFUND_FAILED",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ],
+          "refundTransactions": {
+            "count": 0,
+            "amountFen": 0,
+            "ticketCount": 0
+          }
+        }
+      },
+      {
+        "id": "x05-b53rej-fail-ui-recovery",
+        "ok": true,
+        "facts": {
+          "title": "退款处理失败，订单恢复为已支付",
+          "retryAttemptNo": 2,
+          "retryStatus": "PENDING_REVIEW",
+          "retryRefundNo": "RA-8FBF8710D90C49E089E9381A6B8837E9"
+        }
+      },
+      {
+        "id": "x05-b53rej-db-summary",
+        "ok": true,
+        "facts": {
+          "quota": "6/0/4/2",
+          "rejectRefundRequests": [
+            {
+              "status": "REJECTED",
+              "attemptNo": 1,
+              "lastErrorCode": null
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ],
+          "failRefundRequests": [
+            {
+              "status": "FAILED",
+              "attemptNo": 1,
+              "lastErrorCode": "REFUND_FAILED"
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "runId": "R-20261217-1800-x06",
+    "caseId": "x06",
+    "startedAt": "2026-12-17T09:53:35.058Z",
+    "endedAt": "2026-12-17T09:54:31.229Z",
+    "status": "PASS",
+    "orderNos": [
+      "TB-8A313B8222624F148636BBC5E8EC0D4F",
+      "TB-4C941032D0A042069D1A696D31033C1A",
+      "TB-59E67B0E5A114A16BF8D806721FDF4AA"
+    ],
+    "gaps": [],
+    "steps": [
+      {
+        "id": "x06-mp-fresh-session",
+        "ok": true,
+        "facts": {
+          "hadAuth": true,
+          "via": "stale-key-removed"
+        }
+      },
+      {
+        "id": "x06-mp-register",
+        "ok": true,
+        "facts": {
+          "registered": true
+        }
+      },
+      {
+        "id": "x06-mp-create-pay",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-8A313B8222624F148636BBC5E8EC0D4F",
+          "status": "PAID",
+          "paymentAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED",
+              "last4": "C0A6",
+              "sha256_12": "c7e978f08d78"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED",
+              "last4": "AAA4",
+              "sha256_12": "428e03fe1bf3"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x06-web-apply-refund",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-8A313B8222624F148636BBC5E8EC0D4F",
+          "refundNo": "RA-F5017808689B4140AC1850534CC5188C",
+          "orderStatus": "REFUND_REVIEWING",
+          "applicationStatus": "PENDING_REVIEW"
+        }
+      },
+      {
+        "id": "x06-admin-approve",
+        "ok": true,
+        "facts": {
+          "approvalStatus": 202,
+          "applicationStatus": "SUCCEEDED",
+          "orderStatus": "REFUNDED",
+          "refundAmountFen": 16000,
+          "refundTicketCount": 2
+        }
+      },
+      {
+        "id": "x06-db-final",
+        "ok": true,
+        "facts": {
+          "status": "REFUNDED",
+          "paymentCount": 1,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID",
+              "last4": "C0A6",
+              "sha256_12": "c7e978f08d78"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID",
+              "last4": "AAA4",
+              "sha256_12": "428e03fe1bf3"
+            }
+          ],
+          "refundTransactions": {
+            "count": 1,
+            "amountFen": 16000,
+            "ticketCount": 2
+          },
+          "quota": "6/0/0/6",
+          "restockEvents": 1
+        }
+      },
+      {
+        "id": "x06-mp-refresh",
+        "ok": true,
+        "facts": {
+          "orderStatus": "REFUNDED",
+          "refundNo": "RA-F5017808689B4140AC1850534CC5188C",
+          "refundAmountFen": 16000,
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "VOID"
+            },
+            {
+              "ordinal": 2,
+              "status": "VOID"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x06-web-refresh",
+        "ok": true,
+        "facts": {
+          "refundShown": true,
+          "refundNoVisible": true,
+          "amount160": true
+        }
+      },
+      {
+        "id": "x06-admin-report",
+        "ok": true,
+        "facts": {
+          "tradeDay": "2026-12-17",
+          "mode": "TRADE",
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 16000,
+          "netFen": 0,
+          "issued": 2,
+          "voided": 2,
+          "redeemed": 0
+        }
+      },
+      {
+        "id": "x06-b53rej-setup",
+        "ok": true,
+        "facts": {
+          "rejectOrderNo": "TB-4C941032D0A042069D1A696D31033C1A",
+          "failOrderNo": "TB-59E67B0E5A114A16BF8D806721FDF4AA",
+          "rejectTotalFen": 16000,
+          "failTotalFen": 16000,
+          "injection": "CHANNEL_FAIL"
+        }
+      },
+      {
+        "id": "x06-b53rej-login",
+        "ok": true,
+        "facts": {
+          "loggedIn": true,
+          "side": "web"
+        }
+      },
+      {
+        "id": "x06-b53rej-reject-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-4C941032D0A042069D1A696D31033C1A",
+          "refundNo": "RA-C79B9B6C807C4745B61A61377986AC11",
+          "applicationStatus": "PENDING_REVIEW",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": null
+        }
+      },
+      {
+        "id": "x06-b53rej-reject-admin",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "REJECTED",
+          "reviewReason": "M5.3 C 驳回样本 x06-b53rej",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ]
+        }
+      },
+      {
+        "id": "x06-b53rej-reject-ui-retry",
+        "ok": true,
+        "facts": {
+          "title": "web rejection shown",
+          "secondAttemptNo": 2,
+          "secondStatus": "PENDING_REVIEW"
+        }
+      },
+      {
+        "id": "x06-b53rej-fail-apply",
+        "ok": true,
+        "facts": {
+          "orderNo": "TB-59E67B0E5A114A16BF8D806721FDF4AA",
+          "refundNo": "RA-11367789F9EB4F0286504334E67E401E",
+          "orderStatus": "REFUND_REVIEWING",
+          "uiResult": null
+        }
+      },
+      {
+        "id": "x06-b53rej-fail-admin-approve",
+        "ok": true,
+        "facts": {
+          "orderStatus": "PAID",
+          "applicationStatus": "FAILED",
+          "lastErrorCode": "REFUND_FAILED",
+          "tickets": [
+            {
+              "ordinal": 1,
+              "status": "UNUSED"
+            },
+            {
+              "ordinal": 2,
+              "status": "UNUSED"
+            }
+          ],
+          "refundTransactions": {
+            "count": 0,
+            "amountFen": 0,
+            "ticketCount": 0
+          }
+        }
+      },
+      {
+        "id": "x06-b53rej-fail-ui-recovery",
+        "ok": true,
+        "facts": {
+          "title": "web failure shown",
+          "retryAttemptNo": 2,
+          "retryStatus": "PENDING_REVIEW",
+          "retryRefundNo": "RA-87C15A18E42C405C9492A8ABBD3BA0ED"
+        }
+      },
+      {
+        "id": "x06-b53rej-db-summary",
+        "ok": true,
+        "facts": {
+          "quota": "6/0/4/2",
+          "rejectRefundRequests": [
+            {
+              "status": "REJECTED",
+              "attemptNo": 1,
+              "lastErrorCode": null
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ],
+          "failRefundRequests": [
+            {
+              "status": "FAILED",
+              "attemptNo": 1,
+              "lastErrorCode": "REFUND_FAILED"
+            },
+            {
+              "status": "PENDING_REVIEW",
+              "attemptNo": 2,
+              "lastErrorCode": null
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

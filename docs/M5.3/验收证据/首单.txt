@@ -1,0 +1,12 @@
+[2026-12-16T09:10:07.996Z] sample site=M5-SMOKE53-A name=青岚山 SMOKE53 date=2026-12-17 session=M5-SMOKE53-A-1-9 ticket=ADULT priceFen=8000 available=20
+[2026-12-16T09:10:08.455Z] Chromium 1223
+[2026-12-16T09:10:09.562Z] PASS register+login registerStatus=201 loginStatus=200
+[2026-12-16T09:10:10.066Z] PASS search+open detail results=1
+[2026-12-16T09:10:10.642Z] PASS order created orderNo=TB-C20F527AF9FE4655B10A5A629689BBDC qty=2 totalFen=16000 unitFen=8000 http=201 offer=09:00/普通票
+[2026-12-16T09:10:11.112Z] PASS mock pay http=200
+[2026-12-16T09:10:11.261Z] PASS ticket 1 shown tabs=2 codeTail=masked shot=1440x1286 bytes=90803
+[2026-12-16T09:10:11.350Z] PASS QR switch codeChanged=true qrChanged=true codeTail=masked shot=1440x1286 bytes=90779
+[2026-12-16T09:10:11.478Z] PASS refund submitted http=201 orderTitle=退票审核中 refundNotice=审核中 · 2026-12-16 17:10
+[2026-12-16T09:10:11.562Z] PASS freeze UI pill=退票冻结 qrCount=0 shot=1440x1191 bytes=86924
+[2026-12-16T09:10:11.578Z] API facts {"orderHttp":200,"orderStatus":"REFUND_REVIEWING","useState":"REFUND_FROZEN","issuanceHttp":200,"ticketStates":[{"status":"UNUSED","canRedeem":false,"canDisplayCode":false},{"status":"UNUSED","canRedeem":false,"canDisplayCode":false}],"refundHttp":200,"refundStatus":"PENDING_REVIEW"}
+[2026-12-16T09:10:11.578Z] RESULT PASS first mainline: register -> search -> order -> pay -> QR switch -> refund -> freeze

@@ -1,0 +1,118 @@
+{
+  "runId": "R-20261216-2007",
+  "status": "PASS",
+  "steps": [
+    {
+      "id": "t08-web-confirm",
+      "desc": "Website account is logged in and sits on #/confirm for ADULT×1",
+      "expected": {
+        "ticketType": "ADULT",
+        "quantity": 1,
+        "total": "¥80.00",
+        "route": "#/confirm"
+      },
+      "actual": {
+        "hash": "#/confirm",
+        "title": "确认订单",
+        "selectedTicket": "普通票 ¥80.00",
+        "total": "¥80.00",
+        "quantity": 1
+      },
+      "ok": true,
+      "ms": 1603
+    },
+    {
+      "id": "t08-mp-confirm",
+      "desc": "WeChat account is logged in and sits on the booking surface for STUDENT×1",
+      "expected": {
+        "sessionCode": "M5-B53RACE-R-RACE",
+        "selectedTicket": "STUDENT",
+        "quantity": 1,
+        "estimate": "¥50.00"
+      },
+      "actual": {
+        "sessionCode": "M5-B53RACE-R-RACE",
+        "selectedTicketText": "学生票当前票价¥50.00",
+        "quantity": 1,
+        "estimate": "¥50.00"
+      },
+      "ok": true,
+      "ms": 12654
+    },
+    {
+      "id": "t08-concurrent-submit",
+      "desc": "Two legal order requests fired together (Promise.all, same event-loop turn)",
+      "expected": {
+        "successes": 1,
+        "conflicted": 1,
+        "conflictCode": "QUOTA_INSUFFICIENT"
+      },
+      "actual": {
+        "side": "mp",
+        "ticketTypeCode": "STUDENT",
+        "startedAt": 1797413740953,
+        "endedAt": 1797413740973,
+        "status": 201,
+        "code": null,
+        "orderNo": "TB-59606D00341F40F6813BE8BE54A644C0",
+        "detail": null,
+        "requestId": "racem-mxpxqemw-5378fe883a1cd6be"
+      },
+      "ok": true,
+      "ms": 22
+    },
+    {
+      "id": "t08-db-final",
+      "desc": "DB proves one reservation, one order, no negative quota",
+      "expected": {
+        "orders": 1,
+        "reserved": 1,
+        "sold": 0,
+        "available": 0,
+        "ORDER_RESERVED": 1
+      },
+      "actual": {
+        "capacity": 1,
+        "reserved": 1,
+        "sold": 0,
+        "available": 0,
+        "orderCount": 1,
+        "reserveEvents": 1,
+        "orderStatus": "PENDING_PAYMENT",
+        "winnerSide": "mp",
+        "winnerTicketType": "STUDENT",
+        "winnerOrderNo": "TB-59606D00341F40F6813BE8BE54A644C0"
+      },
+      "ok": true,
+      "ms": 305
+    }
+  ],
+  "race": {
+    "method": "Promise.all of two fetch POST /api/v1/orders in one event-loop turn; each used the account token from a real /auth/login",
+    "startDeltaMs": 1,
+    "results": [
+      {
+        "side": "web",
+        "ticketTypeCode": "ADULT",
+        "status": 409,
+        "code": "QUOTA_INSUFFICIENT",
+        "orderNo": null,
+        "detail": "场次剩余票额不足",
+        "startedAt": 1797413740952,
+        "endedAt": 1797413740972,
+        "durationMs": 20
+      },
+      {
+        "side": "mp",
+        "ticketTypeCode": "STUDENT",
+        "status": 201,
+        "code": null,
+        "orderNo": "TB-59606D00341F40F6813BE8BE54A644C0",
+        "detail": null,
+        "startedAt": 1797413740953,
+        "endedAt": 1797413740973,
+        "durationMs": 20
+      }
+    ]
+  }
+}

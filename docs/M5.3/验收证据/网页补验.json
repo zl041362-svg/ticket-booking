@@ -1,0 +1,153 @@
+[
+  {
+    "runId": "20261217095416-refund-card",
+    "title": "退票单号/无溢出/驳回再申请历史",
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "R1",
+        "name": "页面提交整单退票申请成功（201）",
+        "status": "PASS"
+      },
+      {
+        "id": "R2",
+        "name": "桌面退票卡片显示实际退票单号，与 GET /orders/{no}/refund 一致",
+        "status": "PASS"
+      },
+      {
+        "id": "R3",
+        "name": "360 宽度退票卡片显示同一退票单号",
+        "status": "PASS"
+      },
+      {
+        "id": "R4",
+        "name": "首次申请后桌面 1440 退票卡片无横向溢出且单号在卡片内",
+        "status": "PASS"
+      },
+      {
+        "id": "R5",
+        "name": "首次申请后 360 退票卡片无横向溢出且单号在卡片内",
+        "status": "PASS"
+      },
+      {
+        "id": "R6",
+        "name": "管理端驳回首笔退票申请成功（200）",
+        "status": "PASS"
+      },
+      {
+        "id": "R7",
+        "name": "驳回后桌面卡片显示已驳回、审核原因和第一次退票单号",
+        "status": "PASS"
+      },
+      {
+        "id": "R8",
+        "name": "驳回后再次申请整单退票成功（201）",
+        "status": "PASS"
+      },
+      {
+        "id": "R9",
+        "name": "接口历史有两次申请、单号不同且最新单号已更新",
+        "status": "PASS"
+      },
+      {
+        "id": "R10",
+        "name": "驳回再申请后桌面历史显示两次申请的两个不同退票单号",
+        "status": "PASS"
+      },
+      {
+        "id": "R11",
+        "name": "驳回再申请后 360 历史显示两次申请的两个不同退票单号",
+        "status": "PASS"
+      },
+      {
+        "id": "R12",
+        "name": "再申请后 1440/360 退票卡片仍无溢出、每个退票单号在卡片内",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "runId": "20261217095437-t05-crosstab",
+    "title": "T05 两标签倒计时/回前台/旧页禁取消",
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "S1",
+        "name": "同一账号两个标签都打开同一待付单收银台",
+        "status": "PASS"
+      },
+      {
+        "id": "S2",
+        "name": "两标签倒计时显示剩余时间，且与接口 payDeadlineAt 一致（≤3s 取整误差）",
+        "status": "PASS"
+      },
+      {
+        "id": "S3",
+        "name": "等待约 2 秒后两个标签倒计时都向下走，且仍同步（差值 ≤2s）",
+        "status": "PASS"
+      },
+      {
+        "id": "S4",
+        "name": "回到前台时触发订单详情重新拉取（visibilitychange hidden→visible）",
+        "status": "PASS"
+      },
+      {
+        "id": "S5",
+        "name": "B 标签先支付成功（200）",
+        "status": "PASS"
+      },
+      {
+        "id": "S6",
+        "name": "B 先支付后，A 旧页不能取消（按钮已禁用/消失，或旧页取消被服务端 409 拒绝）",
+        "status": "PASS"
+      },
+      {
+        "id": "S7",
+        "name": "A 回前台刷新后显示已支付，取消按钮消失（不再能取消）",
+        "status": "PASS"
+      },
+      {
+        "id": "S8",
+        "name": "最终只保留一笔支付、2 张票，无释放/关闭：PAID，RESERVED=1、PAID=1、CLOSED=0、payments=1、UNUSED=2、票额 6/0/2",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "runId": "20261217095504-u06-progress",
+    "title": "U06 核销后 1/2 进度",
+    "status": "PASS",
+    "checks": [
+      {
+        "id": "U1",
+        "name": "管理端创建近开场场次成功（201）",
+        "status": "PASS"
+      },
+      {
+        "id": "U2",
+        "name": "管理端创建普通票票种成功（201）",
+        "status": "PASS"
+      },
+      {
+        "id": "U3",
+        "name": "核销前订单页显示“已核销 0 / 2”",
+        "status": "PASS"
+      },
+      {
+        "id": "U4",
+        "name": "管理端创建景点核销员成功（201/200）",
+        "status": "PASS"
+      },
+      {
+        "id": "U5",
+        "name": "核销员真实核销第一张票成功（200/201）",
+        "status": "PASS"
+      },
+      {
+        "id": "U6",
+        "name": "核销后订单页显示“已核销 1 / 2”，接口票状态一用一未用",
+        "status": "PASS"
+      }
+    ]
+  }
+]
