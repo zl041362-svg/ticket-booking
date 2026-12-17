@@ -181,6 +181,11 @@ public class SessionBatchController {
                 rows.size(), created, skipped, failed, rows.size()-created-skipped-failed);
     }
 
+    @ModelAttribute
+    void preventCaching(jakarta.servlet.http.HttpServletResponse response) {
+        response.setHeader("Cache-Control", "no-store");
+    }
+
     @PostMapping("/preview")
     public Result preview(@RequestHeader(value="Authorization", required=false) String header, @RequestBody JsonNode body) {
         accounts.require(header, Role.ADMIN);
