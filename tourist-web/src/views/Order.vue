@@ -120,12 +120,14 @@ load()
         <h2>整单退票</h2>
         <div class="notice" v-if="refund.latest">
           {{refundStatusText(refund.latest.status)}} · {{when(refund.latest.appliedAt)}}
+          <p class="refund-number">退票单号 {{refund.latest.refundNo}}</p>
           <p v-if="refund.latest.review?.reason">审核说明　{{refund.latest.review.reason}}</p>
           <p v-if="refund.latest.processing?.lastErrorCode">退款失败　{{refund.latest.processing.lastErrorCode}}</p>
           <p v-if="refund.latest.refund">已退 {{money(refund.latest.refund.amountFen)}} · {{when(refund.latest.refund.refundedAt)}}</p>
         </div>
         <div v-for="item in refund.history" :key="item.refundNo">
           第 {{item.attemptNo}} 次 · {{refundStatusText(item.status)}} · {{item.applyReason}}
+          <p v-if="item.refundNo !== refund.latest?.refundNo" class="refund-number">退票单号 {{item.refundNo}}</p>
         </div>
         <form class="stack" v-if="eligible" @submit.prevent="act('refund-applications',{reason})">
           <label>退票原因<textarea maxlength="255" v-model.trim="reason" placeholder="请填写整单退票原因" required></textarea></label>
@@ -150,3 +152,6 @@ load()
     <aside v-else class="card stack"><h2>继续行程</h2><a href="#/orders">返回我的订单</a><a href="#/">重新选票</a></aside>
   </div>
 </template>
+<style scoped>
+.refund-number { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }
+</style>
