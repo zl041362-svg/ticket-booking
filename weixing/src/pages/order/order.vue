@@ -228,6 +228,18 @@
           <text class="muted">该订单当前不可支付。可回到首页按订单号重新查询。</text>
         </view>
 
+        <view v-if="refund && refund.history && refund.history.length" class="card">
+          <text class="section-title">退票申请记录</text>
+          <view v-for="item in refund.history" :key="item.refundNo" class="mt">
+            <view class="row">
+              <text>第 {{ item.attemptNo }} 次申请</text>
+              <text>{{ refundStatusText(item.status) }}</text>
+            </view>
+            <text class="hint left mono">退票单号 {{ item.refundNo }}</text>
+            <text v-if="item.applyReason" class="hint left">申请原因 {{ item.applyReason }}</text>
+          </view>
+        </view>
+
         <view v-if="message" class="card message" :class="messageKind">
           <text class="msg-text">{{ message }}</text>
         </view>
@@ -300,6 +312,36 @@ function confirmRefund(amountText) {
   })
 }
 
+function privateOrderState() {
+  return {
+    status: 'loading',
+    error: '',
+    loadBusy: false,
+    order: null,
+    issuance: null,
+    paying: false,
+    checking: false,
+    replaying: false,
+    needsVerify: false,
+    attempt: null,
+    message: '',
+    messageKind: '',
+    replayResult: '',
+    cancelling: false,
+    cancelChecking: false,
+    cancelRequestId: '',
+    cancelVerifyNeeded: false,
+    refund: null,
+    refundLatest: null,
+    refundReason: '',
+    refunding: false,
+    refundChecking: false,
+    refundVerifyNeeded: false,
+    refundAttempt: null,
+    refundLoadError: '',
+  }
+}
+
 export default {
   components: { StateCard, TicketList, LoginForm },
   data() {
@@ -307,32 +349,8 @@ export default {
       orderNo: '',
       viewer: null,
       needsLogin: false,
-      status: 'loading',
-      error: '',
-      loadBusy: false,
-      order: null,
-      issuance: null,
-      paying: false,
-      checking: false,
+      ...privateOrderState(),
       debug: typeof process !== 'undefined' && process.env.NODE_ENV === 'development',
-      replaying: false,
-      needsVerify: false,
-      attempt: null,
-      message: '',
-      messageKind: '',
-      replayResult: '',
-      cancelling: false,
-      cancelChecking: false,
-      cancelRequestId: '',
-      cancelVerifyNeeded: false,
-      refund: null,
-      refundLatest: null,
-      refundReason: '',
-      refunding: false,
-      refundChecking: false,
-      refundVerifyNeeded: false,
-      refundAttempt: null,
-      refundLoadError: '',
       tick: Date.now(),
       timer: null,
     }
@@ -491,17 +509,16 @@ export default {
       this.needsLogin = true
       return
     }
-    this.timer = setInterval(() => { this.tick = Date.now() }, 1000)
+    this.startClock()
     this.load()
   },
   onShow() {
     const current = loadSession()
     if (this.viewer?.token !== current?.token) {
+      Object.assign(this, privateOrderState())
       this.viewer = current
       this.needsLogin = !current
-      this.order = this.issuance = this.refund = this.refundLatest = null
-      this.attempt = null
-      if (current) this.load()
+      if (current) { this.startClock(); this.load() }
       return
     }
     // 契约 §2.5：回到前台必须重查订单与出票，不能沿用内存里的旧状态。
@@ -511,6 +528,7 @@ export default {
     }
   },
   onUnload() {
+    this.viewer = null
     clearInterval(this.timer)
   },
   onPullDownRefresh() {
@@ -519,24 +537,29 @@ export default {
   methods: {
     dateTime: beijingDateTime,
     money,
+    refundStatusText,
+    startClock() {
+      if (this.timer) return
+      this.timer = setInterval(() => {
+        this.tick = Date.now()
+        if (this.viewer) this.activeViewer()
+      }, 1000)
+    },
     activeViewer() {
       const viewer = this.viewer
       if (!viewer) return null
       if (!Number.isFinite(parseInstant(viewer.expiresAt)) || parseInstant(viewer.expiresAt) <= Date.now()) {
-        clearSession()
-        this.viewer = null
-        this.needsLogin = true
-        this.message = '登录已失效，请重新登录。'
-        this.messageKind = 'warn'
+        this.handleUnauthorized()
         return null
       }
       return viewer
     },
     onLoggedIn(viewer) {
+      Object.assign(this, privateOrderState())
       this.viewer = viewer
       this.needsLogin = false
       this.message = ''
-      if (!this.timer) this.timer = setInterval(() => { this.tick = Date.now() }, 1000)
+      this.startClock()
       this.load()
     },
     async load(silent = false) {
@@ -547,6 +570,7 @@ export default {
       this.error = ''
       try {
         const res = await fetchOrder(this.orderNo, viewer.token)
+        if (this.viewer !== viewer) return
         if (res.statusCode === 401) {
           this.handleUnauthorized()
           return
@@ -575,12 +599,13 @@ export default {
         this.status = 'error'
         this.error = (res.data && res.data.detail) || `订单读取失败（${res.statusCode}），请稍后重试。`
       } catch (err) {
+        if (this.viewer !== viewer) return
         if (!silent || !this.order) {
           this.status = 'error'
           this.error = '无法连接订单服务（' + ((err && err.errMsg) || '网络错误') + '），请稍后重试。'
         }
       } finally {
-        this.loadBusy = false
+        if (this.viewer === viewer) this.loadBusy = false
       }
     },
     saveLatest(orderNo) {
@@ -592,13 +617,11 @@ export default {
       }
     },
     handleUnauthorized() {
-      clearSession()
+      const saved = loadSession()
+      if (!saved || saved.token === this.viewer?.token) clearSession()
       this.viewer = null
       this.needsLogin = true
-      this.issuance = null
-      this.refund = null
-      this.refundLatest = null
-      this.refundVerifyNeeded = false
+      Object.assign(this, privateOrderState())
       this.message = '登录已失效，请重新登录后继续。'
       this.messageKind = 'warn'
     },
@@ -636,14 +659,16 @@ export default {
       this.needsVerify = false
       try {
         const res = await this.requestPayment(attempt, viewer)
+        if (this.viewer !== viewer) return
         const outcome = await this.handlePaymentResponse(res, attempt, viewer)
         if (outcome === 'recover') {
           await this.recoverAfterUncertain('支付请求没有收到明确响应，先核对订单是否已支付…', attempt, viewer)
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         await this.recoverAfterUncertain('支付请求超时或网络中断，先核对订单是否已支付…', attempt, viewer)
       } finally {
-        this.paying = false
+        if (this.viewer === viewer) this.paying = false
       }
     },
     async verifyPayment() {
@@ -661,7 +686,7 @@ export default {
       try {
         await this.recoverAfterUncertain('正在核对支付结果…', attempt, viewer)
       } finally {
-        this.paying = false
+        if (this.viewer === viewer) this.paying = false
       }
     },
     ensureCancelRequest() {
@@ -681,6 +706,7 @@ export default {
       const viewer = this.activeViewer()
       if (!viewer) return
       const confirmed = await confirmCancel()
+      if (this.viewer !== viewer) return
       if (!confirmed) return
       this.cancelling = true
       this.cancelVerifyNeeded = false
@@ -694,14 +720,16 @@ export default {
           return
         }
         const res = await cancelOrder(this.order.orderNo, requestId, viewer.token)
+        if (this.viewer !== viewer) return
         const outcome = await this.handleCancelResponse(res, viewer)
         if (outcome === 'recover') {
           await this.recoverCancel('取消请求没有收到明确响应，先重新查订单…', viewer)
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         await this.recoverCancel('取消请求超时或网络中断，先重新查订单…', viewer)
       } finally {
-        this.cancelling = false
+        if (this.viewer === viewer) this.cancelling = false
       }
     },
     async verifyCancel() {
@@ -712,7 +740,7 @@ export default {
       try {
         await this.recoverCancel('正在核对取消结果…', viewer)
       } finally {
-        this.cancelChecking = false
+        if (this.viewer === viewer) this.cancelChecking = false
       }
     },
     // 返回 'done' | 'recover' | 'stop'
@@ -752,8 +780,10 @@ export default {
       try {
         orderRes = await fetchOrder(this.order.orderNo, viewer.token)
       } catch (err) {
+        if (this.viewer !== viewer) return
         orderRes = null
       }
+      if (this.viewer !== viewer) return
       if (orderRes && orderRes.statusCode === 401) {
         this.handleUnauthorized()
         return
@@ -791,6 +821,7 @@ export default {
       try {
         this.message = '核对结果：订单仍待支付。使用同一请求编号重试一次…'
         const retry = await cancelOrder(this.order.orderNo, requestId, viewer.token)
+        if (this.viewer !== viewer) return
         const outcome = await this.handleCancelResponse(retry, viewer)
         if (outcome === 'recover') {
           this.cancelVerifyNeeded = true
@@ -798,6 +829,7 @@ export default {
           this.messageKind = 'warn'
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         this.cancelVerifyNeeded = true
         this.message = '取消结果未确认（网络仍不可用）。请稍后点「核对取消结果」，系统会复用同一请求编号。'
         this.messageKind = 'warn'
@@ -848,10 +880,12 @@ export default {
       this.order = { ...this.order, status: orderStatus, useState: orderUseState({ status: orderStatus }) }
     },
     async loadRefundProgress(silent) {
+      const viewer = this.viewer
       if (!this.order || !this.viewer) return
       this.refundLoadError = ''
       try {
         const res = await fetchRefund(this.order.orderNo, this.viewer.token)
+        if (this.viewer !== viewer) return
         if (res.statusCode === 401) {
           this.handleUnauthorized()
           return
@@ -879,6 +913,7 @@ export default {
           this.refundLoadError = '退票记录读取失败（' + res.statusCode + '），请下拉刷新。'
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         if (!silent) this.refundLoadError = '退票记录读取失败，请稍后刷新。'
       }
     },
@@ -896,6 +931,7 @@ export default {
       const viewer = this.activeViewer()
       if (!viewer) return
       const confirmed = await confirmRefund(this.amountText)
+      if (this.viewer !== viewer) return
       if (!confirmed) return
       this.refunding = true
       this.message = ''
@@ -911,14 +947,16 @@ export default {
         const body = { requestId: attempt.requestId }
         if (attempt.reason) body.reason = attempt.reason
         const res = await submitRefundApplication(this.order.orderNo, body, viewer.token)
+        if (this.viewer !== viewer) return
         const outcome = await this.handleRefundResponse(res, viewer)
         if (outcome === 'recover') {
           await this.recoverRefund('退票申请没有收到明确响应，先核对订单与退票记录…', viewer)
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         await this.recoverRefund('退票申请超时或网络中断，先核对订单与退票记录…', viewer)
       } finally {
-        this.refunding = false
+        if (this.viewer === viewer) this.refunding = false
       }
     },
     async verifyRefund() {
@@ -929,7 +967,7 @@ export default {
       try {
         await this.recoverRefund('正在核对退票申请结果…', viewer)
       } finally {
-        this.refundChecking = false
+        if (this.viewer === viewer) this.refundChecking = false
       }
     },
     // 返回 'done' | 'recover' | 'stop'
@@ -1011,6 +1049,7 @@ export default {
           attempt ? fetchRefundByRequest(attempt.requestId, viewer.token).catch(() => null) : Promise.resolve(null),
           fetchRefund(this.order.orderNo, viewer.token).catch(() => null),
         ])
+        if (this.viewer !== viewer) return
         if ([orderRes, appRes, progressRes].some((res) => res && res.statusCode === 401)) {
           this.handleUnauthorized()
           return
@@ -1068,6 +1107,7 @@ export default {
           if (attempt.reason) body.reason = attempt.reason
           try {
             const retry = await submitRefundApplication(this.order.orderNo, body, viewer.token)
+            if (this.viewer !== viewer) return
             const outcome = await this.handleRefundResponse(retry, viewer)
             if (outcome === 'recover') {
               this.refundVerifyNeeded = true
@@ -1075,6 +1115,7 @@ export default {
               this.messageKind = 'warn'
             }
           } catch (err) {
+            if (this.viewer !== viewer) return
             this.refundVerifyNeeded = true
             this.message = '退票结果未确认（网络仍不可用）。请稍后点「核对退票结果」，系统会复用同一请求编号。'
             this.messageKind = 'warn'
@@ -1085,6 +1126,7 @@ export default {
         this.message = '暂未查到退票申请结果，请稍后点「核对退票结果」。'
         this.messageKind = 'warn'
       } catch (err) {
+        if (this.viewer !== viewer) return
         this.refundVerifyNeeded = true
         this.message = '退票结果未确认（网络仍不可用）。请稍后点「核对退票结果」，系统会复用同一请求编号。'
         this.messageKind = 'warn'
@@ -1159,6 +1201,7 @@ export default {
       this.messageKind = 'warn'
       try {
         const issuanceRes = await fetchIssuance(this.order.orderNo, viewer.token).catch(() => null)
+        if (this.viewer !== viewer) return
         if (issuanceRes && issuanceRes.statusCode === 401) {
           this.handleUnauthorized()
           return
@@ -1170,6 +1213,7 @@ export default {
           return
         }
         const orderRes = await fetchOrder(this.order.orderNo, viewer.token).catch(() => null)
+        if (this.viewer !== viewer) return
         if (orderRes && orderRes.statusCode === 401) {
           this.handleUnauthorized()
           return
@@ -1194,6 +1238,7 @@ export default {
         // 仍待支付：用原 requestId + 原金额重试一次
         this.message = '核对结果：订单仍待支付。使用原请求编号与原金额重试一次…'
         const retry = await this.requestPayment(attempt, viewer)
+        if (this.viewer !== viewer) return
         const outcome = await this.handlePaymentResponse(retry, attempt, viewer)
         if (outcome === 'recover') {
           this.needsVerify = true
@@ -1201,17 +1246,24 @@ export default {
           this.messageKind = 'warn'
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         this.needsVerify = true
         this.message = '支付结果未确认（网络仍不可用）。请稍后点「核对支付结果」，系统会复用原请求编号与原金额。'
         this.messageKind = 'warn'
       } finally {
-        this.checking = false
+        if (this.viewer === viewer) this.checking = false
       }
     },
     async loadPaidState(autoGo = false) {
+      const viewer = this.viewer
       if (!this.order || !this.viewer) return
       try {
         const res = await fetchIssuance(this.order.orderNo, this.viewer.token)
+        if (this.viewer !== viewer) return
+        if (res.statusCode === 401) {
+          this.handleUnauthorized()
+          return
+        }
         if (res.statusCode === 200 && validIssuance(res.data, this.orderNo)) {
           if (res.data.payment) this.applyPaid(res.data, this.attempt, '', autoGo)
           else {
@@ -1224,6 +1276,7 @@ export default {
         this.message = '订单已支付，但出票记录读取失败，请稍后刷新。'
         this.messageKind = 'warn'
       } catch (err) {
+        if (this.viewer !== viewer) return
         this.message = '订单已支付，但出票记录读取失败，请稍后刷新。'
         this.messageKind = 'warn'
       }
@@ -1246,15 +1299,18 @@ export default {
       if (autoGo) this.goTickets(issuance.orderNo)
     },
     async loadIssuance(silent) {
+      const viewer = this.viewer
       if (!this.order || !this.viewer) return
       try {
         const res = await fetchIssuance(this.order.orderNo, this.viewer.token)
+        if (this.viewer !== viewer) return
         if (res.statusCode === 401) {
           this.handleUnauthorized()
           return
         }
         if (res.statusCode === 200 && validIssuance(res.data, this.orderNo)) this.issuance = res.data
       } catch (err) {
+        if (this.viewer !== viewer) return
         if (!silent) {
           this.message = '出票记录读取失败，请稍后刷新。'
           this.messageKind = 'warn'
@@ -1274,6 +1330,7 @@ export default {
       this.replayResult = ''
       try {
         const res = await this.requestPayment(attempt, viewer)
+        if (this.viewer !== viewer) return
         if (res.statusCode === 200 && validIssuance(res.data, this.orderNo) && res.data.payment) {
           const previous = this.issuance && this.issuance.payment ? this.issuance.payment.paymentNo : ''
           const current = res.data.payment.paymentNo
@@ -1288,9 +1345,10 @@ export default {
           this.replayResult = `HTTP ${res.statusCode} · ${data.code || ''} ${data.detail || ''}`
         }
       } catch (err) {
+        if (this.viewer !== viewer) return
         this.replayResult = '网络错误，未完成幂等校验。'
       } finally {
-        this.replaying = false
+        if (this.viewer === viewer) this.replaying = false
       }
     },
     goTickets(orderNo) {
