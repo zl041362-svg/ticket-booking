@@ -1,0 +1,13 @@
+2026-12-17 18:45:20 old jar sha256 8D27FE89EB640A13D0B78FEE72DB329F90927E130271A90CC2CC93D2E246BDFC
+2026-12-17 18:45:20 new jar sha256 667A9B0B8B44CE1F88A887F53E30BB2096929B436CC306CEA2C63EBDADDF8BF7
+2026-12-17 18:45:32 V19 flyway versioned max,count=19,19
+2026-12-17 18:45:33 pre-upgrade order created (id omitted)
+2026-12-17 18:45:33 pre-upgrade flywayMax,orders,accounts,sessions=19,1,2,1
+2026-12-17 18:45:40 post-upgrade flyway max,count=20,20 row=20,session batches,1
+2026-12-17 18:45:40 V20 tables present,rows batches,items=1,1,0,0
+2026-12-17 18:45:40 checksum comparison pre-upgrade == post-upgrade for existing business tables
+2026-12-17 18:45:40 old token session valid, old order readable, existing session readable after upgrade
+2026-12-17 18:45:40 post-upgrade paid old order payments=1 tickets=2 ; O-BUY=4,0,2 ; A-1-9=5,1,0
+2026-12-17 18:45:47 after restart flywayMax=20 A-1-9=5,1,0 O-BUY=4,0,2 old order readable
+2026-12-17 18:45:47 checksum comparison post-write == post-restart
+2026-12-17 18:45:47 UPGRADE VERIFICATION PASS

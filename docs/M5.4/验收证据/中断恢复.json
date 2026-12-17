@@ -1,0 +1,172 @@
+{
+  "runId": "20261217-185422264-recovery-0b32",
+  "status": "PASS",
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "todo": 0
+  },
+  "checks": [
+    {
+      "id": "ENV-01",
+      "name": "启动后迁移到 V20 且无失败",
+      "status": "PASS"
+    },
+    {
+      "id": "FIX-01",
+      "name": "制样：模板已存在、2 个闭园已公告",
+      "status": "PASS"
+    },
+    {
+      "id": "REC-01",
+      "name": "preview 展开 14 项、11 READY / 3 跳过",
+      "status": "PASS"
+    },
+    {
+      "id": "REC-02",
+      "name": "选定 READY 的中间项作为注入目标",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-01",
+      "name": "可控注入触发器已建立且条件开关为开",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-02",
+      "name": "首次提交返回批次号",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-03",
+      "name": "提交结果：10 新建、3 跳过、1 失败、0 待处理",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-04",
+      "name": "失败项单列为 FAILED/WRITE_FAILED 且未占用场次号",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-05",
+      "name": "批次项状态汇总为 10/3/1/0",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-06",
+      "name": "失败项场次/票种/期初流水均回滚为 0",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-07",
+      "name": "失败项成功日志全部回滚为 0",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-08",
+      "name": "其余 10 项提交完成：场次/票种/期初/批次/日志增量正确",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-09",
+      "name": "失败后批次日志计数 1/13/10/10",
+      "status": "PASS"
+    },
+    {
+      "id": "INJ-10",
+      "name": "原有模板场次及其日志未被改动",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-01",
+      "name": "后端停止后在同一库关闭注入条件",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-02",
+      "name": "同一数据库与端口重启后端后健康",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-03",
+      "name": "原请求重试返回同一批次，最终 11 新建/3 跳过/0 失败/0 待处理",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-04",
+      "name": "重试只补注入项：目标项 CREATED 且使用预期场次号",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-05",
+      "name": "重试后只新增目标场次，原 10 个场次号不变",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-06",
+      "name": "重试只补一项：批次/项数不增加，日志只新增该 3 条",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-07",
+      "name": "目标项场次/票种/期初流水补齐",
+      "status": "PASS"
+    },
+    {
+      "id": "RST-08",
+      "name": "恢复后相对初始制样增量完整：11 场/票种/期初/37 日志",
+      "status": "PASS"
+    },
+    {
+      "id": "REP-01",
+      "name": "再次重放返回同一结果",
+      "status": "PASS"
+    },
+    {
+      "id": "REP-02",
+      "name": "再次重放无新增数据/日志",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-FIRST",
+      "name": "first 场次/票种/期初/日志完整",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-MIDDLE",
+      "name": "middle 场次/票种/期初/日志完整",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-LAST",
+      "name": "last 场次/票种/期初/日志完整",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-TARGET",
+      "name": "target 场次/票种/期初/日志完整",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-CAL-FIRST",
+      "name": "first 日历场次可见且余票 10",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-CAL-MIDDLE",
+      "name": "middle 日历场次可见且余票 10",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-CAL-LAST",
+      "name": "last 日历场次可见且余票 10",
+      "status": "PASS"
+    },
+    {
+      "id": "FINAL-OLD",
+      "name": "模板旧场次数据与日志保持不变",
+      "status": "PASS"
+    }
+  ]
+}

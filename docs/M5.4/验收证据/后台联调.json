@@ -1,0 +1,321 @@
+[
+  {
+    "runId": "20261217-185809177-ui-2436",
+    "status": "PASS",
+    "summary": {
+      "total": 17,
+      "passed": 17,
+      "failed": 0,
+      "todo": 0
+    },
+    "checks": [
+      {
+        "id": "UI-ENV-01",
+        "name": "隔离实例：新库 V20+local、后端与管理后台均已启动",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-01",
+        "name": "真实 Chromium 登录管理后台并进入场次与票额",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-02",
+        "name": "模板复制由页面读取后填入 slots：时间、停售、票额、票种、单价和退票策略一致",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-03",
+        "name": "页面预览 HTTP 200，展开 14 项、11 可建、3 跳过",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-04",
+        "name": "页面表格显示 11 可创建、2 闭园、1 已有，11 项默认全部勾选",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-05",
+        "name": "真实页面确认创建 HTTP 200，生成批次号，11 新建、3 跳过、0 失败",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-06",
+        "name": "页面显示 11 个已创建项和批次摘要",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-07",
+        "name": "页面按批次号查询返回同一批次与同一进度",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-08",
+        "name": "刷新清空登录态并重登后，本标签页仍保留原请求与恢复入口",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-09",
+        "name": "页面按原请求恢复返回原批次和原进度，没有新建批次",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-10",
+        "name": "页面按 SESSION_BATCH 筛选只返回 1 条主日志和 14 条逐项日志",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-11",
+        "name": "日志页面实体类型选中 SESSION_BATCH，表格每行包含本批次号",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-12",
+        "name": "页面提交 8000.5 小数分值，后端按契约应拒绝为 HTTP 400",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-13",
+        "name": "页面拒绝该预览并显示错误，不出现创建结果或确认按钮",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-14",
+        "name": "小数分值预览失败后批次、场次、票种和日志均未增加",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-15",
+        "name": "页面样本落库：1 批次、14 项（11 CREATED、3 SKIPPED）、12 场（含模板）",
+        "status": "PASS"
+      },
+      {
+        "id": "UI-16",
+        "name": "页面样本按请求号查询返回同一批次",
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "runId": "20261217-185752654-http-7e59",
+    "status": "PASS",
+    "summary": {
+      "total": 42,
+      "passed": 42,
+      "failed": 0,
+      "todo": 0
+    },
+    "checks": [
+      {
+        "id": "ENV-01",
+        "name": "启动后迁移到 V20 且无失败",
+        "status": "PASS"
+      },
+      {
+        "id": "FIX-01",
+        "name": "制样：模板已存在、2 个闭园已公告",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-00",
+        "name": "小数分值 8000.5 被拒绝（HTTP 400）",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-00B",
+        "name": "小数分值拒绝后没有新建批次/场次",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-01",
+        "name": "preview 返回 HTTP 200",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-02",
+        "name": "preview 展开 14 项",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-03",
+        "name": "preview 摘要为 11 待建、3 跳过、0 失败",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-04",
+        "name": "preview batchId 为空且摘要为 64 位十六进制",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-05",
+        "name": "已有场次、2 个闭园项被跳过，其余 11 项 READY",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-06",
+        "name": "preview 编号连续稳定，selected 只含 READY 项",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-07",
+        "name": "preview 输入的星期已规范化且排除日期为空",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-08",
+        "name": "每项保留时段和票种快照（来自模板配置）",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-09",
+        "name": "重复 preview 的摘要与逐项编号/判定稳定",
+        "status": "PASS"
+      },
+      {
+        "id": "PRE-10",
+        "name": "preview 只读，未新建批次/场次/票种/流水",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-01",
+        "name": "提交返回批次号",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-02",
+        "name": "重放字段回显 requestId/摘要/所选项",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-03",
+        "name": "提交摘要为 11 新建、3 跳过、0 失败、0 待处理",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-04",
+        "name": "提交后目标总数等于新建＋跳过＋最终失败",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-05",
+        "name": "结束项状态：11 CREATED、3 SKIPPED 且原因保持",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-06",
+        "name": "新建项场次号唯一、格式合法",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-07",
+        "name": "GET 批次返回同一结果",
+        "status": "PASS"
+      },
+      {
+        "id": "SUB-08",
+        "name": "按请求号查询返回同一批次和同一进度",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-01",
+        "name": "数据库新增 11 场、11 个票种、11 条期初流水",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-02",
+        "name": "数据库新增 1 个批次和 14 条批次项",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-03",
+        "name": "原有模板场次、票种和期初流水未被改动",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-04",
+        "name": "session_batches 保存批次号、管理员请求号与预览摘要",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-05",
+        "name": "session_batch_items 逐项状态/原因/场次号与接口一致",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-06",
+        "name": "11 场均有票额 10、预留/已售 0、停售提前 30 分钟和 CREATED 期初流水",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-07",
+        "name": "11 场均只有 ADULT 普通票 8000 分、开场前全退策略",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-08",
+        "name": "批次主日志、14 条逐项日志、新建/票种日志齐全且动作计数正确",
+        "status": "PASS"
+      },
+      {
+        "id": "DB-09",
+        "name": "批次相关日志标识唯一且最长不超过 64 字符",
+        "status": "PASS"
+      },
+      {
+        "id": "LOG-01",
+        "name": "管理员按 SESSION_BATCH 筛选只返回排期主日志与逐项日志",
+        "status": "PASS"
+      },
+      {
+        "id": "LOG-02",
+        "name": "按 SESSION_BATCH 筛选结果不含单场/票种日志",
+        "status": "PASS"
+      },
+      {
+        "id": "REP-01",
+        "name": "同请求号同参数重放返回原批次和原结果",
+        "status": "PASS"
+      },
+      {
+        "id": "REP-02",
+        "name": "重放不增加场次、票种、期初流水或批次项",
+        "status": "PASS"
+      },
+      {
+        "id": "REP-03",
+        "name": "重放后 GET 仍返回原结果",
+        "status": "PASS"
+      },
+      {
+        "id": "CONF-01",
+        "name": "同请求号改参数返回 409",
+        "status": "PASS"
+      },
+      {
+        "id": "CONF-02",
+        "name": "409 后原批次与场次/票种/流水不变",
+        "status": "PASS"
+      },
+      {
+        "id": "CAL-01",
+        "name": "游客日历接口返回 HTTP 200",
+        "status": "PASS"
+      },
+      {
+        "id": "CAL-2",
+        "name": "首/中/末日历日期 2027-01-10 的场次与落库一致",
+        "status": "PASS"
+      },
+      {
+        "id": "CAL-3",
+        "name": "首/中/末日历日期 2027-01-13 的场次与落库一致",
+        "status": "PASS"
+      },
+      {
+        "id": "CAL-4",
+        "name": "首/中/末日历日期 2027-01-16 的场次与落库一致",
+        "status": "PASS"
+      }
+    ]
+  }
+]
