@@ -5,6 +5,7 @@ import cn.edu.sunshine.ticketbooking.admin.OperationLogController;
 import cn.edu.sunshine.ticketbooking.auth.AccountController;
 import cn.edu.sunshine.ticketbooking.auth.CheckerController;
 import cn.edu.sunshine.ticketbooking.catalog.AdminCatalogController;
+import cn.edu.sunshine.ticketbooking.catalog.SessionBatchController;
 import cn.edu.sunshine.ticketbooking.catalog.AttractionController;
 import cn.edu.sunshine.ticketbooking.catalog.GalleryController;
 import cn.edu.sunshine.ticketbooking.catalog.SessionQuotaCommands.AdjustmentConflict;
@@ -26,7 +27,7 @@ import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 @RestControllerAdvice(assignableTypes = {AccountController.class, CheckerController.class,
-        AttractionController.class, AdminCatalogController.class, AdminCheckerController.class,
+        AttractionController.class, AdminCatalogController.class, SessionBatchController.class, AdminCheckerController.class,
         OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class,
         GalleryController.class, ReportController.class})
 class TicketingErrorAdvice {

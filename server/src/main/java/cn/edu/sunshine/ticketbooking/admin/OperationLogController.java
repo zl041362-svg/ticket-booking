@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/admin/operation-logs")
 public class OperationLogController {
     private static final Set<String> ENTITY_TYPES = Set.of(
-            "ATTRACTION", "VISIT_SESSION", "TICKET_TYPE", "CHECKER_ACCOUNT");
+            "ATTRACTION", "VISIT_SESSION", "SESSION_BATCH", "TICKET_TYPE", "CHECKER_ACCOUNT");
 
     private final AccountService accounts;
     private final OperationLogService logs;

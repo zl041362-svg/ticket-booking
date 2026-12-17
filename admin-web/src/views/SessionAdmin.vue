@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue'
 import AdminAccount from '../components/AdminAccount.vue'
+import SessionBatch from '../components/SessionBatch.vue'
 import AdminError from '../components/AdminError.vue'
 import { adminSession } from '../services/admin-session.js'
 import { adjustQuota, createSession, fetchAttractions, fetchSessionQuota } from '../api/admin-api.js'
@@ -194,6 +195,7 @@ onMounted(() => {
     <AdminAccount hint="新建场次与调额需要管理员登录；操作者取自当前登录账号。" />
 
     <template v-if="adminSession.token">
+      <SessionBatch :key="adminSession.token" :attractions="attractions" />
       <form class="panel" @submit.prevent="submitCreate">
         <div class="panel-head">
           <div>

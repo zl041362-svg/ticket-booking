@@ -11,6 +11,8 @@ const actionLabels = {
   ATTRACTION_CREATED: '新建景点',
   ATTRACTION_UPDATED: '景点更新',
   SESSION_CREATED: '新建场次',
+  SESSION_BATCH_CREATED: '发起批量排期',
+  SESSION_BATCH_ITEM: '排期项处理结果',
   SESSION_QUOTA_ADJUSTED: '票额调整',
   TICKET_TYPE_CREATED: '新建票种',
   TICKET_TYPE_UPDATED: '修改票种',
@@ -20,6 +22,7 @@ const actionLabels = {
 const entityTypeLabels = {
   ATTRACTION: '景点',
   VISIT_SESSION: '场次',
+  SESSION_BATCH: '排期批次',
   TICKET_TYPE: '票种',
   CHECKER_ACCOUNT: '核销员',
 }
@@ -139,6 +142,7 @@ onMounted(() => {
               <option value="">全部</option>
               <option value="ATTRACTION">景点</option>
               <option value="VISIT_SESSION">场次</option>
+              <option value="SESSION_BATCH">排期批次</option>
               <option value="TICKET_TYPE">票种</option>
               <option value="CHECKER_ACCOUNT">核销员</option>
             </select>

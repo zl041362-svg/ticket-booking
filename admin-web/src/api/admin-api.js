@@ -129,6 +129,10 @@ async function request(path, { method = 'GET', body, token, query, image = false
   return data
 }
 
+export function sessionBatch(token, path, body) {
+  return request('/admin/session-batches' + path, { token, body, method: body ? 'POST' : 'GET' })
+}
+
 function galleryPath(code) {
   return `/admin/attractions/${encodeURIComponent(code)}`
 }
