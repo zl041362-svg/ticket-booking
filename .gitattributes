@@ -3,3 +3,7 @@
 
 # Keep the original bytes so M4.1 raw evidence hashes survive checkout.
 /docs/M4.1/**/*.ndjson -text whitespace=cr-at-eol
+
+# Preserve M5.5 evidence bytes for SHA256SUMS.txt.
+/docs/M5.5/验收证据/*.json -text whitespace=cr-at-eol
+/docs/M5.5/验收证据/*.txt -text whitespace=cr-at-eol

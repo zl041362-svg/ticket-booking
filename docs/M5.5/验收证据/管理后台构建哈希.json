@@ -1,0 +1,19 @@
+﻿{
+    "commit":  "2be69ebae3612ce3e3fbc026dc12d444f40b6612",
+    "source":  "git archive 2be69eb admin-web shared",
+    "builtAt":  "2026-12-20T03:07:48.7457043+08:00",
+    "node":  "v24.15.0",
+    "npm":  "11.12.1",
+    "vite":  "8.0.13",
+    "files":  {
+                  "source-2be69eb.tar":  "323E9471B1BFDD9723AE18AA066C87800A37FE16FB2BE72723591FCBC0A72494",
+                  "source\\admin-web\\src\\components\\TicketCamera.vue":  "5FE776FC9E1E63C2A92AAC5B8E7514365123DE635CCA4CAE21F870328A46DF00",
+                  "source\\admin-web\\src\\views\\CheckerDesk.vue":  "9A917A45CAC0875E6178F82B9BA840BBBD41BF8040CF70DC7ADEF2391F468DB0",
+                  "source\\admin-web\\src\\services\\checker-session.js":  "B20ABDDCEC62F0C9AC36E4761BC0EAC89EBAEC704E79AB4FCA48D0B9AC51C7FE",
+                  "source\\admin-web\\src\\api\\checker-api.js":  "5121ABA1F6BBA33EEE0C852B471E1B6226AE80C70219CF94C829862FF522EA4B",
+                  "dist-2be69eb\\index.html":  "00B3536044AD7CF286E6431C525366D89E142385D2B568EE6E7F0AA6D401D135",
+                  "dist-2be69eb\\assets\\index-1k-kcQA-.js":  "0561A380B06C73280637A08C38E98481B3B8C3445B30E05D63748B4652AE818A",
+                  "dist-2be69eb\\assets\\index-BZcG69SE.css":  "23CDBB25F659EB6F89FBB6BEAD2E7B3123CE8AEFFAB33573B0DA6FA2723E586C",
+                  "dist-2be69eb\\zxing\\zxing_reader.wasm":  "8451D7FE72F3D8E9CED56C7B6805E8BAB88A0C218BFCD25C47C0A999E8188F3D"
+              }
+}

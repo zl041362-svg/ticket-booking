@@ -10,7 +10,10 @@ const vm = require('node:vm')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
 
-const REPO = path.resolve(__dirname, '..', '..')
+// 正式入口位于 scripts/test，默认向上两级回到仓库根；可用 TICKET_M55_REPO 指向模拟仓库根验证。
+const REPO = process.env.TICKET_M55_REPO
+  ? path.resolve(process.env.TICKET_M55_REPO)
+  : path.resolve(__dirname, '..', '..')
 const WX = path.join(REPO, 'weixing', 'src')
 const ORIGIN = 'http://127.0.0.1:8080'
 const MINUTE = 60 * 1000
@@ -118,7 +121,8 @@ function viewer(name = 'alice', token = 'test-token-a', expiresAt = new Date(Dat
 
 function ticket(ordinal, overrides = {}) {
   return {
-    ticketCode: 'TEST-CODE-0' + ordinal,
+    // M5.5 服务端票码格式：ET- 加 32 位十六进制；末两位保留票序便于断言。
+    ticketCode: 'ET-' + String(ordinal).padStart(32, '0'),
     status: 'UNUSED',
     attractionName: '测试景点',
     startsAt: FUTURE_START,
@@ -161,7 +165,8 @@ function issuance(tickets, orderNo = ORDER_NO) {
     payment: {
       paymentNo: 'PAY-TEST-1',
       status: 'SUCCEEDED',
-      amountFen: 16000,
+      // 每张普通票 8000 分；与订单 quantity / totalPriceFen 保持一致。
+      amountFen: tickets.length * 8000,
       paidAt: CREATED_AT,
     },
     tickets,
@@ -229,6 +234,8 @@ async function main() {
   const session = await import(pathToFileURL(path.join(WX, 'services', 'session-store.js')).href)
   const payment = await import(pathToFileURL(path.join(WX, 'services', 'payment.js')).href)
   const qr = await import(pathToFileURL(path.join(WX, 'utils', 'qr.js')).href)
+  // 2be69eb 的 ticket.vue 使用 parseInstant 计算并校验票面有效期，必须注入真实实现。
+  const time = await import(pathToFileURL(path.join(WX, 'utils', 'time.js')).href)
 
   const indexDeps = (env) => ({
     SESSION_CODE: 'DEMO-AM-001',
@@ -285,6 +292,7 @@ async function main() {
     encodeQr: qr.encodeQr,
     fetchIssuance: async () => ({ statusCode: 200, data: state.issuance }),
     fetchOrder: async () => ({ statusCode: 200, data: state.order }),
+    parseInstant: time.parseInstant,
     ...contracts,
     ...booking,
     loadSession: session.loadSession,
@@ -599,7 +607,9 @@ async function main() {
     assert.equal(page.nextOrdinal, 0)
     assert.equal(page.verifying, true)
     session.clearSession()
-    await page.verifyWithServer()
+    // 2be69eb 起 verifyWithServer 在 onHide 后直接返回；按真实生命周期回前台触发核对。
+    page.onShow()
+    for (let i = 0; i < 50 && page.verifying; i += 1) await new Promise((resolve) => setTimeout(resolve, 5))
     assert.equal(page.error, '请返回订单页登录后再查看电子票。')
     assert.equal(page.matrix, null)
     assert.equal(page.ticketCode, '')
@@ -899,7 +909,8 @@ async function main() {
         ticket(2, { status: 'USED', canDisplayCode: false }),
         ticket(3),
       ]),
-      order: order(),
+      // 2be69eb 的单票页会核对 tickets.length === order.quantity 且 payment.amountFen === totalPriceFen。
+      order: order({ quantity: 3, totalPriceFen: 24000 }),
     }
     const page = makeState('pages/ticket/ticket.vue', ticketDeps(env, state))
     page.onLoad({ orderNo: ORDER_NO, ordinal: '1' })

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>M5.5 模拟相机夹具探针（不是产品页面）</title>
+  <style>
+    body { font: 14px/1.5 sans-serif; margin: 16px; }
+    #v { display: block; width: 480px; height: 360px; background: #111; }
+    .banner { display: inline-block; padding: 4px 10px; background: #fff3c4; border: 1px solid #d9b64a; }
+  </style>
+</head>
+<body>
+  <p class="banner">M5.5 测试夹具探针 · 模拟相机（虚拟视频流，不是真实摄像头）</p>
+  <video id="v" autoplay muted playsinline></video>
+  <script>
+    const video = document.getElementById('v')
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
+    async function waitForVideo() {
+      if (video.readyState >= 2 && video.videoWidth > 0) return
+      await new Promise((resolve) => {
+        const done = () => resolve()
+        video.addEventListener('loadeddata', done, { once: true })
+        setTimeout(done, 1500)
+      })
+      await sleep(80)
+    }
+    window.probe = {
+      async open(constraints) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia(constraints || { video: true, audio: false })
+          video.srcObject = stream
+          await video.play().catch(() => {})
+          await waitForVideo()
+          return {
+            ok: true,
+            width: video.videoWidth,
+            height: video.videoHeight,
+            tracks: stream.getTracks().map((track) => ({
+              id: track.id, kind: track.kind, label: track.label, readyState: track.readyState,
+            })),
+          }
+        } catch (error) {
+          return { ok: false, error: { name: error?.name || 'Error', message: error?.message || String(error) } }
+        }
+      },
+      async beginOpen(constraints) {
+        window.__probeOpenPromise = this.open(constraints)
+        return true
+      },
+      async awaitOpen() {
+        return window.__probeOpenPromise
+      },
+      stop() {
+        const stream = video.srcObject
+        const tracks = stream ? stream.getTracks() : []
+        for (const track of tracks) track.stop()
+        return tracks.length
+      },
+      async capture(waitMs) {
+        await sleep(waitMs === undefined ? 350 : waitMs)
+        const canvas = document.createElement('canvas')
+        canvas.width = video.videoWidth || 480
+        canvas.height = video.videoHeight || 360
+        const context = canvas.getContext('2d')
+        context.fillStyle = '#111820'
+        context.fillRect(0, 0, canvas.width, canvas.height)
+        context.drawImage(video, 0, 0, canvas.width, canvas.height)
+        return canvas.toDataURL('image/png')
+      },
+      async permissionState() {
+        try {
+          const status = await navigator.permissions.query({ name: 'camera' })
+          return status.state
+        } catch (error) {
+          return `query-failed:${error?.name || 'Error'}`
+        }
+      },
+      watchEnded() {
+        window.__probeEnded = 0
+        const stream = video.srcObject
+        const tracks = stream ? stream.getTracks() : []
+        for (const track of tracks) track.addEventListener('ended', () => { window.__probeEnded += 1 })
+        return tracks.length
+      },
+      endedCount() { return window.__probeEnded || 0 },
+    }
+    // 产品核销组件在 pagehide 时释放轨道；探针用同样生命周期，便于核对关闭标签页的停止事件。
+    window.addEventListener('pagehide', () => {
+      const stream = video.srcObject
+      if (!stream) return
+      for (const track of stream.getTracks()) track.stop()
+    })
+  </script>
+</body>
+</html>

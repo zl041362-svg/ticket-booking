@@ -1,0 +1,129 @@
+﻿# M5.5 backend real-HTTP verification harness (PS 5.1 compatible, ASCII only).
+# Place at <repo>/scripts/test/m55 together with Verify-M55Http.mjs.
+# Starts a throw-away MySQL 8.4 instance and one backend JAR on free loopback ports, runs Verify-M55Http.mjs,
+# then stops both. MySQL data, logs and evidence go to <RunRoot>/http-<timestamp>, never to the script directory.
+# Defaults: -RepoRoot = repo root derived from this script's location (three levels up);
+#           -RunRoot  = <RepoRoot>/草稿/M5.5/复跑.
+# Other machines: pass -MySqlBin (MySQL bin dir), -JavaHome (JDK 17), -VerifyScript to override defaults;
+#                 node.exe must be on PATH; -RepoRoot/-RunRoot are explicit when scripts live elsewhere.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$JarPath,
+    [string]$RepoRoot = '',
+    [string]$RunRoot = '',
+    [string]$MySqlBin = 'C:\Users\lz\AppData\Local\TicketBooking\mysql84\mysql-8.4.13-winx64\bin',
+    [string]$JavaHome = 'C:\AboutPATH\jdk-17',
+    [string]$VerifyScript = '',
+    [int]$MySqlPort = 0,
+    [int]$HttpPort = 0,
+    [switch]$BaselineOk
+)
+$ErrorActionPreference = 'Continue'
+$here = $PSScriptRoot
+$jar = (Resolve-Path -LiteralPath $JarPath).Path
+$java = (Resolve-Path (Join-Path $JavaHome 'bin\java.exe')).Path
+$node = (Get-Command node).Source
+if (-not $VerifyScript) { $VerifyScript = Join-Path $here 'Verify-M55Http.mjs' }
+$verify = (Resolve-Path -LiteralPath $VerifyScript).Path
+if (-not $MySqlBin -or -not (Test-Path (Join-Path $MySqlBin 'mysqld.exe'))) { throw "mysqld.exe not found under -MySqlBin: $MySqlBin" }
+if (-not $PSBoundParameters.ContainsKey('RepoRoot') -and -not $RunRoot) {
+    $derived = Join-Path $here '..\..\..'
+    if (Test-Path (Join-Path $derived 'server\pom.xml')) { $RepoRoot = (Resolve-Path $derived).Path }
+}
+if (-not $RunRoot) {
+    if (-not $RepoRoot) { throw 'Cannot derive the repository root. Pass -RepoRoot or -RunRoot.' }
+    $RunRoot = Join-Path (Resolve-Path -LiteralPath $RepoRoot).Path '草稿\M5.5\复跑'
+}
+$RunRoot = [IO.Path]::GetFullPath($RunRoot)
+if ($RunRoot -eq [IO.Path]::GetFullPath($here)) { throw 'RunRoot must not be the script directory' }
+
+function Get-FreePort([int]$start, [int]$end) {
+    for ($p = $start; $p -le $end; $p++) {
+        $l = @(Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue)
+        if ($l.Count -eq 0) { return $p }
+    }
+    throw "no free port in $start-$end"
+}
+if ($MySqlPort -eq 0) { $MySqlPort = Get-FreePort 33611 33630 } else {
+    if (@(Get-NetTCPConnection -State Listen -LocalPort $MySqlPort -ErrorAction SilentlyContinue).Count) { throw "port $MySqlPort is busy" }
+}
+if ($HttpPort -eq 0) { $HttpPort = Get-FreePort 18111 18130 } else {
+    if (@(Get-NetTCPConnection -State Listen -LocalPort $HttpPort -ErrorAction SilentlyContinue).Count) { throw "port $HttpPort is busy" }
+}
+
+$run = Join-Path $RunRoot ('http-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+$data = Join-Path $run 'data'
+$logs = Join-Path $run 'logs'
+$media = Join-Path $run 'media'
+New-Item -ItemType Directory -Force -Path $data, $logs, $media | Out-Null
+"RUN_DIR=$run"
+"mysql port=$MySqlPort http port=$HttpPort jar=$jar"
+
+Push-Location $data
+& "$MySqlBin\mysqld.exe" --no-defaults --initialize-insecure --datadir=. --console *> (Join-Path $logs 'mysql-init.log')
+$initExit = $LASTEXITCODE
+Pop-Location
+if ($initExit) { throw 'mysqld --initialize-insecure failed' }
+
+$db = Start-Process "$MySqlBin\mysqld.exe" -WorkingDirectory $data -WindowStyle Hidden -PassThru `
+    -ArgumentList "--no-defaults --standalone --console --datadir=. --pid-file=run.pid --port=$MySqlPort --bind-address=127.0.0.1 --mysqlx=OFF --skip-log-bin" `
+    -RedirectStandardError (Join-Path $logs 'mysqld.err') -RedirectStandardOutput (Join-Path $logs 'mysqld.out')
+$app = $null
+$exitCode = 1
+try {
+    $pidFile = Join-Path $data 'run.pid'
+    for ($i = 0; $i -lt 80 -and -not (Test-Path $pidFile) -and -not $db.HasExited; $i++) { Start-Sleep -Milliseconds 500 }
+    if ($db.HasExited) { throw 'mysqld exited during startup' }
+    $owner = [int](Get-Content $pidFile)
+    $own = @(Get-NetTCPConnection -State Listen -LocalPort $MySqlPort -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' })
+    if ($own.Count -ne 1) { throw "mysqld port ownership check failed (pid $owner)" }
+
+    $pw = [guid]::NewGuid().ToString('N')
+    $bootstrap = "CREATE USER 'm55it'@'127.0.0.1' IDENTIFIED BY '$pw'; CREATE DATABASE m55verify CHARACTER SET utf8mb4; GRANT ALL ON m55verify.* TO 'm55it'@'127.0.0.1'; FLUSH PRIVILEGES;"
+    $mysqlArgs = @('--no-defaults', '--protocol=TCP', '-h', '127.0.0.1', '-P', "$MySqlPort", '-u', 'root')
+    $bootstrap | & "$MySqlBin\mysql.exe" @mysqlArgs --default-character-set=utf8mb4 -N -B 2> (Join-Path $logs 'bootstrap.err')
+    if ($LASTEXITCODE) { throw 'database bootstrap failed' }
+
+    $env:TICKET_DB_URL = "jdbc:mysql://127.0.0.1:$MySqlPort/m55verify"
+    $env:TICKET_DB_USER = 'm55it'
+    $env:TICKET_DB_PASSWORD = $pw
+    $env:SPRING_PROFILES_ACTIVE = 'local'
+    $env:SERVER_ADDRESS = '127.0.0.1'
+    $env:SERVER_PORT = "$HttpPort"
+    $env:TICKET_MEDIA_ROOT = $media
+    $env:TICKET_ADMIN_USERNAME = 'm55admin'
+    $adminPw = 'Aa1!' + [guid]::NewGuid().ToString('N')
+    $env:TICKET_ADMIN_PASSWORD = $adminPw
+    $app = Start-Process $java -WorkingDirectory $run -WindowStyle Hidden -PassThru `
+        -ArgumentList "-Duser.timezone=Asia/Shanghai -jar `"$jar`"" `
+        -RedirectStandardOutput (Join-Path $logs 'app.out') -RedirectStandardError (Join-Path $logs 'app.err')
+
+    $up = $false
+    for ($i = 0; $i -lt 180 -and -not $app.HasExited; $i++) {
+        try {
+            $h = Invoke-RestMethod "http://127.0.0.1:$HttpPort/actuator/health" -TimeoutSec 2
+            if ($h.status -eq 'UP') { $up = $true; break }
+        } catch { Start-Sleep -Milliseconds 500 }
+    }
+    if (-not $up) { throw 'backend health check failed' }
+    $appOwn = @(Get-NetTCPConnection -State Listen -LocalPort $HttpPort -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq $app.Id -and $_.LocalAddress -eq '127.0.0.1' })
+    if ($appOwn.Count -ne 1) { throw 'backend port ownership check failed' }
+
+    $evidence = Join-Path $run 'evidence.json'
+    $nodeArgs = @($verify, "--base-url=http://127.0.0.1:$HttpPort", "--mysql=$MySqlBin\mysql.exe",
+        "--mysql-port=$MySqlPort", '--db=m55verify', '--user=m55it', "--password=$pw",
+        '--admin-user=m55admin', "--admin-password=$adminPw", "--evidence=$evidence")
+    if ($BaselineOk) { $nodeArgs += '--baseline-ok' }
+    & $node $nodeArgs 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath (Join-Path $logs 'verify.out')
+    $exitCode = $LASTEXITCODE
+} catch {
+    "HARNESS_ERROR: $_"
+    $_ | Out-String | Set-Content -LiteralPath (Join-Path $logs 'harness-error.txt') -Encoding UTF8
+    $exitCode = 1
+} finally {
+    & "$MySqlBin\mysqladmin.exe" --no-defaults --protocol=TCP -h 127.0.0.1 -P $MySqlPort -uroot shutdown 2>$null | Out-Null
+    if ($db -and -not $db.HasExited) { try { Wait-Process -Id $db.Id -Timeout 30 -ErrorAction Stop } catch { Stop-Process -Id $db.Id -Force -ErrorAction SilentlyContinue } }
+    if ($app -and -not $app.HasExited) { try { Wait-Process -Id $app.Id -Timeout 20 -ErrorAction Stop } catch { Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue } }
+    "EXIT_CODE=$exitCode"
+}
+exit $exitCode
