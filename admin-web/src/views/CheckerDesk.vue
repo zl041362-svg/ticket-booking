@@ -1,6 +1,7 @@
 <script setup>
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, shallowRef, watch } from 'vue'
 import AdminError from '../components/AdminError.vue'
+import TicketCamera from '../components/TicketCamera.vue'
 import { isRequestId, newRequestId } from '../utils/admin-validate.js'
 import { formatDateTime } from '../utils/admin-format.js'
 import {
@@ -30,7 +31,7 @@ const copying = ref(false)
 const copyNotice = ref('')
 const confirming = ref(false)
 const confirmError = ref(null)
-const pendingConfirm = ref(null)
+const pendingConfirm = shallowRef(null)
 
 const result = ref(null)
 const resultRecovered = ref(false)
@@ -42,8 +43,15 @@ const imageUrl = ref('')
 const decoding = ref(false)
 const decodeMessage = ref('')
 const decodeError = ref('')
+const camera = ref(null)
+const cameraActive = ref(false)
+const cameraTicket = ref(false)
+let disposed = false
+let entryVersion = 0
 
 const hasGrants = computed(() => checkerSession.authorizedAttractionCodes.length > 0)
+const entryLocked = computed(() => previewing.value || confirming.value || decoding.value || !!pendingConfirm.value)
+const cameraLocked = computed(() => !hasGrants.value || entryLocked.value || !!preview.value || !!result.value)
 const ticketStatusLabel = computed(() => (
   preview.value ? (ticketStatusLabels[preview.value.ticketStatus] ?? preview.value.ticketStatus) : ''
 ))
@@ -59,14 +67,21 @@ function handleApiError(error, phase) {
 }
 
 const stopExpiryListener = onCheckerSessionExpired(() => {
+  entryVersion++
+  camera.value?.stop()
+  cameraActive.value = false
+  cameraTicket.value = false
+  codeInput.value = ''
+  clearDecoded()
   preview.value = null
   previewError.value = null
   result.value = null
+  previewing.value = false
   decoding.value = false
 })
 
 async function signIn() {
-  if (loggingIn.value) return
+  if (loggingIn.value || confirming.value) return
   loginError.value = ''
   const name = username.value.trim()
   if (!name || !password.value) {
@@ -88,6 +103,7 @@ async function signIn() {
 
 async function signOut() {
   if (loggingIn.value || confirming.value) return
+  camera.value?.stop()
   loginError.value = ''
   try {
     await signOutChecker()
@@ -99,6 +115,11 @@ async function signOut() {
 }
 
 function resetWorkbench() {
+  entryVersion++
+  camera.value?.stop()
+  cameraTicket.value = false
+  previewing.value = false
+  decoding.value = false
   codeInput.value = ''
   preview.value = null
   previewError.value = null
@@ -110,8 +131,12 @@ function resetWorkbench() {
   clearDecoded()
 }
 
-async function previewTicket(raw = codeInput.value) {
-  if (!checkerSession.token || previewing.value || confirming.value) return
+async function previewTicket(raw = codeInput.value, fromCamera = false) {
+  if (!checkerSession.token || !hasGrants.value || entryLocked.value) return
+  if (cameraActive.value) camera.value?.stop()
+  cameraTicket.value = fromCamera
+  const token = checkerSession.token
+  const version = ++entryVersion
   const normalized = normalizeTicketCode(raw)
   codeInput.value = normalized
   previewError.value = null
@@ -119,18 +144,27 @@ async function previewTicket(raw = codeInput.value) {
   preview.value = null
   result.value = null
   resultRecovered.value = false
+  requestId.value = newRequestId('m23-rd')
   if (!isTicketCode(normalized)) {
     previewError.value = '票码格式无效：应以 ET- 开头，后接 32 位十六进制（0-9 / A-F）。'
     return
   }
   previewing.value = true
   try {
-    preview.value = await previewRedemption(normalized, checkerSession.token)
+    const value = await previewRedemption(normalized, token)
+    if (version === entryVersion && checkerSession.token === token && !disposed) preview.value = value
   } catch (error) {
-    if (!handleApiError(error, 'preview')) previewError.value = error
+    if (version === entryVersion && checkerSession.token === token && !disposed && !handleApiError(error, 'preview')) {
+      previewError.value = error
+    }
   } finally {
-    previewing.value = false
+    if (version === entryVersion) previewing.value = false
   }
+}
+
+function onCameraTicket(code) {
+  clearDecoded()
+  previewTicket(code, true)
 }
 
 async function copyRequestId() {
@@ -148,23 +182,29 @@ async function copyRequestId() {
 }
 
 async function confirmTicket() {
-  if (!checkerSession.token || !preview.value?.canConfirm || confirming.value) return
+  if (!checkerSession.token || !preview.value?.canConfirm || entryLocked.value) return
   if (!isRequestId(requestId.value)) {
     confirmError.value = '请求标识格式无效，请刷新页面后重试。'
     return
   }
-  const payload = { ticketCode: preview.value.ticketCode, requestId: requestId.value }
+  const payload = { ticketCode: preview.value.ticketCode, requestId: requestId.value, username: checkerSession.username }
+  const token = checkerSession.token
   pendingConfirm.value = payload
   confirmError.value = null
   confirming.value = true
   try {
-    const receipt = await confirmRedemption(payload.ticketCode, payload.requestId, checkerSession.token)
-    acceptReceipt(receipt, false)
+    const receipt = await confirmRedemption(payload.ticketCode, payload.requestId, token)
+    if (currentConfirmation(payload, token)) acceptReceipt(receipt, false)
   } catch (error) {
-    await handleConfirmError(error, payload)
+    if (currentConfirmation(payload, token)) await handleConfirmError(error, payload)
   } finally {
     confirming.value = false
   }
+}
+
+function currentConfirmation(payload, token) {
+  return !disposed && !!token && checkerSession.token === token &&
+    checkerSession.username === payload.username && pendingConfirm.value === payload
 }
 
 function acceptReceipt(receipt, recovered) {
@@ -190,22 +230,32 @@ async function handleConfirmError(error, payload) {
   if (error.status === 403 || error.status === 404 || error.status === 400) {
     pendingConfirm.value = null
     confirmError.value = error
+    preview.value = null
     return
   }
   // 超时、网络中断、5xx：先按原请求标识查回，查到即视为成功，不重复提交。
   confirmError.value = '核销结果待确认，正在按原请求标识查询…'
   const recovered = await recoverByRequest(payload.requestId)
-  if (!recovered) {
+  if (!recovered && pendingConfirm.value === payload && checkerSession.token) {
     confirmError.value = new Error('未查到该请求标识的核销凭证。可用原请求标识重试，不会重复核销。')
   }
 }
 
 async function recoverByRequest(id) {
+  const payload = pendingConfirm.value
+  const token = checkerSession.token
+  if (!payload || payload.requestId !== id || !currentConfirmation(payload, token)) return false
   try {
-    const receipt = await fetchRedemptionByRequest(id, checkerSession.token)
+    const receipt = await fetchRedemptionByRequest(id, token)
+    if (!currentConfirmation(payload, token)) return false
+    if (receipt.ticketCode !== payload.ticketCode) {
+      confirmError.value = '找回的凭证与本次票码不一致，请核对请求标识。'
+      return false
+    }
     acceptReceipt(receipt, true)
     return true
   } catch (error) {
+    if (!currentConfirmation(payload, token)) return false
     if (error.status === 401) {
       handleApiError(error, 'confirm')
       return true
@@ -217,16 +267,18 @@ async function recoverByRequest(id) {
 }
 
 async function retryWithOriginalRequest() {
-  if (!pendingConfirm.value || confirming.value) return
+  const payload = pendingConfirm.value
+  const token = checkerSession.token
+  if (!payload || confirming.value || !currentConfirmation(payload, token)) return
   confirming.value = true
   confirmError.value = null
   try {
     const receipt = await confirmRedemption(
-      pendingConfirm.value.ticketCode, pendingConfirm.value.requestId, checkerSession.token,
+      payload.ticketCode, payload.requestId, token,
     )
-    acceptReceipt(receipt, false)
+    if (currentConfirmation(payload, token)) acceptReceipt(receipt, false)
   } catch (error) {
-    await handleConfirmError(error, pendingConfirm.value)
+    if (currentConfirmation(payload, token)) await handleConfirmError(error, payload)
   } finally {
     confirming.value = false
   }
@@ -255,14 +307,15 @@ function clearDecoded() {
 }
 
 function openFilePicker() {
-  if (decoding.value) return
+  if (!checkerSession.token || !hasGrants.value || entryLocked.value || cameraActive.value) return
   fileInput.value?.click()
 }
 
 async function onFileSelected(event) {
   const file = event.target?.files?.[0]
   if (event.target) event.target.value = ''
-  if (!file) return
+  if (!file || !checkerSession.token || !hasGrants.value || entryLocked.value || cameraActive.value) return
+  const version = ++entryVersion
   clearDecoded()
   preview.value = null
   previewError.value = null
@@ -281,11 +334,14 @@ async function onFileSelected(event) {
   decoding.value = true
   try {
     const found = await decodeTicketImage(file)
-    applyDecoded(found)
+    if (version === entryVersion && checkerSession.token && !disposed) {
+      decoding.value = false
+      applyDecoded(found)
+    }
   } catch (error) {
-    decodeError.value = `图片解码失败：${error.message || '未知错误'}。请更换图片后重试。`
+    if (version === entryVersion) decodeError.value = `图片解码失败：${error.message || '未知错误'}。请更换图片后重试。`
   } finally {
-    decoding.value = false
+    if (version === entryVersion) decoding.value = false
   }
 }
 
@@ -306,7 +362,9 @@ function applyDecoded(found) {
   decodeError.value = '识别到 1 个二维码，但不是电子票码（应以 ET- 开头）。'
 }
 
-function resetForNext() {
+async function resetForNext() {
+  if (entryLocked.value) return
+  const scanNext = cameraTicket.value
   codeInput.value = ''
   preview.value = null
   previewError.value = null
@@ -316,20 +374,32 @@ function resetForNext() {
   pendingConfirm.value = null
   requestId.value = newRequestId('m23-rd')
   clearDecoded()
+  cameraTicket.value = false
+  if (scanNext) {
+    await nextTick()
+    if (checkerSession.token && hasGrants.value && !cameraLocked.value) camera.value?.start()
+  }
 }
 
 function cancelPreview() {
+  if (entryLocked.value) return
   preview.value = null
 }
 
-watch(() => checkerSession.token, (token) => {
+watch(() => checkerSession.token, async (token) => {
   if (!token) return
   if (pendingConfirm.value) {
-    recoverByRequest(pendingConfirm.value.requestId)
+    if (pendingConfirm.value.username !== checkerSession.username) {
+      resetWorkbench()
+      return
+    }
+    await queryOriginalRequest()
   }
 })
 
 onUnmounted(() => {
+  disposed = true
+  entryVersion++
   stopExpiryListener()
   if (imageUrl.value) URL.revokeObjectURL(imageUrl.value)
 })
@@ -340,7 +410,7 @@ onUnmounted(() => {
     <header class="page-header">
       <div>
         <h1 id="checker-title">核销台</h1>
-        <p>核销员独立登录。手输票码或在本机解码二维码图片，预览后确认核销。</p>
+        <p>核销员独立登录。可手输票码、导入二维码图片或摄像头扫码，预览后确认核销。</p>
       </div>
       <span class="zone">北京时间 <small>UTC+8</small></span>
     </header>
@@ -360,7 +430,7 @@ onUnmounted(() => {
           :disabled="loggingIn" required />
       </div>
       <p v-if="loginError" class="field-error" role="alert">{{ loginError }}</p>
-      <button type="submit" :disabled="loggingIn">{{ loggingIn ? '登录中…' : '进入核销台' }}</button>
+      <button type="submit" :disabled="loggingIn || confirming">{{ loggingIn ? '登录中…' : '进入核销台' }}</button>
     </form>
 
     <template v-else>
@@ -391,9 +461,9 @@ onUnmounted(() => {
               <label for="ticket-code">电子票码</label>
               <input id="ticket-code" v-model="codeInput" maxlength="64" spellcheck="false"
                 autocomplete="off" autocapitalize="characters" placeholder="ET-1A2B3C4D5E6F..."
-                :disabled="previewing || confirming" />
+                :disabled="entryLocked || cameraActive || !hasGrants" />
             </div>
-            <button type="submit" :disabled="previewing || confirming">
+            <button type="submit" :disabled="entryLocked || cameraActive || !hasGrants">
               {{ previewing ? '预览中…' : '预览票码' }}
             </button>
           </form>
@@ -409,7 +479,7 @@ onUnmounted(() => {
           <input ref="fileInput" class="visually-hidden" type="file"
             accept="image/png,image/jpeg,image/webp,image/gif" @change="onFileSelected" />
           <div class="image-actions">
-            <button type="button" class="secondary" :disabled="decoding" @click="openFilePicker">
+            <button type="button" class="secondary" :disabled="entryLocked || cameraActive || !hasGrants" @click="openFilePicker">
               {{ decoding ? '解码中…' : '选择二维码图片' }}
             </button>
             <span v-if="imageName" class="muted">{{ imageName }} · {{ Math.ceil(imageSize / 1024) }} KB</span>
@@ -419,6 +489,7 @@ onUnmounted(() => {
           <p v-if="decodeError" class="notice error" role="alert">{{ decodeError }}</p>
           <p v-else-if="decodeMessage" class="notice" role="status">{{ decodeMessage }}</p>
         </section>
+        <TicketCamera ref="camera" class="camera-panel" :disabled="cameraLocked" @active="cameraActive = $event" @detected="onCameraTicket" />
       </div>
 
       <AdminError v-if="previewError" title="预览失败" :error="previewError" />
@@ -437,6 +508,7 @@ onUnmounted(() => {
         <dl class="preview-grid">
           <div><dt>景点</dt><dd>{{ preview.attractionName }}（{{ preview.attractionCode }}）</dd></div>
           <div><dt>订单号</dt><dd><code>{{ preview.orderNo }}</code></dd></div>
+          <div v-if="preview.ordinal"><dt>本单票序</dt><dd>第 {{ preview.ordinal }} / {{ preview.ticketCount }} 张</dd></div>
           <div><dt>入园时段</dt><dd>{{ formatDateTime(preview.startsAt) }} 至 {{ formatDateTime(preview.endsAt) }}</dd></div>
           <div><dt>票状态</dt><dd>{{ ticketStatusLabel }}<span class="ticket-code">{{ preview.ticketCode }}</span></dd></div>
         </dl>
@@ -444,7 +516,8 @@ onUnmounted(() => {
         <div v-if="!preview.canConfirm" class="notice error" role="alert">
           <strong>当前不可核销</strong>
           <p>{{ preview.detail || '当前状态不允许核销。' }}<span v-if="preview.code" class="error-code">{{ preview.code }}</span></p>
-          <button class="secondary" type="button" :disabled="previewing" @click="previewTicket(preview.ticketCode)">重新预览</button>
+          <button class="secondary" type="button" :disabled="entryLocked" @click="previewTicket(preview.ticketCode, cameraTicket)">重新预览</button>
+          <button class="secondary" type="button" :disabled="entryLocked" @click="resetForNext">{{ cameraTicket ? '扫描下一张' : '继续核销下一张' }}</button>
         </div>
 
         <div v-else class="confirm-box">
@@ -456,10 +529,10 @@ onUnmounted(() => {
             </button>
           </p>
           <div class="form-actions">
-            <button type="button" :disabled="confirming" @click="confirmTicket">
+            <button type="button" :disabled="entryLocked" @click="confirmTicket">
               {{ confirming ? '确认中…' : '确认核销' }}
             </button>
-            <button class="secondary" type="button" :disabled="confirming" @click="cancelPreview">取消</button>
+            <button class="secondary" type="button" :disabled="entryLocked" @click="cancelPreview">取消</button>
           </div>
         </div>
       </section>
@@ -494,8 +567,8 @@ onUnmounted(() => {
           <div><dt>请求标识</dt><dd><code>{{ result.requestId }}</code></dd></div>
         </dl>
         <div class="form-actions">
-          <button type="button" @click="resetForNext">继续核销下一张</button>
-          <button class="secondary" type="button" @click="previewTicket(result.ticketCode)">查看本票当前状态</button>
+          <button type="button" @click="resetForNext">{{ cameraTicket ? '扫描下一张' : '继续核销下一张' }}</button>
+          <button class="secondary" type="button" @click="previewTicket(result.ticketCode, cameraTicket)">查看本票当前状态</button>
         </div>
       </section>
     </template>
@@ -519,6 +592,7 @@ onUnmounted(() => {
 .grant-empty { margin-left: 12px; color: #8a5a4b; }
 .entry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .entry-grid .panel { margin: 0; }
+.camera-panel { grid-column: 1 / -1; }
 .search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
 .search .field { flex: 1 1 240px; }
 .search button { margin: 0; }

@@ -2,20 +2,25 @@
 import { computed, ref } from 'vue'
 import { encodeQr } from '../../shared/qr.mjs'
 import { ticketStatusText } from '../../shared/contracts.mjs'
-import { now, when, copy } from './client.js'
-const props=defineProps({tickets:Array, usable:Boolean, validUntil:Number, frozen:Boolean, ordinal:Number})
+import { parseInstant } from '../../shared/time.mjs'
+import { now, serverNow, viewer, when, copy } from './client.js'
+const props=defineProps({tickets:Array, usable:Boolean, validUntil:Number, localUntil:Number, frozen:Boolean, ordinal:Number})
 const emit=defineEmits(['refresh','select'])
 const remembered=props.tickets.findIndex(t=>t.ordinal===props.ordinal)
 const active=ref(remembered>=0?remembered:Math.max(0,props.tickets.findIndex(t=>t.status==='UNUSED' && t.canDisplayCode)))
+const changing=ref(false)
 const ticket=computed(()=>props.tickets[active.value])
-const allowed=t=>props.usable && t.status==='UNUSED' && t.canDisplayCode===true &&
-  now.value<Math.min(props.validUntil,Date.parse(t.endsAt),Date.parse(t.nextBoundaryAt)||Infinity)
+const allowed=t=>!!t && props.usable && !changing.value && !!viewer.value && !document.hidden &&
+  Date.now()<props.localUntil &&
+  t.status==='UNUSED' && t.canDisplayCode===true && /^ET-[0-9A-F]{32}$/.test(t.ticketCode) &&
+  Math.max(now.value,serverNow())<Math.min(props.validUntil,parseInstant(t.endsAt),
+    parseInstant(t.nextBoundaryAt)||Infinity,parseInstant(viewer.value.expiresAt))
 const reason=computed(()=>{
   const t=ticket.value
   if(t.status!=='UNUSED')return ticketStatusText(t.status)
   if(props.frozen)return '退票冻结'
   if(t.redeemReason==='TEMPORARY_CLOSURE')return '临时闭园'
-  if(now.value>=Date.parse(t.endsAt))return '已过期'
+  if(now.value>=parseInstant(t.endsAt))return '已过期'
   if(!allowed(t))return '请刷新核对入园状态'
   return t.canRedeem?'可入园':'未到入园时段'
 })
@@ -28,9 +33,9 @@ const qr=computed(()=>{
 })
 const tip=ref('')
 function select(index){
-  active.value=index
-  emit('select',ticket.value.ordinal)
   tip.value=''
+  changing.value=true
+  emit('select',props.tickets[index].ordinal)
 }
 function next(){
   const n=props.tickets.length

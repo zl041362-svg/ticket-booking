@@ -45,7 +45,8 @@ class TicketRedemptionService {
         return new Preview(ticket.ticketCode(), ticket.orderNo(), ticket.attractionCode(), ticket.attractionName(),
                 ticket.startsAt(), ticket.endsAt(), ticket.ticketStatus(), denial == null,
                 denial == null ? null : denial.code(), denial == null ? null : denial.detail(),
-                denial == null, denial == null ? null : denial.code(), boundary(w, ticket.startsAt(), ticket.endsAt()));
+                denial == null, denial == null ? null : denial.code(), boundary(w, ticket.startsAt(), ticket.endsAt()),
+                ticket.ordinal(), ticket.ticketCount());
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -138,8 +139,8 @@ class TicketRedemptionService {
 
     private Ticket findTicket(String code) {
         return jdbc.sql("""
-                SELECT t.id AS ticket_id, t.ticket_code, t.status AS ticket_status,
-                       o.id AS order_id, o.order_no, o.status AS order_status, o.starts_at, o.ends_at,
+                SELECT t.id AS ticket_id, t.ticket_code, t.status AS ticket_status, t.ordinal,
+                       o.id AS order_id, o.order_no, o.status AS order_status, o.starts_at, o.ends_at, o.quantity,
                        a.id AS attraction_id, a.code AS attraction_code, o.attraction_name
                 FROM electronic_tickets t
                 JOIN ticket_orders o ON o.id = t.order_id
@@ -152,7 +153,7 @@ class TicketRedemptionService {
                         rs.getString("order_status"), rs.getLong("attraction_id"), rs.getString("attraction_code"),
                         rs.getString("attraction_name"), rs.getObject("starts_at", LocalDateTime.class)
                                 .atZone(TICKETING_ZONE).toOffsetDateTime(), rs.getObject("ends_at", LocalDateTime.class)
-                                .atZone(TICKETING_ZONE).toOffsetDateTime()))
+                                .atZone(TICKETING_ZONE).toOffsetDateTime(), rs.getInt("ordinal"), rs.getInt("quantity")))
                 .optional().orElseThrow(() -> TicketingException.notFound("未找到电子票"));
     }
 
@@ -199,12 +200,12 @@ class TicketRedemptionService {
     private record StoredReceipt(long attractionId, Receipt receipt) { }
     private record Ticket(long ticketId, String ticketCode, String ticketStatus, long orderId, String orderNo,
                           String orderStatus, long attractionId, String attractionCode, String attractionName,
-                          OffsetDateTime startsAt, OffsetDateTime endsAt) { }
+                          OffsetDateTime startsAt, OffsetDateTime endsAt, int ordinal, int ticketCount) { }
 
     record Preview(String ticketCode, String orderNo, String attractionCode, String attractionName,
                    OffsetDateTime startsAt, OffsetDateTime endsAt, String ticketStatus,
                    boolean canConfirm, String code, String detail, boolean canRedeem,
-                   String redeemReason, OffsetDateTime nextBoundaryAt) { }
+                   String redeemReason, OffsetDateTime nextBoundaryAt, int ordinal, int ticketCount) { }
     record Receipt(String redemptionNo, String requestId, String ticketCode, String orderNo, String attractionCode,
                    String checkerUsername, OffsetDateTime redeemedAt, int usedCount, int ticketCount, boolean replayed) { }
 }

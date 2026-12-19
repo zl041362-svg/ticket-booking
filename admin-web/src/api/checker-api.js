@@ -93,6 +93,8 @@ function isValidPreview(data, ticketCode) {
     && typeof data.canConfirm === 'boolean'
     && isOptionalText(data.code)
     && isOptionalText(data.detail)
+    && ((data.ordinal == null && data.ticketCount == null)
+      || (isCount(data.ordinal) && data.ordinal >= 1 && isCount(data.ticketCount) && data.ticketCount >= data.ordinal))
     && (data.canConfirm ? data.code === null || data.code === undefined : isText(data.code))
 }
 

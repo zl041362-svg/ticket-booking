@@ -26,7 +26,8 @@ export const viewer = shallowRef(stored(sessionKey))
 export const message = ref('')
 let offset = 0
 export const now = ref(Date.now())
-setInterval(() => { now.value = Date.now() + offset }, 500)
+export const serverNow = () => Date.now() + offset
+setInterval(() => { now.value = serverNow() }, 250)
 export function sessionChanged(data) {
   save(sessionKey, data)
   viewer.value = data

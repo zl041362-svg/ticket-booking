@@ -51,7 +51,12 @@ function logout() {
   go('/',true)
   return request
 }
-watch(viewer, user => { if (!user) { mask(); queueMicrotask(activate) } }, {flush:'sync'})
+watch(viewer, (user, previous) => {
+  if (!user || (previous && previous.token !== user.token)) {
+    mask()
+    queueMicrotask(activate)
+  }
+}, {flush:'sync'})
 watch(now, t => { if (viewer.value && Date.parse(viewer.value.expiresAt) <= t) endSession('登录已过期，请重新登录') })
 history.scrollRestoration = 'manual'
 window.addEventListener('hashchange',activate)

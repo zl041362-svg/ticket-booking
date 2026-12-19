@@ -15,6 +15,19 @@
     />
 
     <template v-else>
+      <view class="card">
+        <view class="row">
+          <text class="section-title">本单电子票</text>
+          <text class="pill ok">已核销 {{ usedCount }}/{{ ticketCount }}</text>
+        </view>
+        <view class="ticket-tabs">
+          <button v-for="item in ticketChoices" :key="item.ordinal" class="btn ticket-tab"
+            :class="item.ordinal === ordinal ? 'primary' : ''" @tap="switchTicket(item.ordinal)">
+            第 {{ item.ordinal }} 张 · {{ ticketLabel(item.status) }}
+          </button>
+        </view>
+        <button v-if="nextOrdinal" class="btn primary block mt" @tap="switchTicket(nextOrdinal)">下一张未用票 · 第 {{ nextOrdinal }} 张</button>
+      </view>
       <view v-if="blocked" class="card blocked-card">
         <view class="row">
           <text class="section-title">{{ blockedTitle }}</text>
@@ -60,7 +73,6 @@
           </view>
           <text class="ticket-code mono" selectable>{{ ticketCode }}</text>
           <button class="btn block mt" @tap="copyCode">复制票码</button>
-          <button v-if="nextOrdinal" class="btn primary block mt" @tap="switchTicket">下一张未用票 · 第 {{ nextOrdinal }} 张</button>
           <view class="divider"></view>
           <view class="kv">
             <text class="kv-key">景点</text>
@@ -92,6 +104,7 @@ import { encodeQr } from '../../utils/qr.js'
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
 import { orderUseState, ticketStatusText, validIssuance } from '../../services/contracts.js'
 import { beijingDateTime, validOrder } from '../../services/booking.js'
+import { parseInstant } from '../../../../shared/time.mjs'
 import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 
@@ -105,6 +118,9 @@ export default {
       startsAt: '',
       endsAt: '',
       ordinal: 1, nextOrdinal: 0,
+      ticketChoices: [],
+      ticketCount: 0,
+      usedCount: 0,
       status: 'UNUSED',
       matrix: null,
       error: '',
@@ -116,6 +132,9 @@ export default {
       blockedShort: '',
       blockedMessage: '',
       loadedOnce: false,
+      visible: true,
+      validUntil: 0,
+      verifiedToken: '',
     }
   },
   computed: {
@@ -129,35 +148,52 @@ export default {
     this.orderNo = typeof params.orderNo === 'string' ? params.orderNo : ''
   },
   onHide() {
+    this.visible = false
     this.invalidate()
   },
-  onUnload() { this.invalidate() },
+  onUnload() {
+    this.visible = false
+    this.invalidate()
+  },
   onReady() {
     this.verifyWithServer()
   },
   onShow() {
+    this.visible = true
     // 契约 §2.5：回到前台必须按服务端真实状态重查，不能沿用内存里的二维码。
     if (this.loadedOnce) this.verifyWithServer()
   },
   methods: {
     dateTime: beijingDateTime,
-    switchTicket() {
-      if (!this.nextOrdinal || this.verifying) return
-      this.ordinal = this.nextOrdinal
+    ticketLabel: ticketStatusText,
+    switchTicket(ordinal = this.nextOrdinal) {
+      if (!ordinal || this.verifying || !this.ticketChoices.some(t => t.ordinal === ordinal)) return
+      this.ordinal = ordinal
       this.verifyWithServer()
     },
     invalidate() {
       clearTimeout(this.refreshTimer)
+      clearTimeout(this.renderTimer)
+      clearInterval(this.sessionTimer)
       this.ticketCode = ''
+      this.validUntil = 0
+      this.verifiedToken = ''
       this.nextOrdinal = 0
+      this.ticketChoices = []
+      this.ticketCount = 0
+      this.usedCount = 0
       this.sequence = (this.sequence || 0) + 1
       this.matrix = null
       this.verifying = true
       this.loadedOnce = true
     },
     async verifyWithServer() {
+      if (!this.visible) return
       this.invalidate()
       const seq = this.sequence
+      const startedAt = Date.now()
+      let refreshAt = startedAt + 30000
+      let refresh = true
       this.verifying = true
       this.error = ''
       this.matrix = null
@@ -166,10 +202,12 @@ export default {
         const viewer = loadSession()
         if (!viewer) {
           this.error = '请返回订单页登录后再查看电子票。'
+          refresh = false
           return
         }
         if (!Number.isInteger(this.ordinal) || this.ordinal < 1 || !this.orderNo) {
           this.error = '请从电子票列表打开单张票。'
+          refresh = false
           return
         }
         // 出票与订单并行读取：订单只用于冻结/退款判定，读不到就失败关闭。
@@ -183,6 +221,7 @@ export default {
         }
         if (res.statusCode === 401 || (orderRes && orderRes.statusCode === 401)) {
           this.error = '登录已失效，请返回订单页重新登录。'
+          refresh = false
           return
         }
         if (res.statusCode !== 200 || !validIssuance(res.data, this.orderNo)) {
@@ -199,38 +238,72 @@ export default {
         this.endsAt = ticket.endsAt
         this.ordinal = ticket.ordinal
         this.status = ticket.status
-        const others = res.data.tickets.filter(t => t.ordinal !== this.ordinal &&
-          t.status === 'UNUSED' && t.canDisplayCode === true)
-        this.nextOrdinal = (others.find(t => t.ordinal > this.ordinal) || others[0])?.ordinal || 0
         const order = orderRes && orderRes.statusCode === 200 && validOrder(orderRes.data) &&
           orderRes.data.orderNo.toUpperCase() === this.orderNo.toUpperCase() ? orderRes.data : null
+        if (!order || res.data.tickets.length !== order.quantity ||
+          res.data.payment.amountFen !== order.totalPriceFen ||
+          new Set(res.data.tickets.map(t => t.ordinal)).size !== res.data.tickets.length) {
+          this.error = '订单状态尚未核对一致，请重新核对。'
+          return
+        }
         this.useState = orderUseState(order)
+        this.ticketChoices = res.data.tickets.map(t => ({ ordinal: t.ordinal, status: t.status }))
+          .sort((a, b) => a.ordinal - b.ordinal)
+        this.ticketCount = this.ticketChoices.length
+        this.usedCount = this.ticketChoices.filter(t => t.status === 'USED').length
+        const receivedAt = Date.now()
+        const stamps = [res.serverTime, orderRes?.serverTime].filter(Number.isFinite)
+        // Date 响应头精度为秒，保守计入本次请求耗时，避免慢响应把旧票码重新显示。
+        const serverTime = stamps.length ? Math.max(...stamps) + 1000 + (receivedAt - startedAt) : receivedAt
+        const boundary = parseInstant(ticket.nextBoundaryAt)
+        const end = parseInstant(ticket.endsAt)
+        const starts = parseInstant(ticket.startsAt)
+        const earlier = [boundary, end, starts, parseInstant(order.nextBoundaryAt)]
+          .filter(t => Number.isFinite(t) && t > serverTime)
+        refreshAt = Math.min(refreshAt, ...earlier.map(t => receivedAt + t - serverTime))
+        // 若服务端返回的下一边界在响应途中已到，立即重新核对。
+        if (Number.isFinite(boundary) && boundary <= serverTime) refreshAt = receivedAt + 1000
+        this.validUntil = Math.min(refreshAt, receivedAt + end - serverTime,
+          Number.isFinite(boundary) ? receivedAt + boundary - serverTime : Infinity,
+          parseInstant(viewer.expiresAt) - 15000 || Infinity)
+        this.verifiedToken = viewer.token
+        const others = res.data.tickets.filter(t => order.status === 'PAID' && this.useState === 'USABLE' &&
+          t.ordinal !== this.ordinal && t.status === 'UNUSED' && t.canDisplayCode === true && parseInstant(t.endsAt) > serverTime)
+          .sort((a, b) => a.ordinal - b.ordinal)
+        this.nextOrdinal = (others.find(t => t.ordinal > this.ordinal) || others[0])?.ordinal || 0
         // 只有 USABLE 且该票未使用才展示可核验票码；已核销、冻结、已退款、状态未知一律失败关闭。
-        if (this.useState !== 'USABLE' || ticket.status === 'USED' || ticket.status === 'VOID') {
+        if (order.status !== 'PAID' || this.useState !== 'USABLE' || ticket.status !== 'UNUSED') {
           this.applyBlocked(this.useState, ticket.status)
           return
         }
-        const end = Date.parse(ticket.endsAt)
-        if (ticket.canDisplayCode === false || !(end > Date.now())) {
+        if (ticket.canDisplayCode !== true || !/^ET-[0-9A-F]{32}$/.test(ticket.ticketCode) ||
+          !(this.validUntil > receivedAt)) {
           this.blocked = true
           this.blockedTitle = '暂不可出示'
           this.blockedShort = ticket.redeemReason === 'TEMPORARY_CLOSURE' ? '临时闭园' : '已失效'
           this.blockedMessage = ticket.closureEndsAt ? '预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重新核对。' : '场次已结束或当前不可入园。'
           return
         }
-        this.validUntil = Math.min(Date.now() + 30000, end, Date.parse(ticket.nextBoundaryAt) || end)
-        this.refreshTimer = setTimeout(() => this.verifyWithServer(), Math.max(500, this.validUntil - Date.now()))
         this.ticketCode = ticket.ticketCode
         this.matrix = encodeQr(ticket.ticketCode, { ecLevel: 'M' })
         this.verifyNote = ticket.closureStartsAt ? '临时闭园时段 ' + this.dateTime(ticket.closureStartsAt) + ' 至 ' + this.dateTime(ticket.closureEndsAt) :
           (ticket.canRedeem === false ? '尚未开场，请在入园时段使用。' : '票码已与服务端出票记录核对一致。')
       } catch (err) {
-        this.error = '暂时无法核对电子票，请检查网络后重试。'
+        if (seq === this.sequence) this.error = '暂时无法核对电子票，请检查网络后重试。'
       } finally {
         if (seq !== this.sequence) return
         this.verifying = false
         this.loadedOnce = true
         if (this.matrix) this.$nextTick(() => this.renderQr(0))
+        if (this.visible && refresh) {
+          const deadline = this.matrix ? this.validUntil : refreshAt
+          this.refreshTimer = setTimeout(() => this.verifyWithServer(), Math.max(0, deadline - Date.now()))
+          this.sessionTimer = setInterval(() => {
+            if (this.verifiedToken && loadSession()?.token !== this.verifiedToken) {
+              this.verifyWithServer()
+            }
+          }, 500)
+        }
       }
     },
     applyBlocked(state, ticketStatus) {
@@ -283,10 +356,14 @@ export default {
       })
     },
     async renderQr(attempt) {
-      if (!this.matrix || this.blocked) return
+      if (!this.canPresent()) return
+      const seq = this.sequence
       const info = await this.measureCanvas()
+      if (seq !== this.sequence || !this.canPresent()) return
       if ((!info || !info.width) && attempt < 3) {
-        setTimeout(() => this.renderQr(attempt + 1), 150)
+        this.renderTimer = setTimeout(() => {
+          if (seq === this.sequence) this.renderQr(attempt + 1)
+        }, 150)
         return
       }
       const width = info && info.width ? info.width : uni.upx2px(600)
@@ -327,8 +404,15 @@ export default {
       }
     },
     copyCode() {
-      if (!this.matrix || this.verifying || this.blocked || Date.now() >= this.validUntil) return
+      if (!this.canPresent()) {
+        if (this.visible && !this.verifying) this.verifyWithServer()
+        return
+      }
       uni.setClipboardData({ data: this.ticketCode })
+    },
+    canPresent() {
+      return this.visible && this.matrix && !this.verifying && !this.blocked &&
+        this.verifiedToken && this.verifiedToken === loadSession()?.token && Date.now() < this.validUntil
     },
   },
 }
@@ -338,6 +422,8 @@ export default {
 .qr-card {
   text-align: center;
 }
+.ticket-tabs { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 16rpx; }
+.ticket-tab { margin: 0; flex: 1 1 180rpx; font-size: 25rpx; }
 
 .qr-holder {
   display: flex;

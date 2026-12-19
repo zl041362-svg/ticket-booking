@@ -1,8 +1,9 @@
 <script setup>
 import { ref,computed,onScopeDispose,watch } from 'vue'
-import { useApi,now,when,time,money,copy,accountKey,save,stored,notify,requestId,go,states } from '../client.js'
+import { useApi,now,serverNow,when,time,money,copy,accountKey,save,stored,notify,requestId,go,states } from '../client.js'
 import { validOrder } from '../../../shared/booking.mjs'
 import { validIssuance,validRefundProgress,refundStatusText } from '../../../shared/contracts.mjs'
+import { parseInstant } from '../../../shared/time.mjs'
 import TicketPass from '../TicketPass.vue'
 const props=defineProps({route:Object})
 const no=props.route.id
@@ -10,6 +11,7 @@ const base='/orders/'+no
 const key=accountKey(no)
 const api=useApi()
 const order=ref(null), issue=ref(null), refund=ref(null), until=ref(0)
+const localUntil=ref(0)
 const busy=ref(false), loading=ref(false), error=ref(''), tip=ref(''), reason=ref('')
 const pending=ref(stored(key))
 const unpaid=computed(()=>order.value?.status==='PENDING_PAYMENT')
@@ -26,6 +28,8 @@ onScopeDispose(()=>++serial)
 function clearAttempt(){pending.value=null;save(key,null)}
 async function load(){
   const run=++serial
+  const startedAt=now.value
+  const startedLocal=Date.now()
   order.value=null
   issue.value=null
   refund.value=null
@@ -46,8 +50,11 @@ async function load(){
       refund.value=progress
     }
     order.value=data
-    const boundaries=[data.nextBoundaryAt,...(issue.value?.tickets||[]).map(t=>t.nextBoundaryAt)]
-    until.value=Math.min(now.value+30000,...boundaries.map(v=>Date.parse(v)).filter(t=>t>now.value))
+    const boundaries=[data.nextBoundaryAt,...(issue.value?.tickets||[]).flatMap(t=>[t.nextBoundaryAt,t.startsAt,t.endsAt])]
+    until.value=Math.min(startedAt+30000,...boundaries.map(parseInstant).filter(t=>t>startedAt))
+    const receivedLocal=Date.now()
+    const upperServerTime=serverNow()+1000+(receivedLocal-startedLocal)
+    localUntil.value=Math.min(startedLocal+30000,receivedLocal+until.value-upperServerTime)
     if (pending.value?.path==='refund-applications'){
       const id=pending.value.body.requestId
       try{
@@ -59,9 +66,15 @@ async function load(){
   }catch(e){if(run===serial)error.value=e.message}
   finally{if(run===serial)loading.value=false}
 }
+function selectTicket(value) {
+  if (busy.value || loading.value || !issue.value?.tickets.some(t=>t.ordinal===value)) return
+  ordinal.value=value
+  load()
+}
 watch(now,t=>{
   if(!order.value || busy.value || loading.value)return
-  if((unpaid.value && !left.value && t>=retryAt) || (t>=until.value && (unpaid.value || props.route.name==='ticket')))load()
+  if((unpaid.value && !left.value && t>=retryAt) || (t>=until.value && unpaid.value) ||
+    (props.route.name==='ticket' && (t>=until.value || Date.now()>=localUntil.value)))load()
 })
 async function act(path,fields={}){
   if(busy.value || loading.value || (pending.value && pending.value.path!==path))return
@@ -147,8 +160,8 @@ load()
       <button :disabled="busy || !!pending || !left" @click="act('cancel')">取消订单</button>
     </aside>
     <TicketPass v-else-if="issue && route.name==='ticket'" :tickets="issue.tickets" :usable="paid && !busy && !pending"
-      :ordinal="ordinal" @select="ordinal=$event"
-      :valid-until="until" :frozen="order.useState==='REFUND_FROZEN'" @refresh="load"/>
+      :ordinal="ordinal" @select="selectTicket"
+      :valid-until="until" :local-until="localUntil" :frozen="order.useState==='REFUND_FROZEN'" @refresh="load"/>
     <aside v-else class="card stack"><h2>继续行程</h2><a href="#/orders">返回我的订单</a><a href="#/">重新选票</a></aside>
   </div>
 </template>

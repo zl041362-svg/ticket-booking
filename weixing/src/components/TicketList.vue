@@ -94,7 +94,7 @@ export default {
     },
     // 逐票门禁：订单可用且该票仍未使用，才给二维码入口。
     canShowQr(ticket) {
-      return this.usable && ticket.status === 'UNUSED' && ticket.canDisplayCode !== false &&
+      return this.usable && ticket.status === 'UNUSED' && ticket.canDisplayCode === true &&
         Date.parse(ticket.endsAt) > Date.now()
     },
     linkText(ticket) {
