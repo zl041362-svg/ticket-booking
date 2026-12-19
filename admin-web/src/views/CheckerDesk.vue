@@ -6,6 +6,7 @@ import { isRequestId, newRequestId } from '../utils/admin-validate.js'
 import { formatDateTime } from '../utils/admin-format.js'
 import {
   checkerSession, expireCheckerSession, onCheckerSessionExpired, signInChecker, signOutChecker,
+  rememberRedemption, pendingRedemptionFor, forgetRedemption, cancelCheckerSignIn,
 } from '../services/checker-session.js'
 import {
   confirmRedemption, fetchRedemptionByRequest, previewRedemption,
@@ -152,7 +153,11 @@ async function previewTicket(raw = codeInput.value, fromCamera = false) {
   previewing.value = true
   try {
     const value = await previewRedemption(normalized, token)
-    if (version === entryVersion && checkerSession.token === token && !disposed) preview.value = value
+    if (version === entryVersion && checkerSession.token === token && !disposed) {
+      if (fromCamera && (!value.ordinal || !value.ticketCount)) {
+        previewError.value = '核销预览缺少本单票序，请刷新或检查后端版本后重新扫码。'
+      } else preview.value = value
+    }
   } catch (error) {
     if (version === entryVersion && checkerSession.token === token && !disposed && !handleApiError(error, 'preview')) {
       previewError.value = error
@@ -190,6 +195,8 @@ async function confirmTicket() {
   const payload = { ticketCode: preview.value.ticketCode, requestId: requestId.value, username: checkerSession.username }
   const token = checkerSession.token
   pendingConfirm.value = payload
+  payload.fromCamera = cameraTicket.value
+  rememberRedemption(payload)
   confirmError.value = null
   confirming.value = true
   try {
@@ -210,6 +217,7 @@ function currentConfirmation(payload, token) {
 function acceptReceipt(receipt, recovered) {
   result.value = receipt
   resultRecovered.value = recovered
+  forgetRedemption(pendingConfirm.value)
   pendingConfirm.value = null
   confirmError.value = null
   preview.value = null
@@ -222,12 +230,14 @@ async function handleConfirmError(error, payload) {
     return
   }
   if (error.status === 409) {
+    forgetRedemption(payload)
     pendingConfirm.value = null
     confirmError.value = error
     preview.value = null
     return
   }
   if (error.status === 403 || error.status === 404 || error.status === 400) {
+    forgetRedemption(payload)
     pendingConfirm.value = null
     confirmError.value = error
     preview.value = null
@@ -388,18 +398,19 @@ function cancelPreview() {
 
 watch(() => checkerSession.token, async (token) => {
   if (!token) return
+  resetWorkbench()
+  pendingConfirm.value = pendingRedemptionFor(checkerSession.username)
   if (pendingConfirm.value) {
-    if (pendingConfirm.value.username !== checkerSession.username) {
-      resetWorkbench()
-      return
-    }
+    cameraTicket.value = pendingConfirm.value.fromCamera
+    requestId.value = pendingConfirm.value.requestId
     await queryOriginalRequest()
   }
-})
+}, { immediate: true })
 
 onUnmounted(() => {
   disposed = true
   entryVersion++
+  if (loggingIn.value) cancelCheckerSignIn()
   stopExpiryListener()
   if (imageUrl.value) URL.revokeObjectURL(imageUrl.value)
 })

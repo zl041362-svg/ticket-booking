@@ -63,6 +63,7 @@ async function start() {
     })
     if (run !== generation || document.hidden || !video.value) {
       release(media)
+      if (run === generation) stop()
       return
     }
     stream = media
@@ -79,6 +80,10 @@ async function start() {
     video.value.srcObject = media
     await video.value.play()
     if (run !== generation) return
+    if (document.hidden || props.disabled) {
+      stop()
+      return
+    }
     message.value = '请将一张电子票二维码对准摄像头'
     scan(run)
   } catch (error) {
@@ -88,6 +93,10 @@ async function start() {
 
 async function scan(run) {
   if (run !== generation || !active.value) return
+  if (document.hidden || props.disabled) {
+    stop()
+    return
+  }
   const element = video.value
   if (!decoding && element?.videoWidth && element.videoHeight && element.readyState >= 2) {
     decoding = true
@@ -100,6 +109,10 @@ async function scan(run) {
       context.drawImage(element, 0, 0, canvas.width, canvas.height)
       const found = await decodeTicketImage(context.getImageData(0, 0, canvas.width, canvas.height))
       if (run !== generation) return
+      if (document.hidden || props.disabled) {
+        stop()
+        return
+      }
       if (found.total === 1 && found.tickets.length === 1) {
         stop('已识别一张电子票，请核对预览后确认。')
         emit('detected', found.tickets[0])

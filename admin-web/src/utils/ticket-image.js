@@ -38,7 +38,7 @@ export async function decodeTicketImage(file) {
   for (const result of results) {
     if (!result?.isValid || typeof result.text !== 'string') continue
     const text = result.text.trim()
-    if (text) texts.push(text)
+    texts.push(text)
   }
   const normalized = texts.map(normalizeTicketCode)
   const tickets = normalized.filter(isTicketCode)

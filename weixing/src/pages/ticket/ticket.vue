@@ -104,7 +104,7 @@ import { encodeQr } from '../../utils/qr.js'
 import { fetchIssuance, fetchOrder } from '../../api/booking.js'
 import { orderUseState, ticketStatusText, validIssuance } from '../../services/contracts.js'
 import { beijingDateTime, validOrder } from '../../services/booking.js'
-import { parseInstant } from '../../../../shared/time.mjs'
+import { parseInstant } from '../../utils/time.js'
 import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 
@@ -133,6 +133,7 @@ export default {
       blockedMessage: '',
       loadedOnce: false,
       visible: true,
+      networkAvailable: true,
       validUntil: 0,
       verifiedToken: '',
     }
@@ -149,10 +150,12 @@ export default {
   },
   onHide() {
     this.visible = false
+    this.stopNetworkWatch()
     this.invalidate()
   },
   onUnload() {
     this.visible = false
+    this.stopNetworkWatch()
     this.invalidate()
   },
   onReady() {
@@ -160,12 +163,33 @@ export default {
   },
   onShow() {
     this.visible = true
+    this.networkAvailable = true
+    this.startNetworkWatch()
     // 契约 §2.5：回到前台必须按服务端真实状态重查，不能沿用内存里的二维码。
     if (this.loadedOnce) this.verifyWithServer()
   },
   methods: {
     dateTime: beijingDateTime,
     ticketLabel: ticketStatusText,
+    startNetworkWatch() {
+      if (this.networkListener || typeof uni.onNetworkStatusChange !== 'function') return
+      this.networkListener = ({ isConnected }) => {
+        if (!this.visible) return
+        this.networkAvailable = isConnected !== false
+        if (!this.networkAvailable) {
+          this.invalidate()
+          this.error = '网络已断开，恢复连接后重新核对电子票。'
+          this.verifying = false
+        } else this.verifyWithServer()
+      }
+      uni.onNetworkStatusChange(this.networkListener)
+    },
+    stopNetworkWatch() {
+      if (this.networkListener && typeof uni.offNetworkStatusChange === 'function') {
+        uni.offNetworkStatusChange(this.networkListener)
+        this.networkListener = null
+      }
+    },
     switchTicket(ordinal = this.nextOrdinal) {
       if (!ordinal || this.verifying || !this.ticketChoices.some(t => t.ordinal === ordinal)) return
       this.ordinal = ordinal
@@ -176,6 +200,7 @@ export default {
       clearTimeout(this.renderTimer)
       clearInterval(this.sessionTimer)
       this.ticketCode = ''
+      this.verifyNote = ''
       this.validUntil = 0
       this.verifiedToken = ''
       this.nextOrdinal = 0
@@ -199,6 +224,10 @@ export default {
       this.matrix = null
       this.blocked = false
       try {
+        if (!this.networkAvailable) {
+          this.error = '网络已断开，恢复连接后重新核对电子票。'
+          return
+        }
         const viewer = loadSession()
         if (!viewer) {
           this.error = '请返回订单页登录后再查看电子票。'
@@ -280,8 +309,16 @@ export default {
           !(this.validUntil > receivedAt)) {
           this.blocked = true
           this.blockedTitle = '暂不可出示'
-          this.blockedShort = ticket.redeemReason === 'TEMPORARY_CLOSURE' ? '临时闭园' : '已失效'
-          this.blockedMessage = ticket.closureEndsAt ? '预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重新核对。' : '场次已结束或当前不可入园。'
+          if (ticket.redeemReason === 'TEMPORARY_CLOSURE') {
+            this.blockedShort = '临时闭园'
+            this.blockedMessage = '预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重新核对。'
+          } else if (ticket.redeemReason === 'SESSION_ENDED' || end <= serverTime) {
+            this.blockedShort = '已过期'
+            this.blockedMessage = '场次已结束，不能入园。'
+          } else {
+            this.blockedShort = '状态待确认'
+            this.blockedMessage = '票码状态正在变化，请重新核对。'
+          }
           return
         }
         this.ticketCode = ticket.ticketCode
@@ -411,7 +448,7 @@ export default {
       uni.setClipboardData({ data: this.ticketCode })
     },
     canPresent() {
-      return this.visible && this.matrix && !this.verifying && !this.blocked &&
+      return this.visible && this.networkAvailable && this.matrix && !this.verifying && !this.blocked &&
         this.verifiedToken && this.verifiedToken === loadSession()?.token && Date.now() < this.validUntil
     },
   },

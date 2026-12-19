@@ -24,12 +24,13 @@ const eligible=computed(()=>paid.value && order.value.refundPolicy?.code==='FULL
   now.value<Date.parse(order.value.startsAt) && !used.value)
 let serial=0
 let retryAt=0
+let errorRetryAt=0
 onScopeDispose(()=>++serial)
 function clearAttempt(){pending.value=null;save(key,null)}
 async function load(){
   const run=++serial
   const startedAt=now.value
-  const startedLocal=Date.now()
+  const startedLocal=performance.now()
   order.value=null
   issue.value=null
   refund.value=null
@@ -52,7 +53,7 @@ async function load(){
     order.value=data
     const boundaries=[data.nextBoundaryAt,...(issue.value?.tickets||[]).flatMap(t=>[t.nextBoundaryAt,t.startsAt,t.endsAt])]
     until.value=Math.min(startedAt+30000,...boundaries.map(parseInstant).filter(t=>t>startedAt))
-    const receivedLocal=Date.now()
+    const receivedLocal=performance.now()
     const upperServerTime=serverNow()+1000+(receivedLocal-startedLocal)
     localUntil.value=Math.min(startedLocal+30000,receivedLocal+until.value-upperServerTime)
     if (pending.value?.path==='refund-applications'){
@@ -63,7 +64,12 @@ async function load(){
       }catch(e){if(e.status!==404)tip.value='退票提交结果待核对'}
     } else if(!unpaid.value)clearAttempt()
     retryAt=now.value+4000
-  }catch(e){if(run===serial)error.value=e.message}
+  }catch(e){
+    if(run===serial) {
+      error.value=e.message
+      errorRetryAt=performance.now()+10000
+    }
+  }
   finally{if(run===serial)loading.value=false}
 }
 function selectTicket(value) {
@@ -72,9 +78,13 @@ function selectTicket(value) {
   load()
 }
 watch(now,t=>{
-  if(!order.value || busy.value || loading.value)return
+  if(busy.value || loading.value)return
+  if(!order.value){
+    if(props.route.name==='ticket' && error.value && performance.now()>=errorRetryAt)load()
+    return
+  }
   if((unpaid.value && !left.value && t>=retryAt) || (t>=until.value && unpaid.value) ||
-    (props.route.name==='ticket' && (t>=until.value || Date.now()>=localUntil.value)))load()
+    (props.route.name==='ticket' && (t>=until.value || performance.now()>=localUntil.value)))load()
 })
 async function act(path,fields={}){
   if(busy.value || loading.value || (pending.value && pending.value.path!==path))return
@@ -160,7 +170,7 @@ load()
       <button :disabled="busy || !!pending || !left" @click="act('cancel')">取消订单</button>
     </aside>
     <TicketPass v-else-if="issue && route.name==='ticket'" :tickets="issue.tickets" :usable="paid && !busy && !pending"
-      :ordinal="ordinal" @select="selectTicket"
+      :ordinal="ordinal" :interaction-disabled="busy || loading" @select="selectTicket"
       :valid-until="until" :local-until="localUntil" :frozen="order.useState==='REFUND_FROZEN'" @refresh="load"/>
     <aside v-else class="card stack"><h2>继续行程</h2><a href="#/orders">返回我的订单</a><a href="#/">重新选票</a></aside>
   </div>

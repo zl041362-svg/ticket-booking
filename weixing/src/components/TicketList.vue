@@ -94,12 +94,12 @@ export default {
     },
     // 逐票门禁：订单可用且该票仍未使用，才给二维码入口。
     canShowQr(ticket) {
-      return this.usable && ticket.status === 'UNUSED' && ticket.canDisplayCode === true &&
-        Date.parse(ticket.endsAt) > Date.now()
+      // 列表入口依据服务端快照，进入单票页面后重新校验时间与订单归属。
+      return this.usable && ticket.status === 'UNUSED' && ticket.canDisplayCode === true
     },
     linkText(ticket) {
       if (ticket.redeemReason === 'TEMPORARY_CLOSURE') return '临时闭园，预计 ' + this.dateTime(ticket.closureEndsAt) + ' 后重查'
-      if (ticket.status === 'UNUSED' && Date.parse(ticket.endsAt) <= Date.now()) return '场次已结束'
+      if (ticket.redeemReason === 'SESSION_ENDED') return '场次已结束'
       if (ticket.status === 'USED') return '已核销，票码失效'
       if (ticket.status === 'VOID') return '已作废'
       if (this.frozen) return '退票中，暂停使用'

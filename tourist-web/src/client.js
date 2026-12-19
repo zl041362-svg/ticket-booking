@@ -24,9 +24,10 @@ export function requestId() {
 }
 export const viewer = shallowRef(stored(sessionKey))
 export const message = ref('')
-let offset = 0
+let serverAnchor = Date.now()
+let serverTick = performance.now()
 export const now = ref(Date.now())
-export const serverNow = () => Date.now() + offset
+export const serverNow = () => serverAnchor + performance.now() - serverTick
 setInterval(() => { now.value = serverNow() }, 250)
 export function sessionChanged(data) {
   save(sessionKey, data)
@@ -71,7 +72,11 @@ export async function api(path, body, auth = true, signal) {
     const data = res.status === 204 ? null : await res.json()
     if (signal?.aborted || (auth && user !== viewer.value && path !== '/auth/logout')) throw new Error('会话已切换')
     const stamp = parseInstant(res.headers.get('Date'))
-    if (Number.isFinite(stamp)) { offset = stamp - Date.now(); now.value = stamp }
+    if (Number.isFinite(stamp)) {
+      serverAnchor = stamp
+      serverTick = performance.now()
+      now.value = stamp
+    }
     if (auth && res.status === 401 && user === viewer.value) endSession('登录已过期，请重新登录')
     if (!res.ok) throw Object.assign(new Error(data?.detail || '服务暂不可用，请稍后重试'),
       {status:res.status, code:data?.code, latest:data?.latestOffer})

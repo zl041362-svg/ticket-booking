@@ -27,6 +27,11 @@ async function activate() {
   failure.value = ''
   route.value = readRoute()
   if (document.hidden) return
+  if (route.value.name === 'ticket' && navigator.onLine === false) {
+    failure.value = '网络已断开，恢复连接后重新核对电子票。'
+    verifying.value = false
+    return
+  }
   if (viewer.value && route.value.name === 'login') {
     go('/orders',true)
     return
@@ -63,6 +68,12 @@ window.addEventListener('hashchange',activate)
 window.addEventListener('pagehide',mask)
 window.addEventListener('pageshow', e => { if (e.persisted) activate() })
 document.addEventListener('visibilitychange', () => document.hidden ? mask() : activate())
+window.addEventListener('offline', () => {
+  if (route.value.name === 'ticket') activate()
+})
+window.addEventListener('online', () => {
+  if (route.value.name === 'ticket') activate()
+})
 window.addEventListener('storage', e => {
   if (e.key !== 'tourist-event' || !viewer.value || !e.newValue) return
   let event

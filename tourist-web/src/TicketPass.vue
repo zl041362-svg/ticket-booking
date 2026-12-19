@@ -4,14 +4,15 @@ import { encodeQr } from '../../shared/qr.mjs'
 import { ticketStatusText } from '../../shared/contracts.mjs'
 import { parseInstant } from '../../shared/time.mjs'
 import { now, serverNow, viewer, when, copy } from './client.js'
-const props=defineProps({tickets:Array, usable:Boolean, validUntil:Number, localUntil:Number, frozen:Boolean, ordinal:Number})
+const props=defineProps({tickets:Array, usable:Boolean, validUntil:Number, localUntil:Number, frozen:Boolean, ordinal:Number, interactionDisabled:Boolean})
 const emit=defineEmits(['refresh','select'])
 const remembered=props.tickets.findIndex(t=>t.ordinal===props.ordinal)
 const active=ref(remembered>=0?remembered:Math.max(0,props.tickets.findIndex(t=>t.status==='UNUSED' && t.canDisplayCode)))
 const changing=ref(false)
+const sessionToken=viewer.value?.token
 const ticket=computed(()=>props.tickets[active.value])
-const allowed=t=>!!t && props.usable && !changing.value && !!viewer.value && !document.hidden &&
-  Date.now()<props.localUntil &&
+const allowed=t=>!!t && props.usable && !changing.value && !!sessionToken && viewer.value?.token===sessionToken &&
+  !document.hidden && navigator.onLine!==false && performance.now()<props.localUntil &&
   t.status==='UNUSED' && t.canDisplayCode===true && /^ET-[0-9A-F]{32}$/.test(t.ticketCode) &&
   Math.max(now.value,serverNow())<Math.min(props.validUntil,parseInstant(t.endsAt),
     parseInstant(t.nextBoundaryAt)||Infinity,parseInstant(viewer.value.expiresAt))
@@ -33,6 +34,7 @@ const qr=computed(()=>{
 })
 const tip=ref('')
 function select(index){
+  if(props.interactionDisabled || changing.value)return
   tip.value=''
   changing.value=true
   emit('select',props.tickets[index].ordinal)
@@ -52,7 +54,7 @@ async function copyCode(){
 <template>
   <section class="card stack pass">
     <div class="line"><h2>电子票</h2><button @click="emit('refresh')">刷新票面</button></div>
-    <div class="tabs"><button v-for="(t,i) in tickets" :key="t.ordinal" :aria-pressed="active===i" @click="select(i)">
+    <div class="tabs"><button v-for="(t,i) in tickets" :key="t.ordinal" :aria-pressed="active===i" :disabled="interactionDisabled || changing" @click="select(i)">
       第 {{t.ordinal}} 张 · {{ticketStatusText(t.status)}}</button></div>
     <b>{{ticket.attractionName}} · 第 {{ticket.ordinal}} / {{tickets.length}} 张</b>
     <p>{{when(ticket.startsAt)}} 至 {{when(ticket.endsAt)}}</p>
@@ -65,7 +67,7 @@ async function copyCode(){
       <code>{{ticket.ticketCode}}</code>
       <button class="outline" @click="copyCode">复制票码</button>
     </template>
-    <button v-if="tickets.length>1 && usable" @click="next">下一张未用票 →</button>
+    <button v-if="tickets.length>1 && usable" :disabled="interactionDisabled || changing" @click="next">下一张未用票 →</button>
     <p role="status">{{tip}}</p>
   </section>
 </template>
