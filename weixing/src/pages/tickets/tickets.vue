@@ -74,6 +74,7 @@
         <view class="card">
           <TicketList :issuance="issuance" :use-state="useState" @select="openTicket" />
         </view>
+        <NearbyPanel v-if="order && paid && useState === 'USABLE'" :session-code="order.sessionCode" />
 
         <text class="hint">每张票独立核销，请按入园人数逐张出示。</text>
       </template>
@@ -89,9 +90,10 @@ import { clearSession, loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'
+import NearbyPanel from '../../components/NearbyPanel.vue'
 
 export default {
-  components: { StateCard, TicketList, LoginForm },
+  components: { StateCard, TicketList, LoginForm, NearbyPanel },
   data() {
     return {
       orderNo: '',

@@ -11,7 +11,7 @@ function page(name, context) {
     .replace(/^import [^}]*\} from .*$/gm, '').replace(/^import .*$/gm, '')
     .replace('export default', 'module.exports =')
   const module = {}
-  vm.runInNewContext(script, { module, clearTimeout, ...context }, { filename: file })
+  vm.runInNewContext(script, { module, clearTimeout, NearbyPanel: {}, ...context }, { filename: file })
   const hooks = module.exports
   const state = Object.assign(hooks.data(), hooks.methods, hooks)
   for (const [key, getter] of Object.entries(hooks.computed)) {

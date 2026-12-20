@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, useId } from 'vue'
 import { adminSession, signInAdmin, signOutAdmin } from '../services/admin-session.js'
 
 defineProps({
@@ -10,6 +10,8 @@ const username = ref('')
 const password = ref('')
 const busy = ref('')
 const error = ref('')
+const usernameId = useId()
+const passwordId = useId()
 
 async function submit() {
   if (busy.value) return
@@ -49,13 +51,13 @@ async function logout() {
     <p v-if="hint" class="admin-login-hint">{{ hint }}</p>
     <p v-if="adminSession.notice" class="notice error" role="alert">{{ adminSession.notice }}</p>
     <div class="field">
-      <label for="shared-admin-username">管理员账号</label>
-      <input id="shared-admin-username" v-model="username" autocomplete="username"
+      <label :for="usernameId">管理员账号</label>
+      <input :id="usernameId" v-model="username" autocomplete="username"
         autocapitalize="off" spellcheck="false" maxlength="24" :disabled="!!busy" required />
     </div>
     <div class="field">
-      <label for="shared-admin-password">密码</label>
-      <input id="shared-admin-password" v-model="password" type="password"
+      <label :for="passwordId">密码</label>
+      <input :id="passwordId" v-model="password" type="password"
         autocomplete="current-password" :disabled="!!busy" required />
     </div>
     <p v-if="error" class="field-error" role="alert">{{ error }}</p>

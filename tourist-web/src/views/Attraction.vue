@@ -5,6 +5,7 @@ import { validAttractionDetail } from '../../../shared/contracts.mjs'
 import { matchesRequest } from '../../../shared/booking.mjs'
 import { beijingToday,calendarDays,validDate,monthStep } from '../../../shared/availability.mjs'
 import Photo from '../Photo.vue'
+import NearbyPanel from '../NearbyPanel.vue'
 const props=defineProps({route:Object})
 const confirm=props.route.name==='confirm'
 const initial=stored('selection')
@@ -150,6 +151,7 @@ else load()
         <p v-else>正在加载日历…</p>
         <p>日历显示当日起价和余票，按北京时间计算。</p>
       </div>
+      <NearbyPanel v-if="!confirm" :code="code" />
     </section>
     <aside class="card stack">
       <h2>{{confirm?'核对票种与金额':'选择场次'}}</h2>

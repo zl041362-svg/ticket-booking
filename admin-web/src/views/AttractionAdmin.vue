@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import AdminAccount from '../components/AdminAccount.vue'
 import AdminError from '../components/AdminError.vue'
 import AttractionGallery from '../components/AttractionGallery.vue'
+import AttractionReferencePoint from '../components/AttractionReferencePoint.vue'
 import { adminSession } from '../services/admin-session.js'
 import { createAttraction, fetchAttractions, updateAttraction } from '../api/admin-api.js'
 import { formatDateTime } from '../utils/admin-format.js'
@@ -335,6 +336,7 @@ onMounted(() => {
       </div>
 
       <AttractionGallery v-if="selected" :key="selectedCode" :code="selectedCode" :name="selected.name" />
+      <AttractionReferencePoint v-if="selected" :key="'reference-' + selectedCode" :code="selectedCode" :name="selected.name" />
 
       <form class="panel create-panel" @submit.prevent="submitCreate">
         <div class="panel-head">

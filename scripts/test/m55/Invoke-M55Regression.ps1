@@ -31,7 +31,16 @@ $pom = Join-Path $repo 'server\pom.xml'
 if (-not (Test-Path -LiteralPath $pom)) { throw "pom not found: $pom" }
 if (-not (Test-Path (Join-Path $MySqlBin 'mysqld.exe'))) { throw "mysqld.exe not found under -MySqlBin: $MySqlBin" }
 
-$busy = @(Get-NetTCPConnection -State Listen -LocalPort 3306 -ErrorAction SilentlyContinue)
+function Get-RegressionListener {
+    # netstat also works where Windows CIM access is restricted.
+    foreach ($line in (& netstat.exe -ano -p tcp)) {
+        if ($line -match '^\s*TCP\s+(\S+):3306\s+\S+\s+LISTENING\s+(\d+)\s*$') {
+            [pscustomobject]@{ LocalAddress = $Matches[1]; OwningProcess = [int]$Matches[2] }
+        }
+    }
+}
+
+$busy = @(Get-RegressionListener)
 if ($busy.Count) { throw "127.0.0.1:3306 is already in use; keep existing services and do not take over" }
 
 $run = Join-Path $RunRoot ('regression-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -50,12 +59,17 @@ $db = Start-Process "$MySqlBin\mysqld.exe" -WorkingDirectory $data -WindowStyle 
     -ArgumentList '--no-defaults --standalone --console --datadir=. --pid-file=run.pid --port=3306 --bind-address=127.0.0.1 --mysqlx=OFF --skip-log-bin' `
     -RedirectStandardError (Join-Path $logs 'mysqld.err') -RedirectStandardOutput (Join-Path $logs 'mysqld.out')
 $exitCode = 1
+$owner = $null
 try {
     $pidFile = Join-Path $data 'run.pid'
     for ($i = 0; $i -lt 80 -and -not (Test-Path $pidFile) -and -not $db.HasExited; $i++) { Start-Sleep -Milliseconds 500 }
     if ($db.HasExited) { throw 'mysqld exited during startup' }
     $owner = [int](Get-Content $pidFile)
-    $own = @(Get-NetTCPConnection -State Listen -LocalPort 3306 -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' })
+    $own = @()
+    for ($i = 0; $i -lt 40 -and $own.Count -ne 1 -and !$db.HasExited; $i++) {
+        $own = @(Get-RegressionListener | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' })
+        if ($own.Count -ne 1) { Start-Sleep -Milliseconds 250 }
+    }
     if ($own.Count -ne 1) { throw "mysqld port ownership check failed (pid $owner)" }
 
     $pw = [guid]::NewGuid().ToString('N')
@@ -114,7 +128,9 @@ FLUSH PRIVILEGES;
     $_ | Out-String | Set-Content -LiteralPath (Join-Path $logs 'harness-error.txt') -Encoding UTF8
     $exitCode = 1
 } finally {
-    & "$MySqlBin\mysqladmin.exe" --no-defaults --protocol=TCP -h 127.0.0.1 -P 3306 -uroot shutdown 2>$null | Out-Null
+    if ($owner -and @(Get-RegressionListener | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' }).Count -eq 1) {
+        & "$MySqlBin\mysqladmin.exe" --no-defaults --protocol=TCP -h 127.0.0.1 -P 3306 -uroot shutdown 2>$null | Out-Null
+    }
     if ($db -and -not $db.HasExited) { try { Wait-Process -Id $db.Id -Timeout 30 -ErrorAction Stop } catch { Stop-Process -Id $db.Id -Force -ErrorAction SilentlyContinue } }
 }
 "REGRESSION_EXIT=$exitCode"

@@ -103,6 +103,7 @@
         <text class="section-title">退票条件</text>
         <text class="muted">{{ attraction.refundRule || '暂无退票说明。' }}</text>
       </view>
+      <NearbyPanel v-if="visible" :code="attraction.code" />
 
       <view class="card">
         <view class="row">
@@ -138,6 +139,7 @@ import { loadSession } from '../../services/session-store.js'
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'
+import NearbyPanel from '../../components/NearbyPanel.vue'
 
 function clockText() {
   const d = new Date()
@@ -146,7 +148,7 @@ function clockText() {
 }
 
 export default {
-  components: { StateCard, TicketList, LoginForm },
+  components: { StateCard, TicketList, LoginForm, NearbyPanel },
   data() {
     return {
       code: '',

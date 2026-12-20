@@ -37,18 +37,25 @@ if (-not $RunRoot) {
 $RunRoot = [IO.Path]::GetFullPath($RunRoot)
 if ($RunRoot -eq [IO.Path]::GetFullPath($here)) { throw 'RunRoot must not be the script directory' }
 
+function Get-HttpListener([int]$port) {
+    foreach ($line in (& netstat.exe -ano -p tcp)) {
+        if ($line -match "^\s*TCP\s+(\S+):$port\s+\S+\s+LISTENING\s+(\d+)\s*$") {
+            [pscustomobject]@{ LocalAddress = $Matches[1]; OwningProcess = [int]$Matches[2] }
+        }
+    }
+}
 function Get-FreePort([int]$start, [int]$end) {
     for ($p = $start; $p -le $end; $p++) {
-        $l = @(Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue)
+        $l = @(Get-HttpListener $p)
         if ($l.Count -eq 0) { return $p }
     }
     throw "no free port in $start-$end"
 }
 if ($MySqlPort -eq 0) { $MySqlPort = Get-FreePort 33611 33630 } else {
-    if (@(Get-NetTCPConnection -State Listen -LocalPort $MySqlPort -ErrorAction SilentlyContinue).Count) { throw "port $MySqlPort is busy" }
+    if (@(Get-HttpListener $MySqlPort).Count) { throw "port $MySqlPort is busy" }
 }
 if ($HttpPort -eq 0) { $HttpPort = Get-FreePort 18111 18130 } else {
-    if (@(Get-NetTCPConnection -State Listen -LocalPort $HttpPort -ErrorAction SilentlyContinue).Count) { throw "port $HttpPort is busy" }
+    if (@(Get-HttpListener $HttpPort).Count) { throw "port $HttpPort is busy" }
 }
 
 $run = Join-Path $RunRoot ('http-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
@@ -70,12 +77,17 @@ $db = Start-Process "$MySqlBin\mysqld.exe" -WorkingDirectory $data -WindowStyle 
     -RedirectStandardError (Join-Path $logs 'mysqld.err') -RedirectStandardOutput (Join-Path $logs 'mysqld.out')
 $app = $null
 $exitCode = 1
+$owner = $null
 try {
     $pidFile = Join-Path $data 'run.pid'
     for ($i = 0; $i -lt 80 -and -not (Test-Path $pidFile) -and -not $db.HasExited; $i++) { Start-Sleep -Milliseconds 500 }
     if ($db.HasExited) { throw 'mysqld exited during startup' }
     $owner = [int](Get-Content $pidFile)
-    $own = @(Get-NetTCPConnection -State Listen -LocalPort $MySqlPort -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' })
+    $own = @()
+    for ($i = 0; $i -lt 40 -and $own.Count -ne 1 -and !$db.HasExited; $i++) {
+        $own = @(Get-HttpListener $MySqlPort | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' })
+        if ($own.Count -ne 1) { Start-Sleep -Milliseconds 250 }
+    }
     if ($own.Count -ne 1) { throw "mysqld port ownership check failed (pid $owner)" }
 
     $pw = [guid]::NewGuid().ToString('N')
@@ -106,8 +118,16 @@ try {
         } catch { Start-Sleep -Milliseconds 500 }
     }
     if (-not $up) { throw 'backend health check failed' }
-    $appOwn = @(Get-NetTCPConnection -State Listen -LocalPort $HttpPort -ErrorAction SilentlyContinue | Where-Object { $_.OwningProcess -eq $app.Id -and $_.LocalAddress -eq '127.0.0.1' })
+    $appOwn = @(Get-HttpListener $HttpPort | Where-Object { $_.OwningProcess -eq $app.Id -and $_.LocalAddress -eq '127.0.0.1' })
     if ($appOwn.Count -ne 1) { throw 'backend port ownership check failed' }
+    # Health can become UP before the ApplicationRunner finishes seeding the administrator.
+    $adminReady = $false
+    for ($i = 0; $i -lt 40 -and !$app.HasExited; $i++) {
+        $count = & "$MySqlBin\mysql.exe" @mysqlArgs -N -B m55verify -e "SELECT COUNT(*) FROM accounts WHERE username='m55admin' AND role='ADMIN'" 2>$null
+        if ($LASTEXITCODE -eq 0 -and $count -eq '1') { $adminReady = $true; break }
+        Start-Sleep -Milliseconds 250
+    }
+    if (!$adminReady) { throw 'isolated administrator bootstrap did not complete' }
 
     $evidence = Join-Path $run 'evidence.json'
     $nodeArgs = @($verify, "--base-url=http://127.0.0.1:$HttpPort", "--mysql=$MySqlBin\mysql.exe",
@@ -121,7 +141,10 @@ try {
     $_ | Out-String | Set-Content -LiteralPath (Join-Path $logs 'harness-error.txt') -Encoding UTF8
     $exitCode = 1
 } finally {
-    & "$MySqlBin\mysqladmin.exe" --no-defaults --protocol=TCP -h 127.0.0.1 -P $MySqlPort -uroot shutdown 2>$null | Out-Null
+    if ($app -and -not $app.HasExited) { Stop-Process -Id $app.Id -ErrorAction SilentlyContinue }
+    if ($owner -and @(Get-HttpListener $MySqlPort | Where-Object { $_.OwningProcess -eq $owner -and $_.LocalAddress -eq '127.0.0.1' }).Count -eq 1) {
+        & "$MySqlBin\mysqladmin.exe" --no-defaults --protocol=TCP -h 127.0.0.1 -P $MySqlPort -uroot shutdown 2>$null | Out-Null
+    }
     if ($db -and -not $db.HasExited) { try { Wait-Process -Id $db.Id -Timeout 30 -ErrorAction Stop } catch { Stop-Process -Id $db.Id -Force -ErrorAction SilentlyContinue } }
     if ($app -and -not $app.HasExited) { try { Wait-Process -Id $app.Id -Timeout 20 -ErrorAction Stop } catch { Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue } }
     "EXIT_CODE=$exitCode"

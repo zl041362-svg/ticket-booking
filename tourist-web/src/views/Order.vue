@@ -5,6 +5,7 @@ import { validOrder } from '../../../shared/booking.mjs'
 import { validIssuance,validRefundProgress,refundStatusText } from '../../../shared/contracts.mjs'
 import { parseInstant } from '../../../shared/time.mjs'
 import TicketPass from '../TicketPass.vue'
+import NearbyPanel from '../NearbyPanel.vue'
 const props=defineProps({route:Object})
 const no=props.route.id
 const base='/orders/'+no
@@ -12,6 +13,7 @@ const key=accountKey(no)
 const api=useApi()
 const order=ref(null), issue=ref(null), refund=ref(null), until=ref(0)
 const localUntil=ref(0)
+const nearbySession=ref('')
 const busy=ref(false), loading=ref(false), error=ref(''), tip=ref(''), reason=ref('')
 const pending=ref(stored(key))
 const unpaid=computed(()=>order.value?.status==='PENDING_PAYMENT')
@@ -51,6 +53,7 @@ async function load(){
       refund.value=progress
     }
     order.value=data
+    nearbySession.value=data.status==='PAID' && issue.value?.payment ? data.sessionCode : ''
     const boundaries=[data.nextBoundaryAt,...(issue.value?.tickets||[]).flatMap(t=>[t.nextBoundaryAt,t.startsAt,t.endsAt])]
     until.value=Math.min(startedAt+30000,...boundaries.map(parseInstant).filter(t=>t>startedAt))
     const receivedLocal=performance.now()
@@ -67,6 +70,7 @@ async function load(){
   }catch(e){
     if(run===serial) {
       error.value=e.message
+      nearbySession.value=''
       errorRetryAt=performance.now()+10000
     }
   }
@@ -174,6 +178,7 @@ load()
       :valid-until="until" :local-until="localUntil" :frozen="order.useState==='REFUND_FROZEN'" @refresh="load"/>
     <aside v-else class="card stack"><h2>继续行程</h2><a href="#/orders">返回我的订单</a><a href="#/">重新选票</a></aside>
   </div>
+  <NearbyPanel v-if="nearbySession" :session-code="nearbySession" />
 </template>
 <style scoped>
 .refund-number { overflow-wrap: anywhere; font-variant-numeric: tabular-nums }

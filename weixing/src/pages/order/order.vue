@@ -227,6 +227,7 @@
           <text class="section-title">订单状态：{{ statusLabel }}</text>
           <text class="muted">该订单当前不可支付。可回到首页按订单号重新查询。</text>
         </view>
+        <NearbyPanel v-if="nearbyVisible && order.status === 'PAID' && issuance && issuance.payment" :session-code="order.sessionCode" />
 
         <view v-if="refund && refund.history && refund.history.length" class="card">
           <text class="section-title">退票申请记录</text>
@@ -269,6 +270,7 @@ import {
 import StateCard from '../../components/StateCard.vue'
 import TicketList from '../../components/TicketList.vue'
 import LoginForm from '../../components/LoginForm.vue'
+import NearbyPanel from '../../components/NearbyPanel.vue'
 
 const STATUS_LABELS = {
   PENDING_PAYMENT: '待支付',
@@ -343,7 +345,7 @@ function privateOrderState() {
 }
 
 export default {
-  components: { StateCard, TicketList, LoginForm },
+  components: { StateCard, TicketList, LoginForm, NearbyPanel },
   data() {
     return {
       orderNo: '',
@@ -353,6 +355,7 @@ export default {
       debug: typeof process !== 'undefined' && process.env.NODE_ENV === 'development',
       tick: Date.now(),
       timer: null,
+      nearbyVisible: true,
     }
   },
   computed: {
@@ -513,6 +516,7 @@ export default {
     this.load()
   },
   onShow() {
+    this.nearbyVisible = true
     const current = loadSession()
     if (this.viewer?.token !== current?.token) {
       Object.assign(this, privateOrderState())
@@ -528,8 +532,12 @@ export default {
     }
   },
   onUnload() {
+    this.nearbyVisible = false
     this.viewer = null
     clearInterval(this.timer)
+  },
+  onHide() {
+    this.nearbyVisible = false
   },
   onPullDownRefresh() {
     this.load(true).finally(() => uni.stopPullDownRefresh())

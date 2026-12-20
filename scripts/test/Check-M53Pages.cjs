@@ -64,6 +64,7 @@ function makeState(relPath, deps = {}, options = {}) {
   const module = { exports: {} }
   const context = {
     module,
+    NearbyPanel: {},
     process: options.process || { env: { NODE_ENV: 'production' } },
     console: { log() {}, warn() {}, error() {} },
     setTimeout: () => 0,

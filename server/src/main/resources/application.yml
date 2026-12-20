@@ -29,6 +29,13 @@ spring:
 ticketing:
   media:
     root: ${TICKET_MEDIA_ROOT:${user.home}/.ticket-booking/media}
+  nearby:
+    mode: ${TICKET_NEARBY_MODE:disabled}
+    authorized: ${TICKET_NEARBY_AUTHORIZED:false}
+    amap-key: ${TICKET_AMAP_KEY:}
+    daily-limit: ${TICKET_NEARBY_DAILY_LIMIT:0}
+    copy-allowed: ${TICKET_NEARBY_COPY_ALLOWED:false}
+    fixture-scenario: ${TICKET_NEARBY_FIXTURE_SCENARIO:normal}
 
 management:
   endpoints:

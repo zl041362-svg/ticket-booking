@@ -12,7 +12,7 @@ function page(name, dependencies) {
     .replace(/^import [^}]*\} from .*$/gm, '').replace(/^import .*$/gm, '')
     .replace('export default', 'module.exports =')
   const module = {}
-  vm.runInNewContext(script, { module, ...dependencies }, {filename: file})
+  vm.runInNewContext(script, { module, NearbyPanel: {}, ...dependencies }, {filename: file})
   const hooks = module.exports
   return Object.assign(hooks.data(), hooks.methods, hooks, { $nextTick() {} })
 }
@@ -114,15 +114,17 @@ async function main() {
   assert.equal(list.items.length, 0)
   assert.equal(list.filter, 0)
 
+  viewer.expiresAt = '2099-01-01T00:00:00+08:00'
   const ticket = {ordinal: 2, status: 'UNUSED', endsAt: new Date(Date.now()+60000).toISOString(),
-    ticketCode: 'fixture', canDisplayCode: true, canRedeem: false}
+    ticketCode: 'ET-' + 'A'.repeat(32), canDisplayCode: true, canRedeem: false}
   let copies = 0
   const view = page('ticket', {
     loadSession, StateCard: {}, ticketStatusText: String, beijingDateTime: String,
     orderUseState: o => o?.useState, validOrder: Boolean, validIssuance: Boolean,
-    fetchOrder: async () => ({statusCode: 200, data: {orderNo: 'order', useState: 'USABLE'}}),
-    fetchIssuance: async () => ({statusCode: 200, data: {payment: {}, tickets: [{ordinal:1},ticket]}}),
-    encodeQr: value => ({value}), setTimeout: () => 1, clearTimeout() {},
+    fetchOrder: async () => ({statusCode: 200, data: {orderNo: 'order', useState: 'USABLE', status:'PAID', quantity:2, totalPriceFen:16000}}),
+    fetchIssuance: async () => ({statusCode: 200, data: {payment: {amountFen:16000}, tickets: [{ordinal:1},ticket]}}),
+    encodeQr: value => ({value}), setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {},
+    parseInstant: Date.parse,
     uni: { setClipboardData() { copies++ } },
   })
   view.onLoad({orderNo:'order', ordinal:'2'})
@@ -135,6 +137,7 @@ async function main() {
   assert.equal(view.matrix, null)
   ticket.canDisplayCode = false
   ticket.redeemReason = 'TEMPORARY_CLOSURE'
+  view.onShow()
   await view.verifyWithServer()
   assert.equal(view.blockedShort, '临时闭园')
   view.copyCode()

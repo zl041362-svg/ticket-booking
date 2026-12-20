@@ -591,6 +591,7 @@ function makeState(relPath, deps, options = {}) {
   const module = { exports: {} }
   const clock = options.clock
   const context = {
+    NearbyPanel: {},
     module,
     exports: module.exports,
     console: options.console || { log() {}, warn() {}, error() {}, info() {} },

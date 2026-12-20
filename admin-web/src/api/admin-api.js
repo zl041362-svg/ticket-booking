@@ -149,6 +149,14 @@ function validateGallery(data) {
   return data
 }
 
+export function fetchReferencePoint(code, token) {
+  return request(`/admin/attractions/${encodeURIComponent(code)}/reference-point`, { token })
+}
+
+export function updateReferencePoint(code, body, token) {
+  return request(`/admin/attractions/${encodeURIComponent(code)}/reference-point`, { method: 'PUT', body, token })
+}
+
 export async function fetchGallery(code, token) {
   return validateGallery(await request(`${galleryPath(code)}/gallery`, { token }))
 }
