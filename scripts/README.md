@@ -10,6 +10,7 @@
 | M5.3 页面回归 | [Check-M53Pages.cjs](test/Check-M53Pages.cjs) · [验收记录与复跑条件](<../docs/M5.3/验收记录.md>) |
 | M5.4 批量排期回归 | [后端隔离库测试及证据](<../docs/M5.4/验收记录.md#正式后端回归>) · [后台操作与恢复](<../docs/M5.4/排期与恢复.md>) |
 | M5.5 核销与票面回归 | [后端与 HTTP](test/m55/README.md) · [核销台模拟相机](test/m55/checker/README.md) · [游客网页](test/m55/web/README.md) · [微信页面](test/m55/weixin/README.md) · [验收记录](<../docs/M5.5/验收记录.md>) |
+| M5.6 周边推荐 | [真实 HTTP 与网页](test/m56/Verify-M56Http.mjs) · [微信组件逻辑](test/m56/Check-M56Nearby.mjs) · [运行配置与复跑](<../docs/M5.6/接口与复跑.md>) |
 | `deploy/` | `Test-Environment.ps1` 检查本机依赖和可选的微信 CLI |
 | 现有验收入口 | 根级 M3、M4 验收脚本、`Check-M41DeliveryPages.cjs` 及 `m42/` 按归档路径复验 |
 
