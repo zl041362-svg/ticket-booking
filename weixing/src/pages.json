@@ -14,6 +14,10 @@
       "style": { "navigationBarTitleText": "我的订单", "enablePullDownRefresh": true }
     },
     {
+      "path": "pages/messages/messages",
+      "style": { "navigationBarTitleText": "站内消息", "enablePullDownRefresh": true }
+    },
+    {
       "path": "pages/attraction/attraction",
       "style": {
         "navigationBarTitleText": "景点详情",

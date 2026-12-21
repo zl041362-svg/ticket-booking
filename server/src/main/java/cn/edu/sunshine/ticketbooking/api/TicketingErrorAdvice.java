@@ -18,6 +18,7 @@ import cn.edu.sunshine.ticketbooking.order.RefundController;
 import cn.edu.sunshine.ticketbooking.order.TicketOrderController;
 import cn.edu.sunshine.ticketbooking.order.TicketRedemptionController;
 import cn.edu.sunshine.ticketbooking.report.ReportController;
+import cn.edu.sunshine.ticketbooking.message.VisitorMessageController;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice(assignableTypes = {AccountController.class, CheckerController.class,
         AttractionController.class, AdminCatalogController.class, SessionBatchController.class, AdminCheckerController.class,
         OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class,
-        GalleryController.class, NearbyController.class, ReportController.class})
+        GalleryController.class, NearbyController.class, ReportController.class, VisitorMessageController.class})
 class TicketingErrorAdvice {
     @ExceptionHandler(TicketingException.class)
     ResponseEntity<Problem> ticketing(TicketingException exception) {

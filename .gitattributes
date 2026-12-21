@@ -11,3 +11,7 @@
 # Preserve M5.6 evidence bytes for SHA256SUMS.txt.
 /docs/M5.6/验收证据/*.json -text whitespace=cr-at-eol
 /docs/M5.6/验收证据/*.txt -text whitespace=cr-at-eol
+
+# Preserve M5.7 evidence bytes for SHA256SUMS.txt.
+/docs/M5.7/验收证据/*.json -text whitespace=cr-at-eol
+/docs/M5.7/验收证据/*.txt -text whitespace=cr-at-eol

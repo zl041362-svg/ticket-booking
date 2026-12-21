@@ -19,7 +19,7 @@ async function submit() {
     sessionChanged({...user,id:requestId()})
     message.value=''
     const dest=props.route.query.to
-    go(['confirm','orders','tickets'].includes(dest)?'/'+dest:'/',true)
+    go(['confirm','orders','tickets','messages'].includes(dest)?'/'+dest:'/',true)
   } catch(e) { error.value=e.message }
   finally { password.value='';busy.value=false }
 }

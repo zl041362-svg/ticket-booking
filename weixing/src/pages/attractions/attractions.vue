@@ -5,6 +5,7 @@
         <text class="hero-title">景点门票</text>
         <text class="link" @tap="openOrders">我的订单 ›</text>
         <text class="link" @tap="myTickets">我的电子票 ›</text>
+        <text class="link" @tap="openMessages">消息{{ unreadMessages ? '（'+unreadMessages+'）' : '' }} ›</text>
       </view>
       <picker class="date-picker" mode="date" :value="date || today" :start="today" @change="changeDate">
         <view class="row">
@@ -103,6 +104,8 @@
 <script>
 import { fetchAvailability } from '../../api/attractions.js'
 import { fetchOrder, logout } from '../../api/booking.js'
+import { fetchMessages } from '../../api/messages.js'
+import { validMessagePage } from '../../../../shared/messages.mjs'
 import { beijingToday, offer, mediaUrl, validDate } from '../../services/availability.js'
 import { loadSession, clearSession } from '../../services/session-store.js'
 import { beijingDateTime, orderStorageKeys, validOrder } from '../../services/booking.js'
@@ -122,6 +125,8 @@ export default {
       busy: false,
       loaded: false,
       viewer: null,
+      unreadMessages: 0,
+      messageSerial: 0,
       latestOrderNo: '',
       latestOrder: null,
       latestBusy: false,
@@ -151,7 +156,10 @@ export default {
     // 从详情页返回或后台改动配置后，重新拉取景点列表，不读本地缓存。
     if (this.loaded && !this.busy) this.load(true)
   },
+  onHide() { this.messageSerial++; this.unreadMessages=0 },
+  onUnload() { this.messageSerial++; this.unreadMessages=0 },
   onPullDownRefresh() {
+    this.refreshMessages()
     this.load(true).finally(() => uni.stopPullDownRefresh())
   },
   methods: {
@@ -170,9 +178,23 @@ export default {
     openOrders() {
       uni.navigateTo({ url: '/pages/orders/orders' })
     },
+    openMessages() {
+      uni.navigateTo({ url: '/pages/messages/messages' })
+    },
+    async refreshMessages() {
+      const run=++this.messageSerial, token=this.viewer?.token
+      this.unreadMessages=0
+      if (!token) return
+      try {
+        const response=await fetchMessages(token,null,1)
+        if (run!==this.messageSerial || loadSession()?.token!==token) return
+        if (response.statusCode===200 && validMessagePage(response.data)) this.unreadMessages=response.data.unreadCount
+      } catch { /* The home page remains usable when the message service is unavailable. */ }
+    },
     refreshViewer() {
       const previous = this.viewer
       this.viewer = loadSession()
+      this.refreshMessages()
       if (previous?.token !== this.viewer?.token) {
         this.lookupOrderNo = ''
         this.latestOrder = null
@@ -276,6 +298,7 @@ export default {
       }
     },
     refresh() {
+      this.refreshMessages()
       this.load(true)
     },
     search() {

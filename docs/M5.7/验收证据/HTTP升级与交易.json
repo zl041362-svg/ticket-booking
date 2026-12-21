@@ -1,0 +1,22 @@
+{
+  "phase": "prepare",
+  "checks": [
+    {
+      "name": "V21 既有数据库迁移到 V22 且保留 M5.6 订单",
+      "detail": {
+        "historicalOrders": 1,
+        "version": 22
+      }
+    },
+    {
+      "name": "交易已提交，消息扫描停止，投递尚未发生",
+      "detail": {
+        "paymentOrders": 2,
+        "refundSuccess": 1,
+        "refundRejected": 1,
+        "messages": 0
+      }
+    }
+  ],
+  "failure": null
+}

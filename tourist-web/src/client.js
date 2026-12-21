@@ -53,9 +53,9 @@ export function params(values) {
 export function useApi() {
   const controller = new AbortController()
   onScopeDispose(() => controller.abort())
-  return (path, body, auth = true) => api(path, body, auth, controller.signal)
+  return (path, body, auth = true, method) => api(path, body, auth, controller.signal, method)
 }
-export async function api(path, body, auth = true, signal) {
+export async function api(path, body, auth = true, signal, method = body ? 'POST' : 'GET') {
   const user = viewer.value
   if (auth && !user) throw new Error('请先登录')
   const request = new AbortController()
@@ -65,7 +65,7 @@ export async function api(path, body, auth = true, signal) {
   try {
     if (signal?.aborted) throw new Error('页面已切换')
     const res = await fetch('/api/v1' + path, {
-      method:body ? 'POST' : 'GET', cache:'no-store', signal:request.signal,
+      method, cache:'no-store', signal:request.signal,
       headers:{ ...(body && {'Content-Type':'application/json'}), ...(auth && { Authorization:'Bearer ' + user.token }) },
       body:body ? JSON.stringify(body) : undefined,
     })
