@@ -23,7 +23,7 @@ public class Restrictions {
     }
 
     public record Window(OffsetDateTime now, String sale, boolean closed, OffsetDateTime next,
-                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt) {
+                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt, List<Interval> restrictions) {
         String bookReason(OffsetDateTime cutoff, int available, boolean offered) {
             if (!now.isBefore(cutoff)) return "SALES_CLOSED";
             if (sale != null) return sale;
@@ -65,15 +65,25 @@ public class Restrictions {
         var now = now();
         var utc = now.withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
         var rows = jdbc.sql("""
-                SELECT kind, starts_at, ends_at FROM attraction_closures
+                SELECT kind, starts_at, ends_at, reason, notice FROM attraction_closures
                 WHERE attraction_id = ? AND starts_at < ? AND ends_at > ? AND ends_at > ?
                   AND published_at_utc <= ? AND (reopened_at_utc IS NULL OR reopened_at_utc > ?)
                 ORDER BY starts_at, ends_at
                 """ + (locking ? " FOR SHARE" : ""))
                 .params(id, end, start, now.toLocalDateTime(), utc, utc)
-                .query((rs, i) -> new Interval(rs.getString(1), VisitSessionReader.readTicketingTime(rs,"starts_at"),
-                        VisitSessionReader.readTicketingTime(rs,"ends_at"))).list();
+                .query((rs, i) -> interval(rs)).list();
         return evaluate(now, rows);
+    }
+
+    public List<Interval> forAttraction(String code) {
+        var now=now();
+        var utc=now.withOffsetSameInstant(ZoneOffset.UTC).toLocalDateTime();
+        return jdbc.sql("""
+                SELECT c.kind,c.starts_at,c.ends_at,c.reason,c.notice FROM attraction_closures c
+                JOIN attractions a ON a.id=c.attraction_id
+                WHERE a.code=? AND c.ends_at>? AND c.published_at_utc<=?
+                AND (c.reopened_at_utc IS NULL OR c.reopened_at_utc>?) ORDER BY c.starts_at,c.ends_at,c.id
+                """).params(code,now.toLocalDateTime(),utc,utc).query((rs,i)->interval(rs)).list();
     }
 
     OffsetDateTime now() {
@@ -99,8 +109,12 @@ public class Restrictions {
             var change = row.start().isAfter(now) ? row.start() : row.end();
             if (next == null || change.isBefore(next)) next = change;
         }
-        return new Window(now, sale, from != null && !from.isAfter(now), next, from, to);
+        return new Window(now, sale, from != null && !from.isAfter(now), next, from, to,List.copyOf(rows));
     }
 
-    record Interval(String kind, OffsetDateTime start, OffsetDateTime end) { }
+    static Interval interval(java.sql.ResultSet rs) throws java.sql.SQLException {
+        return new Interval(rs.getString("kind"),VisitSessionReader.readTicketingTime(rs,"starts_at"),
+                VisitSessionReader.readTicketingTime(rs,"ends_at"),rs.getString("reason"),rs.getString("notice"));
+    }
+    public record Interval(String kind, OffsetDateTime start, OffsetDateTime end, String reason, String notice) { }
 }

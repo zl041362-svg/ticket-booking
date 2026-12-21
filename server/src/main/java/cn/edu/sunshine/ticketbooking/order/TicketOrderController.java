@@ -29,14 +29,15 @@ public class TicketOrderController {
     private final cn.edu.sunshine.ticketbooking.catalog.Restrictions restrictions;
 
     record Detail(@com.fasterxml.jackson.annotation.JsonUnwrapped TicketOrder order, boolean canPay,
-                  String payReason, java.time.OffsetDateTime nextBoundaryAt) { }
+                  String payReason, java.time.OffsetDateTime nextBoundaryAt,
+                  java.util.List<cn.edu.sunshine.ticketbooking.catalog.Restrictions.Interval> restrictions) { }
 
     private Detail detail(TicketOrder order) {
-        if (!"PENDING_PAYMENT".equals(order.status())) return new Detail(order, false, "ORDER_NOT_PENDING", null);
         var w = restrictions.read(order.sessionCode(), order.startsAt(), order.endsAt());
-        if (!w.now().isBefore(order.payDeadlineAt())) return new Detail(order, false, "PAYMENT_EXPIRED", null);
+        if (!"PENDING_PAYMENT".equals(order.status())) return new Detail(order, false, "ORDER_NOT_PENDING", w.next(),w.restrictions());
+        if (!w.now().isBefore(order.payDeadlineAt())) return new Detail(order, false, "PAYMENT_EXPIRED", null,w.restrictions());
         boolean blocked = "TEMPORARY_CLOSURE".equals(w.sale());
-        return new Detail(order, !blocked, blocked ? w.sale() : null, w.until(order.payDeadlineAt()));
+        return new Detail(order, !blocked, blocked ? w.sale() : null, w.until(order.payDeadlineAt()),w.restrictions());
     }
 
     TicketOrderController(TicketOrderService orders, AccountService accounts, TicketTypeCatalog ticketTypes,

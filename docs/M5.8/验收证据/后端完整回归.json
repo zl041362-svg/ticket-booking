@@ -1,0 +1,170 @@
+{
+  "at": "2026-12-21T17:50:06",
+  "mode": "verify",
+  "testClass": "",
+  "mvnExit": 0,
+  "buildSuccess": true,
+  "m41Database": "ticketm41529ba451034c",
+  "classes": [
+    {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.admin.M21AdminIntegrationTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.AmapNearbyClientTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.AttractionCatalogIntegrationTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.GalleryIntegrationTest"
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.M58ClosureIntegrationTest"
+    },
+    {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.NearbyIntegrationTest"
+    },
+    {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.SessionBatchIntegrationTest"
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.SessionQuotaIntegrationTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.catalog.TicketCalendarIntegrationTest"
+    },
+    {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M22RefundIntegrationTest"
+    },
+    {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M23RedemptionIntegrationTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M31ControlledRollbackTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M31CrossDayAcceptanceTest"
+    },
+    {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M32ClosingIntegrationTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M41CompetitionIntegrationTest"
+    },
+    {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M55RedemptionPreviewIntegrationTest"
+    },
+    {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.M57MessagesIntegrationTest"
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.MockPaymentIntegrationTest"
+    },
+    {
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.OrderCloseIntegrationTest"
+    },
+    {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.OrderStateTransitionIntegrationTest"
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.OrderTransitionRecordedAtUtcTest"
+    },
+    {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cls": "cn.edu.sunshine.ticketbooking.order.TicketOrderIntegrationTest"
+    }
+  ],
+  "total": {
+    "tests": 139,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

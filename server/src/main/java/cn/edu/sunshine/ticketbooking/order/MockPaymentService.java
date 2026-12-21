@@ -101,7 +101,7 @@ class MockPaymentService {
             String reason = denied == null ? null : denied.code();
             return new OrderIssuance.Ticket(t.ticketCode(), t.status(), t.attractionName(), t.startsAt(), t.endsAt(),
                     t.ordinal(), denied == null || "SESSION_NOT_STARTED".equals(reason), denied == null, reason,
-                    TicketRedemptionService.boundary(w, t.startsAt(), t.endsAt()), w.closureStartsAt(), w.closureEndsAt());
+                    TicketRedemptionService.boundary(w, t.startsAt(), t.endsAt()), w.closureStartsAt(), w.closureEndsAt(),w.restrictions());
         }).toList();
         return new OrderIssuance(order.orderNo(), payment, tickets, tickets.size());
     }

@@ -80,6 +80,7 @@
                 <text class="pill" :class="session.open ? 'ok' : 'gray'">{{ session.stateText }}</text>
               </view>
               <text class="session-sub">结束 {{ dateTime(session.endsAt) }} · 停售 {{ dateTime(session.salesCutoffAt) }}</text>
+              <text v-for="(restriction,i) in session.restrictions || []" :key="i" class="session-sub">{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }} {{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }} · {{ restriction.reason }}</text>
               <view v-if="session.open" class="row session-foot">
                 <text class="session-quota">{{ session.price }} · 余 {{ session.available }} 张</text>
                 <text class="session-link">选票下单 ›</text>
@@ -97,6 +98,10 @@
       <view class="card">
         <text class="section-title">入园公告</text>
         <text class="notice">{{ attraction.notice || '暂无公告。' }}</text>
+        <view v-for="(restriction,i) in attraction.restrictions || []" :key="i" class="notice">
+          <text>{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }} {{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }}</text>
+          <text>{{ restriction.reason }} · {{ restriction.notice }}</text>
+        </view>
       </view>
 
       <view class="card">
@@ -275,10 +280,12 @@ export default {
         }
         this.days = calendarDays(res.data, month)
         if (!this.selectedDay) throw new Error('missing day')
-        const boundaries = this.days.flatMap(day => day.sessions.filter(slot => slot.open).map(slot => slot.salesCutoffAt))
+        const boundaries = this.days.flatMap(day => day.sessions.flatMap(slot => [
+          ...(slot.open ? [slot.salesCutoffAt] : []), ...(slot.restrictions || []).flatMap(r => [r.start,r.end]),
+        ]))
         boundaries.push(new Date(Date.parse(this.today + 'T00:00:00+08:00') + 86400000).toISOString())
         const delay = boundaryDelay(res.serverTime, boundaries)
-        if (delay && this.visible) this.timer = setTimeout(() => this.loadCalendar(), delay)
+        if (delay && this.visible) this.timer = setTimeout(() => this.load(true), delay)
       } catch {
         if (serial === this.calendarSerial) this.calendarError = true
       } finally {

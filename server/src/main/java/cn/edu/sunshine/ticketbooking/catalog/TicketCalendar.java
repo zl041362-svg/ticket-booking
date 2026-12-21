@@ -41,7 +41,7 @@ public class TicketCalendar {
                       Integer minPriceFen, String freeTicketName, LocalDate nextAvailableDate, List<Session> sessions) {}
     public record Session(String sessionCode, OffsetDateTime startsAt, OffsetDateTime endsAt,
                           OffsetDateTime salesCutoffAt, String status, int available, Integer minPriceFen,
-                          String freeTicketName, List<TicketType> ticketTypes) {}
+                          String freeTicketName, List<TicketType> ticketTypes, List<Restrictions.Interval> restrictions) {}
 
     public Search search(String keyword, String date, String availableOnly, String sort) {
         var now = restrictions.now();
@@ -118,10 +118,10 @@ public class TicketCalendar {
             var window = Restrictions.evaluate(now, applicable);
             String reason = window.bookReason(cutoff, quota, !types.isEmpty());
             if ("QUOTA_INSUFFICIENT".equals(reason)) reason = "SOLD_OUT";
-            if (reason != null) return new Session(code, start, end, cutoff, reason, 0, null, null, types);
+            if (reason != null) return new Session(code, start, end, cutoff, reason, 0, null, null, types,window.restrictions());
             var cheapest = types.stream().min(Comparator.comparingInt(TicketType::unitPriceFen)).orElseThrow();
             return new Session(code, start, end, cutoff, "AVAILABLE", quota, cheapest.unitPriceFen(),
-                    cheapest.unitPriceFen() == 0 ? cheapest.name() : null, types);
+                    cheapest.unitPriceFen() == 0 ? cheapest.name() : null, types,window.restrictions());
         }
     }
 
@@ -162,15 +162,14 @@ public class TicketCalendar {
         var end = slots.stream().map(Slot::end).max(Comparator.naturalOrder()).orElseThrow();
         var intervals = new HashMap<Long, List<Restrictions.Interval>>();
         jdbc.sql("""
-                SELECT attraction_id, kind, starts_at, ends_at FROM attraction_closures
+                SELECT attraction_id, kind, starts_at, ends_at,reason,notice FROM attraction_closures
                 WHERE attraction_id IN (:ids) AND starts_at < :end AND ends_at > :first AND ends_at > :now
                   AND published_at_utc <= :utc AND (reopened_at_utc IS NULL OR reopened_at_utc > :utc)
                 ORDER BY starts_at, ends_at
                 """).param("ids", ids).param("end", end.toLocalDateTime()).param("first", first.atStartOfDay())
                 .param("now", now.toLocalDateTime()).param("utc", utc).query(rs -> {
                     intervals.computeIfAbsent(rs.getLong("attraction_id"), ignored -> new ArrayList<>())
-                            .add(new Restrictions.Interval(rs.getString("kind"), readTicketingTime(rs, "starts_at"),
-                                    readTicketingTime(rs, "ends_at")));
+                            .add(Restrictions.interval(rs));
                 });
         for (var slot : slots) {
             var key = new Key(slot.site(), slot.start().toLocalDate());

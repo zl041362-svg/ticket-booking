@@ -56,6 +56,10 @@
 
     <view v-if="sessionReady && !pending" class="booking-card">
       <text class="section-title">选票并预订</text>
+      <view v-for="(restriction,i) in restrictions" :key="i" class="notice">
+        <text>{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }} {{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }}</text>
+        <text>{{ restriction.reason }} · {{ restriction.notice }}</text>
+      </view>
       <text v-if="typesBusy" class="muted">正在读取票种…</text>
       <view v-else-if="typesError">
         <text class="notice">{{ typesError }}</text>
@@ -139,6 +143,7 @@ export default {
   props: {
     sessionCode: { type: String, required: true },
     bookReason: { type: String, default: '' },
+    restrictions: { type: Array, default: () => [] },
     sessionReady: { type: Boolean, required: true },
     available: { type: Number, required: true },
     initialQuantity: { type: Number, default: 1 },

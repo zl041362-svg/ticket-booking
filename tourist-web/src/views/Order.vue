@@ -127,6 +127,11 @@ load()
         <p>{{when(order.startsAt)}} – {{time(order.endsAt)}} · 北京时间</p>
         <p>{{order.ticketTypeName}}　{{money(order.unitPriceFen)}} × {{order.quantity}} 张</p>
         <p>{{order.refundRule}}</p>
+        <div v-for="(restriction,i) in order.restrictions||[]" :key="i" class="notice">
+          <b>{{restriction.kind==='SALES_PAUSE'?'暂停销售':'临时闭园'}} · {{when(restriction.start)}} 至 {{when(restriction.end)}}</b>
+          <p>{{restriction.reason}} · {{restriction.notice}}</p>
+          <p v-if="restriction.kind==='SALES_PAUSE'">原待付订单在原期限内可付款，原电子票按原时段使用。</p>
+        </div>
         <div class="line total"><b>成交总额</b><strong class="price">{{money(order.totalPriceFen)}}</strong></div>
         <div class="line"><small>订单号 {{no}}</small><button @click="copy(no).then(s=>tip=s)">复制订单号</button></div>
         <small>下单时间 {{when(order.createdAt)}}</small>

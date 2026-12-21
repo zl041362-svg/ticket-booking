@@ -51,7 +51,7 @@ class VisitSessionReader {
                 readTicketingTime(row, "starts_at"),
                 readTicketingTime(row, "ends_at"),
                 readTicketingTime(row, "sales_cutoff_at"),
-                readQuota(row), reason == null, reason, window.until(cutoff));
+                readQuota(row), reason == null, reason, window.until(cutoff),window.restrictions());
     }
 
     static OffsetDateTime readTicketingTime(ResultSet row, String column) throws SQLException {

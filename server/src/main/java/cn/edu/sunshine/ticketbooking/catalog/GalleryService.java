@@ -29,15 +29,17 @@ public class GalleryService {
     private final GalleryStorage storage;
     private final AccountService accounts;
     private final Clock clock;
+    private final Restrictions restrictions;
 
     GalleryService(JdbcTemplate db, ObjectMapper json, AttractionCatalog catalog, GalleryStorage storage,
-                   AccountService accounts, Clock clock) {
+                   AccountService accounts, Clock clock, Restrictions restrictions) {
         this.db = db;
         this.json = json;
         this.catalog = catalog;
         this.storage = storage;
         this.accounts = accounts;
         this.clock = clock;
+        this.restrictions = restrictions;
     }
 
     public record Image(String id, String alt, String url, String thumbnailUrl) {}
@@ -48,7 +50,8 @@ public class GalleryService {
         }
     }
     public record Gallery(long version, String coverId, List<Managed> images) {}
-    public record Detail(@JsonUnwrapped AttractionCatalog.Attraction attraction, String coverUrl, List<Image> images) {}
+    public record Detail(@JsonUnwrapped AttractionCatalog.Attraction attraction, String coverUrl, List<Image> images,
+                         List<Restrictions.Interval> restrictions) {}
     record Media(String mime, byte[] bytes) {}
 
     private static Image image(String id, String alt) {
@@ -82,7 +85,7 @@ public class GalleryService {
                 SELECT i.id, i.alt FROM attraction_images i JOIN attractions a ON i.attraction_id=a.id
                 WHERE a.code=? AND i.status='PUBLISHED' ORDER BY i.sort_order
                 """, (rs, n) -> image(rs.getString(1), rs.getString(2)), code);
-        return new Detail(attraction, covers().get(code), images);
+        return new Detail(attraction, covers().get(code), images,restrictions.forAttraction(code));
     }
 
     @Transactional(readOnly = true)

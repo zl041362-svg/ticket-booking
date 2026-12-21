@@ -41,6 +41,11 @@
           <text class="muted">价格取自下单时的订单快照，不随后台改价变化。</text>
           <text class="muted">付款期限 {{ dateTime(order.payDeadlineAt) }} · 北京时间</text>
           <text class="muted">{{ order.refundRule }}</text>
+          <view v-for="(restriction,i) in order.restrictions || []" :key="i" class="notice">
+            <text>{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }} {{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }}</text>
+            <text>{{ restriction.reason }} · {{ restriction.notice }}</text>
+            <text v-if="restriction.kind === 'SALES_PAUSE'">原订单在原期限内可付款，原票按原入园时段使用。</text>
+          </view>
         </view>
 
         <view v-if="order.status === 'PENDING_PAYMENT'" class="card pay-card">

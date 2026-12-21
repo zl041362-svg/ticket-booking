@@ -48,7 +48,7 @@ class MockPaymentRepository {
                 """).param("number", order.orderNo())
                 .query((row, index) -> new OrderIssuance.Ticket(row.getString("ticket_code"),
                         row.getString("status"), order.attractionName(), order.startsAt(), order.endsAt(),
-                        row.getInt("ordinal"), false, false, null, null, null, null))
+                        row.getInt("ordinal"), false, false, null, null, null, null,List.of()))
                 .list();
     }
 

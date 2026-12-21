@@ -92,7 +92,9 @@ function buildError(status, data) {
     message = preferredCodeMessages[code] || detail || codeMessages[code] || fallbackMessages[status]
       || `票务服务暂不可用（HTTP ${status}），请重试。`
   }
-  return new AdminRequestError(message, { status, code, detail, notImplemented })
+  const error = new AdminRequestError(message, { status, code, detail, notImplemented })
+  if (data?.latestPreview) error.latestPreview = data.latestPreview
+  return error
 }
 
 async function request(path, { method = 'GET', body, token, query, image = false, multipart = false } = {}) {
@@ -131,6 +133,10 @@ async function request(path, { method = 'GET', body, token, query, image = false
 
 export function sessionBatch(token, path, body) {
   return request('/admin/session-batches' + path, { token, body, method: body ? 'POST' : 'GET' })
+}
+
+export function closureRequest(token, path = '', options = {}) {
+  return request('/admin/closures' + path, { ...options, token })
 }
 
 function galleryPath(code) {

@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AttractionAdmin from './views/AttractionAdmin.vue'
 import CheckerAdmin from './views/CheckerAdmin.vue'
 import CheckerDesk from './views/CheckerDesk.vue'
+import ClosureAdmin from './views/ClosureAdmin.vue'
 import OperationLogAdmin from './views/OperationLogAdmin.vue'
 import OrderDesk from './views/OrderDesk.vue'
 import RefundDesk from './views/RefundDesk.vue'
@@ -19,6 +20,7 @@ const pages = [
   { key: 'checker', label: '核销台' },
   { key: 'attractions', label: '景点维护' },
   { key: 'session-admin', label: '场次与票额' },
+  { key: 'closures', label: '闭园与跟进' },
   { key: 'ticket-types', label: '票种与价格' },
   { key: 'checkers', label: '核销员管理' },
   { key: 'logs', label: '操作日志' },
@@ -177,6 +179,7 @@ onUnmounted(() => activeRequest?.abort())
       <CheckerDesk v-if="activePage === 'checker'" />
       <AttractionAdmin v-if="activePage === 'attractions'" />
       <SessionAdmin v-if="activePage === 'session-admin'" />
+      <ClosureAdmin v-if="activePage === 'closures'" @open-order="openOrderFromReport" />
       <TicketTypeAdmin v-if="activePage === 'ticket-types'" />
       <CheckerAdmin v-if="activePage === 'checkers'" />
       <OperationLogAdmin v-if="activePage === 'logs'" />

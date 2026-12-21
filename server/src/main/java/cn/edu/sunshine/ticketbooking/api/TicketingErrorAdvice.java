@@ -6,6 +6,7 @@ import cn.edu.sunshine.ticketbooking.auth.AccountController;
 import cn.edu.sunshine.ticketbooking.auth.CheckerController;
 import cn.edu.sunshine.ticketbooking.catalog.AdminCatalogController;
 import cn.edu.sunshine.ticketbooking.catalog.SessionBatchController;
+import cn.edu.sunshine.ticketbooking.catalog.ClosureController;
 import cn.edu.sunshine.ticketbooking.catalog.AttractionController;
 import cn.edu.sunshine.ticketbooking.catalog.GalleryController;
 import cn.edu.sunshine.ticketbooking.catalog.NearbyController;
@@ -31,13 +32,13 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 @RestControllerAdvice(assignableTypes = {AccountController.class, CheckerController.class,
         AttractionController.class, AdminCatalogController.class, SessionBatchController.class, AdminCheckerController.class,
         OperationLogController.class, TicketOrderController.class, RefundController.class, TicketRedemptionController.class,
-        GalleryController.class, NearbyController.class, ReportController.class, VisitorMessageController.class})
+        GalleryController.class, NearbyController.class, ReportController.class, VisitorMessageController.class, ClosureController.class})
 class TicketingErrorAdvice {
     @ExceptionHandler(TicketingException.class)
     ResponseEntity<Problem> ticketing(TicketingException exception) {
         return ResponseEntity.status(exception.status()).cacheControl(CacheControl.noStore())
                 .body(new Problem(exception.status().value(), exception.code(), exception.getMessage(),
-                        exception.latestOffer(), exception.nextBoundaryAt()));
+                        exception.latestOffer(), exception.nextBoundaryAt(), exception.latestPreview()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
@@ -76,5 +77,5 @@ class TicketingErrorAdvice {
     }
 
     @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
-    record Problem(int status, String code, String detail, Object latestOffer, java.time.OffsetDateTime nextBoundaryAt) { }
+    record Problem(int status, String code, String detail, Object latestOffer, java.time.OffsetDateTime nextBoundaryAt, Object latestPreview) { }
 }

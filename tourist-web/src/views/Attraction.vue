@@ -75,8 +75,10 @@ function next() {
   go(viewer.value?'/confirm':'/login?to=confirm')
 }
 const back=computed(()=>'/attraction/'+code+'?date='+form.date)
-const deadline=computed(()=>Math.min(...(day.value?.sessions||[]).filter(s=>s.open).map(s=>Date.parse(s.salesCutoffAt))))
-watch(now,(value,prev)=>{if(prev<deadline.value && value>=deadline.value && !busy.value && !sending.value)load()})
+const boundaries=computed(()=>(day.value?.sessions||[]).flatMap(s=>[
+  ...(s.open?[s.salesCutoffAt]:[]),...(s.restrictions||[]).flatMap(r=>[r.start,r.end])
+]).map(Date.parse).filter(Number.isFinite))
+watch(now,(value,prev)=>{if(boundaries.value.some(boundary=>prev<boundary&&value>=boundary)&&!busy.value&&!sending.value)load()})
 function finish(order,body){
   if(!matchesRequest(order,body))throw new Error('返回订单与请求不一致，请回查')
   save(key,null)
@@ -129,6 +131,10 @@ else load()
         <p v-if="site.description">{{site.description}}</p>
         <p>开放时间 · {{site.openingHours || '以当日场次为准'}}</p>
         <p v-if="site.notice" class="notice">公告与入园须知 · {{site.notice}}</p>
+        <div v-for="(restriction,i) in site.restrictions||[]" :key="i" class="notice">
+          <b>{{restriction.kind==='SALES_PAUSE'?'暂停销售':'临时闭园'}} · {{when(restriction.start)}} 至 {{when(restriction.end)}}</b>
+          <p>{{restriction.reason}} · {{restriction.notice}}</p>
+        </div>
         <p v-if="site.refundRule">退票说明 · {{site.refundRule}}</p>
         <template v-if="confirm && slot">
           <strong>{{form.date}}　{{time(slot.startsAt)}} – {{time(slot.endsAt)}}</strong>
@@ -169,6 +175,7 @@ else load()
           <button v-for="s in day.sessions" :key="s.sessionCode" class="option" :aria-pressed="form.slot===s.sessionCode" :disabled="!s.open" @click="select(s,true)">
             <b>{{time(s.startsAt)}} – {{time(s.endsAt)}}</b>　{{s.price}} {{s.open?'· 余 '+s.available+' 张':''}}
             <small>停售 {{when(s.salesCutoffAt)}}</small>
+            <small v-for="(restriction,i) in s.restrictions||[]" :key="i">{{restriction.kind==='SALES_PAUSE'?'暂停销售':'临时闭园'}} {{when(restriction.start)}} 至 {{when(restriction.end)}} · {{restriction.reason}}</small>
           </button>
         </template>
         <template v-if="slot">

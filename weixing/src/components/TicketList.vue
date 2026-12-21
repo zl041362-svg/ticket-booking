@@ -22,6 +22,10 @@
     <view v-else-if="usedCount > 0" class="notice">
       本单已核销 {{ usedCount }}/{{ ticketCount }} 张；已核销票码不可重复出示。
     </view>
+    <view v-for="(restriction,i) in (sortedTickets[0]?.restrictions || [])" :key="i" class="notice">
+      <text>{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }} {{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }}</text>
+      <text>{{ restriction.reason }} · {{ restriction.notice }}</text>
+    </view>
 
     <view class="row issued-row">
       <text class="issued-title">电子票</text>

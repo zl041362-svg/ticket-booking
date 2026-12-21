@@ -46,7 +46,7 @@ class TicketRedemptionService {
                 ticket.startsAt(), ticket.endsAt(), ticket.ticketStatus(), denial == null,
                 denial == null ? null : denial.code(), denial == null ? null : denial.detail(),
                 denial == null, denial == null ? null : denial.code(), boundary(w, ticket.startsAt(), ticket.endsAt()),
-                ticket.ordinal(), ticket.ticketCount());
+                ticket.ordinal(), ticket.ticketCount(),w.restrictions());
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
@@ -205,7 +205,8 @@ class TicketRedemptionService {
     record Preview(String ticketCode, String orderNo, String attractionCode, String attractionName,
                    OffsetDateTime startsAt, OffsetDateTime endsAt, String ticketStatus,
                    boolean canConfirm, String code, String detail, boolean canRedeem,
-                   String redeemReason, OffsetDateTime nextBoundaryAt, int ordinal, int ticketCount) { }
+                   String redeemReason, OffsetDateTime nextBoundaryAt, int ordinal, int ticketCount,
+                   java.util.List<Restrictions.Interval> restrictions) { }
     record Receipt(String redemptionNo, String requestId, String ticketCode, String orderNo, String attractionCode,
                    String checkerUsername, OffsetDateTime redeemedAt, int usedCount, int ticketCount, boolean replayed) { }
 }

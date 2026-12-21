@@ -28,6 +28,11 @@
         </view>
         <button v-if="nextOrdinal" class="btn primary block mt" @tap="switchTicket(nextOrdinal)">下一张未用票 · 第 {{ nextOrdinal }} 张</button>
       </view>
+      <view v-for="(restriction,i) in restrictions" :key="i" class="card">
+        <text class="section-title">{{ restriction.kind === 'SALES_PAUSE' ? '暂停销售' : '临时闭园' }}</text>
+        <text class="notice">{{ dateTime(restriction.start) }} 至 {{ dateTime(restriction.end) }}</text>
+        <text class="muted">{{ restriction.reason }} · {{ restriction.notice }}</text>
+      </view>
       <view v-if="blocked" class="card blocked-card">
         <view class="row">
           <text class="section-title">{{ blockedTitle }}</text>
@@ -126,6 +131,7 @@ export default {
       error: '',
       verifying: true,
       verifyNote: '',
+      restrictions: [],
       useState: '',
       blocked: false,
       blockedTitle: '',
@@ -201,6 +207,7 @@ export default {
       clearInterval(this.sessionTimer)
       this.ticketCode = ''
       this.verifyNote = ''
+      this.restrictions = []
       this.validUntil = 0
       this.verifiedToken = ''
       this.nextOrdinal = 0
@@ -267,6 +274,7 @@ export default {
         this.endsAt = ticket.endsAt
         this.ordinal = ticket.ordinal
         this.status = ticket.status
+        this.restrictions = Array.isArray(ticket.restrictions) ? ticket.restrictions : []
         const order = orderRes && orderRes.statusCode === 200 && validOrder(orderRes.data) &&
           orderRes.data.orderNo.toUpperCase() === this.orderNo.toUpperCase() ? orderRes.data : null
         if (!order || res.data.tickets.length !== order.quantity ||

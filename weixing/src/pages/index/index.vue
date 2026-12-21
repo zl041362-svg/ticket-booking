@@ -79,6 +79,7 @@
       :same-day="sameDay"
       :schedule-state="scheduleState"
       :book-reason="session?.bookReason || ''"
+      :restrictions="session?.restrictions || []"
       @quota-changed="refreshAll"
     />
 

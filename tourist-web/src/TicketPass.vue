@@ -59,7 +59,11 @@ async function copyCode(){
     <b>{{ticket.attractionName}} · 第 {{ticket.ordinal}} / {{tickets.length}} 张</b>
     <p>{{when(ticket.startsAt)}} 至 {{when(ticket.endsAt)}}</p>
     <strong class="pill">{{reason}}</strong>
-    <p v-if="ticket.closureStartsAt">临时闭园 {{when(ticket.closureStartsAt)}} 至 {{when(ticket.closureEndsAt)}}</p>
+    <div v-for="(restriction,i) in ticket.restrictions||[]" :key="i" class="notice">
+      <b>{{restriction.kind==='SALES_PAUSE'?'暂停销售':'临时闭园'}} {{when(restriction.start)}} 至 {{when(restriction.end)}}</b>
+      <p>{{restriction.reason}} · {{restriction.notice}}</p>
+    </div>
+    <p v-if="ticket.closureStartsAt && !ticket.restrictions?.length">临时闭园 {{when(ticket.closureStartsAt)}} 至 {{when(ticket.closureEndsAt)}}</p>
     <template v-if="qr">
       <svg class="qr" :viewBox="qr.box" shape-rendering="crispEdges" role="img" aria-label="入园二维码">
         <rect x="-4" y="-4" width="100%" height="100%" fill="white"/><path :d="qr.path"/>

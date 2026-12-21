@@ -9,5 +9,6 @@ public record OrderIssuance(String orderNo, Payment payment, List<Ticket> ticket
     public record Ticket(String ticketCode, String status, String attractionName,
                          OffsetDateTime startsAt, OffsetDateTime endsAt, int ordinal, boolean canDisplayCode,
                          boolean canRedeem, String redeemReason, OffsetDateTime nextBoundaryAt,
-                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt) { }
+                         OffsetDateTime closureStartsAt, OffsetDateTime closureEndsAt,
+                         List<cn.edu.sunshine.ticketbooking.catalog.Restrictions.Interval> restrictions) { }
 }

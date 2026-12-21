@@ -6,9 +6,15 @@ public class TicketingException extends RuntimeException {
     private final HttpStatus status;
     private final String code;
     private Object latestOffer;
+    private Object latestPreview;
     private java.time.OffsetDateTime nextBoundaryAt;
 
     public Object latestOffer() { return latestOffer; }
+    public Object latestPreview() { return latestPreview; }
+    public TicketingException preview(Object preview) {
+        latestPreview = preview;
+        return this;
+    }
     public java.time.OffsetDateTime nextBoundaryAt() { return nextBoundaryAt; }
     public TicketingException boundary(java.time.OffsetDateTime next) {
         nextBoundaryAt = next;

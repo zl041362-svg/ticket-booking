@@ -196,8 +196,10 @@ public class MessageDelivery {
         boolean ended = !local.isBefore(closure.to()) || (closure.reopened()!=null && !now.isBefore(closure.reopened()));
         if ("CLOSURE".equals(task.type())) {
             if (ended || !"PUBLISHED".equals(closure.event())) return skip(task.id());
+            String action = pending ? "原订单暂不可付款，可主动取消或等待原期限。" :
+                    "闭园期间暂停入园，其他时段请按原票有效时间与实时状态使用。";
             return new Notice("景点临时闭园", order.name()+"闭园时段 "+format(closure.from())+" 至 "+
-                    format(closure.to())+"（北京时间）。原因："+closure.reason()+"。请查看订单及票面最新状态。","ORDER");
+                    format(closure.to())+"（北京时间）。原因："+closure.reason()+"。"+action,"ORDER");
         }
         // A recovery applies only at an actual release, and is obsolete while another relevant restriction remains.
         if (!ended || "PUBLISHED".equals(closure.event()) || !activeIntervals(order, now).isEmpty()
@@ -218,7 +220,9 @@ public class MessageDelivery {
                     AND r.message_type='RECOVERY' AND r.state='SENT' AND r.event_at_utc >= c.event_at_utc)
                 """).params(order.id(),task.eventAt()).query(Long.class).single();
         if (unresolved == 0) return skip(task.id());
-        return new Notice("闭园限制已解除",order.name()+"相关临时闭园限制已解除，请按原订单期限和票面状态继续操作。","ORDER");
+        String action = pending ? "原待支付订单可在 "+format(order.deadline().plusHours(8))+"（北京时间）前继续付款。" :
+                "原未用电子票可在 "+format(order.start())+" 至 "+format(order.end())+"（北京时间）按实时票面状态入园。";
+        return new Notice("闭园限制已解除",order.name()+"相关临时闭园限制已解除。"+action,"ORDER");
     }
 
     private static String format(LocalDateTime value) { return value.format(DISPLAY); }

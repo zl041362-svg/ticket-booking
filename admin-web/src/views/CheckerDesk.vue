@@ -523,6 +523,11 @@ onUnmounted(() => {
           <div><dt>入园时段</dt><dd>{{ formatDateTime(preview.startsAt) }} 至 {{ formatDateTime(preview.endsAt) }}</dd></div>
           <div><dt>票状态</dt><dd>{{ ticketStatusLabel }}<span class="ticket-code">{{ preview.ticketCode }}</span></dd></div>
         </dl>
+        <div v-for="(restriction,i) in preview.restrictions||[]" :key="i" class="notice">
+          <strong>{{restriction.kind==='SALES_PAUSE'?'暂停销售':'临时闭园'}}</strong>
+          <p>{{formatDateTime(restriction.start)}} 至 {{formatDateTime(restriction.end)}} · {{restriction.reason}}</p>
+          <p>{{restriction.notice}}</p>
+        </div>
 
         <div v-if="!preview.canConfirm" class="notice error" role="alert">
           <strong>当前不可核销</strong>
