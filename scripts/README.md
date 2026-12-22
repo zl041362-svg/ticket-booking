@@ -13,6 +13,7 @@
 | M5.6 周边推荐 | [模拟地点及真实票务 HTTP](test/m56/Verify-M56Http.mjs) · [微信组件逻辑](test/m56/Check-M56Nearby.mjs) · [真实高德与微信真机](test/m56/Verify-M56Live.mjs) · [运行配置与复跑](<../docs/M5.6/接口与复跑.md>) |
 | M5.7 站内消息 | [升级、停扫与重启、跨端 HTTP](test/m57/Verify-M57Live.mjs) · [接口与复跑](<../docs/M5.7/接口与复跑.md>) · [验收记录](<../docs/M5.7/验收记录.md>) |
 | M5.8 临时闭园与跟进 | [真实发布、重启及恢复联调](test/m58/Verify-M58Live.mjs) · [接口与复跑](<../docs/M5.8/接口与复跑.md>) · [验收记录](<../docs/M5.8/验收记录.md>) |
+| M5.9 联合验收 | [竞争证据归集、升级恢复、跨端和设备脚本](test/m59/) · [复建与复跑](<../docs/M5.9/复建与复跑.md>) · [性能协议与原始采样](<../docs/M5.9/性能验收.md>) |
 | `deploy/` | `Test-Environment.ps1` 检查本机依赖和可选的微信 CLI |
 | 现有验收入口 | 根级 M3、M4 验收脚本、`Check-M41DeliveryPages.cjs` 及 `m42/` 按归档路径复验 |
 
