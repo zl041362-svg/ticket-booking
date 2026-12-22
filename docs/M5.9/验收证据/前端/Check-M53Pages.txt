@@ -1,0 +1,35 @@
+# M5.3 WeChat page logic checks
+# Network and uni platform APIs are simulated; no IDE/ports/services are used.
+(node:54624) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/lz/Desktop/demo/ticket-booking/%E8%8D%89%E7%A8%BF/M5.9/candidate-470868c/weixing/src/services/booking.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\lz\Desktop\demo\ticket-booking\草稿\M5.9\candidate-470868c\weixing\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS W1-1 index 首页“我的电子票”进入已付列表 | url=/pages/orders/orders?tickets=1
+PASS W1-2 attractions 顶部入口与订单号直达电子票 | myTickets=orders?tickets=1; openTickets keeps orderNo when present
+PASS W1-3 orders?tickets=1 默认只查 PAID 并进入电子票页 | group=PAID, filter=2, items=1, open=/pages/tickets/tickets
+PASS W1-4 普通 orders 入口仍查 ALL 并进入订单详情 | group=ALL, filter=0, open=/pages/order/order
+PASS W2-1 attractions 退出登录清本地会话与最近订单展示 | session cleared; viewer/lookupOrderNo/latestOrder/latestOrderNo empty
+PASS W2-2 attractions 会话过期后刷新清空私有展示 | expired session rejected; private display fields cleared
+PASS W2-3 orders 会话过期 onShow 清空列表与游标 | items=0, cursor=null, no extra request
+PASS W2-4 orders 请求中会话过期丢弃迟到数据 | late rows discarded; error=登录状态已变化，请重新登录。
+PASS W2-5 tickets 会话过期 onShow 清空出票与订单 | issuance/order/orderNo/input cleared; needsLogin=true
+PASS W2-6 tickets 401 清会话与私有数据 | 401 clears session and issuance/order
+PASS W2-7 ticket onHide/无会话核对时清票码与矩阵 | hide clears code/matrix/nextOrdinal; no session blocks
+PASS W2-8 order onShow 会话过期清空订单/出票/退票状态 | order/issuance/refund/refundLatest/attempt all null
+PASS W2-9 order 页面内过期(activeViewer)清空私有字段 | all private fields cleared in activeViewer expiry
+PASS W2-10 order 页面内过期后换号登录不会闪现旧订单 | old order not rendered during re-login load
+PASS W2-11 order 401 清除会话与全部私有字段 | 401 -> session cleared; order/issuance/refund/refundLatest/attempt/refundAttempt cleared
+PASS W2-12 order 切账号后旧账号迟到响应不回填 | late A 200 ignored; B 404 state kept
+PASS W2-13 order 旧请求迟到 401 不注销新账号 | late A 401 ignored; B session and order intact
+PASS W2-14 order onShow 切账号立即清空旧私有字段 | switch to B clears private fields immediately, status=loading
+PASS W3-1 index/attractions/order 的 debug 仅 development 为真 | production debug=false, development debug=true (3 pages)
+PASS W3-2 调试块在模板中带 v-if=debug 守卫 | template guards present (not rendered in Node)
+PASS W4-1 同单下一张未用跳过已用并回绕；可用时可复制 | 1 -> 3 -> 1; used ticket 2 skipped; clipboard 1 call
+PASS W4-2 退票冻结后不显示票码且不能复制 | blocked=退票办理中; matrix/code empty; clipboard unchanged
+PASS W5-1 取消确认框点“暂不取消”不发请求 | modal cancel -> cancellations=0
+PASS W5-2 取消成功关闭订单并展示关闭原因 | HTTP 200 CLOSED; message includes 游客主动取消; requestId=cancel-*
+PASS W5-3 取消遇 5xx 先查单，仍待支付时复用同一请求号重试 | 5xx -> fetch PENDING -> retry same requestId -> CLOSED
+PASS W6-1 驳回后恢复已支付、清未知申请、展示驳回原因与历史 | PAID/USABLE restored; outcome shows 资料不符 + time; history=1; retry allowed
+PASS W6-2 退款执行失败后恢复已支付、展示 REFUND_FAILED 原因 | PAID/USABLE restored; outcome shows 模拟退款渠道失败; retry allowed
+PASS W6-3 生产模板包含退票申请记录（历史）卡片 | template has unconditional refund.history card; fields attemptNo/status/refundNo/applyReason
+# SUMMARY total=28 passed=28 failed=0

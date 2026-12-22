@@ -1,0 +1,155 @@
+{
+  "mode": "trial",
+  "candidate": "a5e53dd073b2937a4c7e1d8f082f748b80344a10",
+  "roundCount": 5,
+  "allTargetsMet": true,
+  "groups": [
+    {
+      "scenario": "home",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 11,
+      "p95RangeMillis": [
+        11,
+        11
+      ],
+      "targetMillis": 300,
+      "targetMet": true,
+      "attempts": 1203,
+      "successes": 1203,
+      "successThroughput": 150.375,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "calendar",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 3,
+      "p95RangeMillis": [
+        3,
+        3
+      ],
+      "targetMillis": 300,
+      "targetMet": true,
+      "attempts": 1739,
+      "successes": 1739,
+      "successThroughput": 217.375,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "orders",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 2,
+      "p95RangeMillis": [
+        2,
+        2
+      ],
+      "targetMillis": 200,
+      "targetMet": true,
+      "attempts": 1966,
+      "successes": 1966,
+      "successThroughput": 245.75,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "query",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 2,
+      "p95RangeMillis": [
+        2,
+        2
+      ],
+      "targetMillis": 50,
+      "targetMet": true,
+      "attempts": 2130,
+      "successes": 2130,
+      "successThroughput": 266.25,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "booking",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 6,
+      "p95RangeMillis": [
+        6,
+        6
+      ],
+      "targetMillis": 150,
+      "targetMet": true,
+      "attempts": 1398,
+      "successes": 1398,
+      "successThroughput": 174.75,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    }
+  ],
+  "rounds": [
+    {
+      "directory": "home-t2-r1",
+      "scenario": "home",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 11,
+      "formalSamples": 1203,
+      "allSamples": 2273,
+      "schema": "m59ed0b436649df4fb983a5",
+      "serverPid": 63892,
+      "renewedSyntheticSessions": 0
+    },
+    {
+      "directory": "calendar-t2-r1",
+      "scenario": "calendar",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 3,
+      "formalSamples": 1739,
+      "allSamples": 3239,
+      "schema": "m591467270bfd154a34bf27",
+      "serverPid": 51524,
+      "renewedSyntheticSessions": 0
+    },
+    {
+      "directory": "orders-t2-r1",
+      "scenario": "orders",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 2,
+      "formalSamples": 1966,
+      "allSamples": 3727,
+      "schema": "m5934b95c4c88a143a28095",
+      "serverPid": 12068,
+      "renewedSyntheticSessions": 0
+    },
+    {
+      "directory": "query-t2-r1",
+      "scenario": "query",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 2,
+      "formalSamples": 2130,
+      "allSamples": 4043,
+      "schema": "m59f4492196278d4bcaa121",
+      "serverPid": 87648,
+      "renewedSyntheticSessions": 0
+    },
+    {
+      "directory": "booking-t2-r1",
+      "scenario": "booking",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 6,
+      "formalSamples": 1398,
+      "allSamples": 2621,
+      "schema": "m5939a394ad3f9245b8baf7",
+      "serverPid": 83128,
+      "renewedSyntheticSessions": 0
+    }
+  ]
+}

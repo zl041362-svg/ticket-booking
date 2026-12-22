@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "result": {
+    "sold": 0,
+    "scene": "QA59D-X06-AM",
+    "amount": 16000,
+    "status": "REFUNDED",
+    "voided": 2,
+    "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+    "tickets": 2,
+    "quantity": 2,
+    "refundNo": "RA-36BE7C4DA32D41E1B75CD3C6D97AD4CD",
+    "reserved": 0,
+    "available": 6,
+    "redemptions": 0,
+    "refundCount": 1,
+    "paymentCount": 1,
+    "refundAmount": 16000,
+    "refundStatus": "SUCCEEDED"
+  }
+}

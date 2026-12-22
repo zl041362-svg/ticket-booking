@@ -1,0 +1,264 @@
+{
+  "checks": [
+    {
+      "name": "T02 两端同日余十票，图片顺序与独立封面一致",
+      "detail": {
+        "available": 10,
+        "priceFen": 5000,
+        "images": 2
+      }
+    },
+    {
+      "name": "T02 真实坏图响应后仍成交六张学生票，两端余四票七十元起",
+      "detail": {
+        "before": [
+          10,
+          5000
+        ],
+        "after": [
+          4,
+          7000
+        ],
+        "paid": 30000
+      }
+    }
+  ],
+  "layouts": [],
+  "events": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/bdf4616a-cc93-404c-8486-c31c19e03aa5",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/bdf4616a-cc93-404c-8486-c31c19e03aa5",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 404,
+      "injected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 404,
+      "injected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/bdf4616a-cc93-404c-8486-c31c19e03aa5",
+      "status": 404,
+      "injected": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-50D77B1013AD4EABB3DE9B1F7676B428",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/orders/TB-50D77B1013AD4EABB3DE9B1F7676B428/mock-payment",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-50D77B1013AD4EABB3DE9B1F7676B428",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-50D77B1013AD4EABB3DE9B1F7676B428/issuance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-50D77B1013AD4EABB3DE9B1F7676B428/refund",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY/calendar",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59-GALLERY",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/8339a818-abae-482b-85b2-8a114fe518d2",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/media/bdf4616a-cc93-404c-8486-c31c19e03aa5",
+      "status": 200
+    }
+  ],
+  "device": "WeChat developer tools simulator",
+  "failure": null
+}

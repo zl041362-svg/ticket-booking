@@ -1,0 +1,150 @@
+{
+  "mode": "trial",
+  "candidate": "470868ca1292f1c21302dc9b7038e4314c484287",
+  "roundCount": 5,
+  "allTargetsMet": true,
+  "groups": [
+    {
+      "scenario": "home",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 14,
+      "p95RangeMillis": [
+        14,
+        14
+      ],
+      "targetMillis": 300,
+      "targetMet": true,
+      "attempts": 1090,
+      "successes": 1090,
+      "successThroughput": 136.25,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "calendar",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 4,
+      "p95RangeMillis": [
+        4,
+        4
+      ],
+      "targetMillis": 300,
+      "targetMet": true,
+      "attempts": 1595,
+      "successes": 1595,
+      "successThroughput": 199.375,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "orders",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 3,
+      "p95RangeMillis": [
+        3,
+        3
+      ],
+      "targetMillis": 200,
+      "targetMet": true,
+      "attempts": 1847,
+      "successes": 1847,
+      "successThroughput": 230.875,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "query",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 2,
+      "p95RangeMillis": [
+        2,
+        2
+      ],
+      "targetMillis": 50,
+      "targetMet": true,
+      "attempts": 2047,
+      "successes": 2047,
+      "successThroughput": 255.875,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    },
+    {
+      "scenario": "booking",
+      "threads": 2,
+      "rounds": 1,
+      "p95MedianMillis": 7,
+      "p95RangeMillis": [
+        7,
+        7
+      ],
+      "targetMillis": 150,
+      "targetMet": true,
+      "attempts": 1375,
+      "successes": 1375,
+      "successThroughput": 171.875,
+      "unexpectedErrors": 0,
+      "businessRejections": 0
+    }
+  ],
+  "rounds": [
+    {
+      "directory": "home-t2-r1",
+      "scenario": "home",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 14,
+      "formalSamples": 1090,
+      "allSamples": 1991,
+      "schema": "m593a46e1d892c844f98d30",
+      "serverPid": 25796
+    },
+    {
+      "directory": "calendar-t2-r1",
+      "scenario": "calendar",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 4,
+      "formalSamples": 1595,
+      "allSamples": 2934,
+      "schema": "m5982d86ef46eff495ba677",
+      "serverPid": 76392
+    },
+    {
+      "directory": "orders-t2-r1",
+      "scenario": "orders",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 3,
+      "formalSamples": 1847,
+      "allSamples": 3391,
+      "schema": "m592fdb7dc069db46fa92ae",
+      "serverPid": 59876
+    },
+    {
+      "directory": "query-t2-r1",
+      "scenario": "query",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 2,
+      "formalSamples": 2047,
+      "allSamples": 3896,
+      "schema": "m594b8c3e468c31455cb4b0",
+      "serverPid": 73256
+    },
+    {
+      "directory": "booking-t2-r1",
+      "scenario": "booking",
+      "threads": 2,
+      "repeat": 1,
+      "p95Millis": 7,
+      "formalSamples": 1375,
+      "allSamples": 2563,
+      "schema": "m59ed1e03bb0a1d4a20be0c",
+      "serverPid": 49920
+    }
+  ]
+}

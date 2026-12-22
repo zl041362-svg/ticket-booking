@@ -22,10 +22,10 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def drive(directory, java, jmeter):
+def drive(directory, java, jmeter, plan=None, jmx=None):
     import psutil
 
-    plan = Path(__file__).resolve().parent
+    plan = Path(plan).resolve() if plan else Path(__file__).resolve().parent
     config = read_json(directory / "params.json")
     properties = {
         **config["jmeter"],
@@ -42,7 +42,7 @@ def drive(directory, java, jmeter):
     }
     args = [
         str(java), "-Xms256m", "-Xmx768m", "-jar", str(jmeter), "-n",
-        "-t", str(plan / "performance.jmx"), "-l", "samples.jtl", "-j", "jmeter.log",
+        "-t", str(jmx or (plan / "performance.jmx")), "-l", "samples.jtl", "-j", "jmeter.log",
         *(f"-J{k}={v}" for k, v in properties.items()),
     ]
     write_json(directory / "jmeter-command.json", args)

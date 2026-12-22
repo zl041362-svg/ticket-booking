@@ -6,7 +6,7 @@
 #           -RunRoot  = <RepoRoot>/草稿/M5.5/复跑.
 # Other machines: pass -MySqlBin (MySQL bin dir), -JavaHome (JDK 17), -VerifyScript to override defaults;
 #                 node.exe must be on PATH; -RepoRoot/-RunRoot are explicit when scripts live elsewhere.
-# Optional -SnapshotDataPath points to a stopped, isolated m55verify data directory. It is copied,
+# Optional -SnapshotDataPath points to a stopped, isolated data directory containing the selected database. It is copied,
 # together with its sibling media directory, to the new run before MySQL starts.
 [CmdletBinding()]
 param(
@@ -17,6 +17,7 @@ param(
     [string]$JavaHome = 'C:\AboutPATH\jdk-17',
     [string]$VerifyScript = '',
     [string]$SnapshotDataPath = '',
+    [ValidateSet('m55verify','ticket_booking_m31')][string]$DatabaseName = 'm55verify',
     [int]$MySqlPort = 0,
     [int]$HttpPort = 0,
     [switch]$BaselineOk
@@ -73,8 +74,8 @@ New-Item -ItemType Directory -Force -Path $data, $logs, $media | Out-Null
 Push-Location $data
 if ($SnapshotDataPath) {
     $source = (Resolve-Path -LiteralPath $SnapshotDataPath).Path
-    if (!(Test-Path -LiteralPath (Join-Path $source 'm55verify') -PathType Container) -or
-        (Test-Path -LiteralPath (Join-Path $source 'run.pid'))) { throw 'Snapshot must be an offline isolated m55verify database' }
+    if (!(Test-Path -LiteralPath (Join-Path $source $DatabaseName) -PathType Container) -or
+        (Test-Path -LiteralPath (Join-Path $source 'run.pid'))) { throw 'Snapshot must be an offline isolated database with the selected schema' }
     Get-ChildItem -LiteralPath $source -Force | ForEach-Object {
         Copy-Item -LiteralPath $_.FullName -Destination $data -Recurse -Force -ErrorAction Stop
     }
@@ -85,7 +86,7 @@ if ($SnapshotDataPath) {
         }
     }
     $initExit = 0
-    "copied offline m55verify snapshot" | Set-Content -LiteralPath (Join-Path $logs 'mysql-init.log')
+    "copied offline $DatabaseName snapshot" | Set-Content -LiteralPath (Join-Path $logs 'mysql-init.log')
 } else {
     & "$MySqlBin\mysqld.exe" --no-defaults --initialize-insecure --datadir=. --console *> (Join-Path $logs 'mysql-init.log')
     $initExit = $LASTEXITCODE
@@ -115,13 +116,13 @@ try {
     $snapshotSuffix = [guid]::NewGuid().ToString('N').Substring(0,8)
     $dbUser = if ($SnapshotDataPath) { 'm55snap' + $snapshotSuffix } else { 'm55it' }
     $adminUser = if ($SnapshotDataPath) { 'm55admin' + $snapshotSuffix } else { 'm55admin' }
-    $createDatabase = if ($SnapshotDataPath) { '' } else { 'CREATE DATABASE m55verify CHARACTER SET utf8mb4;' }
-    $bootstrap = "CREATE USER '$dbUser'@'127.0.0.1' IDENTIFIED BY '$pw'; $createDatabase GRANT ALL ON m55verify.* TO '$dbUser'@'127.0.0.1'; FLUSH PRIVILEGES;"
+    $createDatabase = if ($SnapshotDataPath) { '' } else { "CREATE DATABASE $DatabaseName CHARACTER SET utf8mb4;" }
+    $bootstrap = "CREATE USER '$dbUser'@'127.0.0.1' IDENTIFIED BY '$pw'; $createDatabase GRANT ALL ON ${DatabaseName}.* TO '$dbUser'@'127.0.0.1'; FLUSH PRIVILEGES;"
     $mysqlArgs = @('--no-defaults', '--protocol=TCP', '-h', '127.0.0.1', '-P', "$MySqlPort", '-u', 'root')
     $bootstrap | & "$MySqlBin\mysql.exe" @mysqlArgs --default-character-set=utf8mb4 -N -B 2> (Join-Path $logs 'bootstrap.err')
     if ($LASTEXITCODE) { throw 'database bootstrap failed' }
 
-    $env:TICKET_DB_URL = "jdbc:mysql://127.0.0.1:$MySqlPort/m55verify"
+    $env:TICKET_DB_URL = "jdbc:mysql://127.0.0.1:$MySqlPort/$DatabaseName"
     $env:TICKET_DB_USER = $dbUser
     $env:TICKET_DB_PASSWORD = $pw
     $env:SPRING_PROFILES_ACTIVE = 'local'
@@ -148,7 +149,7 @@ try {
     # Health can become UP before the ApplicationRunner finishes seeding the administrator.
     $adminReady = $false
     for ($i = 0; $i -lt 40 -and !$app.HasExited; $i++) {
-        $count = & "$MySqlBin\mysql.exe" @mysqlArgs -N -B m55verify -e "SELECT COUNT(*) FROM accounts WHERE username='$adminUser' AND role='ADMIN'" 2>$null
+        $count = & "$MySqlBin\mysql.exe" @mysqlArgs -N -B $DatabaseName -e "SELECT COUNT(*) FROM accounts WHERE username='$adminUser' AND role='ADMIN'" 2>$null
         if ($LASTEXITCODE -eq 0 -and $count -eq '1') { $adminReady = $true; break }
         Start-Sleep -Milliseconds 250
     }
@@ -156,7 +157,7 @@ try {
 
     $evidence = Join-Path $run 'evidence.json'
     $nodeArgs = @($verify, "--base-url=http://127.0.0.1:$HttpPort", "--mysql=$MySqlBin\mysql.exe",
-        "--mysql-port=$MySqlPort", '--db=m55verify', "--user=$dbUser", "--password=$pw",
+        "--mysql-port=$MySqlPort", "--db=$DatabaseName", "--user=$dbUser", "--password=$pw",
         "--admin-user=$adminUser", "--admin-password=$adminPw", "--evidence=$evidence")
     if ($BaselineOk) { $nodeArgs += '--baseline-ok' }
     & $node $nodeArgs 2>&1 | ForEach-Object { "$_" } | Tee-Object -FilePath (Join-Path $logs 'verify.out')

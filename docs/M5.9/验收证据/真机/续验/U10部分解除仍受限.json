@@ -1,0 +1,19 @@
+{
+  "canBook": false,
+  "bookReason": "TEMPORARY_CLOSURE",
+  "restrictions": [
+    "TEMPORARY_CLOSURE"
+  ],
+  "tickets": [
+    {
+      "canDisplayCode": false,
+      "ordinal": 1,
+      "status": "UNUSED"
+    },
+    {
+      "canDisplayCode": false,
+      "ordinal": 2,
+      "status": "UNUSED"
+    }
+  ]
+}

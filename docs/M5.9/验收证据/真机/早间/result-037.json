@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "result": {
+    "order": {
+      "sold": 2,
+      "scene": "QA59D-CAMERA-AM",
+      "amount": 16000,
+      "status": "PAID",
+      "voided": 0,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "tickets": 2,
+      "quantity": 2,
+      "refundNo": null,
+      "reserved": 0,
+      "available": 4,
+      "redemptions": 0,
+      "refundCount": 0,
+      "paymentCount": 1,
+      "refundAmount": 0,
+      "refundStatus": null
+    },
+    "progress": null,
+    "video": {
+      "exists": true,
+      "active": true
+    }
+  }
+}

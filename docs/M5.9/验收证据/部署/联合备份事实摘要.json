@@ -1,0 +1,167 @@
+{
+  "migration": {
+    "versions": [
+      [
+        "1",
+        "-528798418"
+      ],
+      [
+        "2",
+        "1196606053"
+      ],
+      [
+        "3",
+        "-479305960"
+      ],
+      [
+        "4",
+        "376255314"
+      ],
+      [
+        "5",
+        "1790232777"
+      ],
+      [
+        "6",
+        "-2140764759"
+      ],
+      [
+        "7",
+        "-541261360"
+      ],
+      [
+        "8",
+        "-260147220"
+      ],
+      [
+        "9",
+        "-383779957"
+      ],
+      [
+        "10",
+        "143471893"
+      ],
+      [
+        "11",
+        "-642907091"
+      ],
+      [
+        "12",
+        "-459458629"
+      ],
+      [
+        "13",
+        "-1995169847"
+      ],
+      [
+        "14",
+        "-1079894584"
+      ],
+      [
+        "15",
+        "-2050311124"
+      ],
+      [
+        "16",
+        "1790163869"
+      ],
+      [
+        "17",
+        "1339267212"
+      ],
+      [
+        "18",
+        "940712832"
+      ],
+      [
+        "19",
+        "-1655651959"
+      ],
+      [
+        "20",
+        "-147274051"
+      ],
+      [
+        "21",
+        "1137396700"
+      ],
+      [
+        "22",
+        "-697936368"
+      ],
+      [
+        "23",
+        "1553862807"
+      ]
+    ],
+    "repeatables": 6,
+    "failed": 0
+  },
+  "current": {
+    "orders": {
+      "rows": 1,
+      "sha256": "d9cb0b95a82c0c61635897e3279d0b3aef02b1fdebb7e26c09d2345df091245a"
+    },
+    "payments": {
+      "rows": 1,
+      "sha256": "310eda8ec5fb12a058c41cffcd08ac5f14290a4c47c226ecd0b040dca4eb5ff6"
+    },
+    "tickets": {
+      "rows": 2,
+      "sha256": "bcb47437818c2f4112c9fcf91a94fbceed9434078e145619ea16bda497a3638f"
+    },
+    "quota": {
+      "rows": 1,
+      "sha256": "0a2e89ff940316845fee5d7adeb280e0e95feb3c99c899f49878a6aa685b0c31"
+    },
+    "quotaLedger": {
+      "rows": 3,
+      "sha256": "be9b890f79f5beab58b54eea51801ae78f20a59ab1110f4e9a10a05139ba5236"
+    },
+    "closure": {
+      "rows": 1,
+      "sha256": "8292ce07cd50e2f7bf6ebd6c351e759c70a9a5bdc77187f86299f1568cfde47a"
+    },
+    "events": {
+      "rows": 1,
+      "sha256": "4c35c58be9c115770567df86084107a0e2d1219197e3a3f6d64b586252f6e47e"
+    },
+    "handling": {
+      "rows": 1,
+      "sha256": "8890d9336438d0b68ed2f6400e4af2bfc0752813e775582e7b33f83a94962134"
+    },
+    "messages": {
+      "rows": 2,
+      "sha256": "ebf9f3c1dea2ac01bdd9a879903bb30fc63092625e4a43bb234144a32b3fbd99"
+    },
+    "images": {
+      "rows": 2,
+      "sha256": "ec9d884e37b051cc142cddf0ed13670fb3d5ccc520bba12eec2b611604287957"
+    },
+    "galleries": {
+      "rows": 1,
+      "sha256": "b7dac2c01c45e73246f7a908abd09cd272357054a854c841e0d76f6fb05a375d"
+    }
+  },
+  "images": [
+    {
+      "id": "8e834bf0-edbe-49b2-b821-501559106dc5",
+      "alt": "恢复图1",
+      "url": "/api/v1/media/8e834bf0-edbe-49b2-b821-501559106dc5",
+      "thumbnailUrl": "/api/v1/media/8e834bf0-edbe-49b2-b821-501559106dc5?size=thumb",
+      "originalHash": "7d7084fdb9237a45c5ef81268a5c58507536ef2e236bdd6f2bf78744fa1d5d18",
+      "thumbnailHash": "7d2a8188b9a2be9373bf0a3d35981d41688bcd977ad471aad9fc834d8bfe16e9"
+    },
+    {
+      "id": "b79a7126-08a4-4e26-bf07-6bcada7451e4",
+      "alt": "恢复图2",
+      "url": "/api/v1/media/b79a7126-08a4-4e26-bf07-6bcada7451e4",
+      "thumbnailUrl": "/api/v1/media/b79a7126-08a4-4e26-bf07-6bcada7451e4?size=thumb",
+      "originalHash": "058b450daa6d4e5fd45f648367c1d4143833f35cc59b98dc53eee93ee3436ba9",
+      "thumbnailHash": "4bfef3ed6cf9ea74b22188c2c8eaa0f0ef18edeb5a12a7fad9c86b2f23327318"
+    }
+  ],
+  "orderNo": "TB-209F61D221844BB085D257FBE73FF39D",
+  "username": "m59restore",
+  "closureId": "1"
+}

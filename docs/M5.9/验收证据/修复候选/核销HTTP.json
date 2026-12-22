@@ -1,0 +1,2102 @@
+{
+  "at": "2026-12-22T11:50:19.628Z",
+  "mode": "m55",
+  "summary": {
+    "timeAdjust": {
+      "note": "专库夹具：UPDATE ticket_orders 入场时段快照",
+      "windowCheck": "1|1"
+    },
+    "redemptions": 4,
+    "quota": {
+      "before": "20,11,0,9",
+      "after": "20,11,0,9"
+    },
+    "failures": [],
+    "passed": 74,
+    "failed": 0,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "id": "S01 管理员登录",
+      "name": "S01 管理员登录 -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建景点 a",
+      "name": "S01 建景点 a -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建景点 b",
+      "name": "S01 建景点 b -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建场次",
+      "name": "S01 建场次 -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建票种",
+      "name": "S01 建票种 -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 注册游客 a",
+      "name": "S01 注册游客 a -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 游客登录 a",
+      "name": "S01 游客登录 a -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 注册游客 b",
+      "name": "S01 注册游客 b -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 游客登录 b",
+      "name": "S01 游客登录 b -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建核销员 a",
+      "name": "S01 建核销员 a -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 核销员登录 a",
+      "name": "S01 核销员登录 a -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 建核销员 b",
+      "name": "S01 建核销员 b -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S01 核销员登录 b",
+      "name": "S01 核销员登录 b -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 下单 two",
+      "name": "S02 下单 two -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 支付 two",
+      "name": "S02 支付 two -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 出票 two",
+      "name": "S02 出票 two -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 下单 closed",
+      "name": "S02 下单 closed -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 支付 closed",
+      "name": "S02 支付 closed -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 出票 closed",
+      "name": "S02 出票 closed -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 下单 ended",
+      "name": "S02 下单 ended -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 支付 ended",
+      "name": "S02 支付 ended -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 出票 ended",
+      "name": "S02 出票 ended -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 下单 frozen",
+      "name": "S02 下单 frozen -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 支付 frozen",
+      "name": "S02 支付 frozen -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 出票 frozen",
+      "name": "S02 出票 frozen -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 下单 unauth",
+      "name": "S02 下单 unauth -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 支付 unauth",
+      "name": "S02 支付 unauth -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02 出票 unauth",
+      "name": "S02 出票 unauth -> 200",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S02",
+      "name": "旧版请求形状可下单并出票",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S03",
+      "name": "未开场预检拒绝",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S03 未开场确认拒绝",
+      "name": "S03 未开场确认拒绝 -> 409 SESSION_NOT_STARTED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S04 冻结单申请退票",
+      "name": "S04 冻结单申请退票 -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "旧单出票保持兼容形状且有逐票字段",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "窗口内预检通过",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "预检返回票序=1",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "预检返回总数=2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "第二张预检可确认",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "第二张预检票序=2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S05",
+      "name": "预检响应禁止缓存",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06 第一张确认",
+      "name": "S06 第一张确认 -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06",
+      "name": "第一张确认进度 1/2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06",
+      "name": "确认响应禁止缓存",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06 第二张确认",
+      "name": "S06 第二张确认 -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06",
+      "name": "第二张确认进度 2/2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06",
+      "name": "逐票状态 USED/USED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S06",
+      "name": "凭证数=2 且进度流水=1,2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S07",
+      "name": "复扫预检拒绝",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S07 复扫确认拒绝",
+      "name": "S07 复扫确认拒绝 -> 409 TICKET_ALREADY_USED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S07",
+      "name": "复扫后凭证数仍为 2",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08",
+      "name": "同请求重放返回原凭证",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08 同请求换票冲突",
+      "name": "S08 同请求换票冲突 -> 409 REQUEST_CONFLICT",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08",
+      "name": "原标识找回同凭证",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08 其他核销员按原标识查不到",
+      "name": "S08 其他核销员按原标识查不到 -> 404",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08 未知请求标识 404",
+      "name": "S08 未知请求标识 404 -> 404",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S08",
+      "name": "重放与冲突未新增凭证",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S09 未授权景点预检",
+      "name": "S09 未授权景点预检 -> 403 ATTRACTION_NOT_AUTHORIZED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S09 未授权景点确认",
+      "name": "S09 未授权景点确认 -> 403 ATTRACTION_NOT_AUTHORIZED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S09 游客角色拒绝",
+      "name": "S09 游客角色拒绝 -> 403 FORBIDDEN",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S09",
+      "name": "越权未写库",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S10",
+      "name": "手输来源预检通过",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S10 图片来源确认（同一 API）",
+      "name": "S10 图片来源确认（同一 API） -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S11",
+      "name": "闭园预检拒绝",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S11 闭园确认拒绝",
+      "name": "S11 闭园确认拒绝 -> 409 TEMPORARY_CLOSURE",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S11 闭园解除后摄像头来源确认（同一 API）",
+      "name": "S11 闭园解除后摄像头来源确认（同一 API） -> 201",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S12",
+      "name": "截止预检拒绝",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S12 截止确认拒绝",
+      "name": "S12 截止确认拒绝 -> 409 SESSION_ENDED",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S13",
+      "name": "退票冻结预检拒绝",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S13 冻结确认拒绝",
+      "name": "S13 冻结确认拒绝 -> 409 REFUND_FROZEN",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "票额未被核销改变",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "票额流水未被核销新增",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "订单状态流水未被核销新增",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "凭证=4、REDEEMED 事件=4",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "凭证请求标识恰为四笔成功请求",
+      "pass": true,
+      "baselineOnly": false
+    },
+    {
+      "id": "S14",
+      "name": "订单状态未被核销改写",
+      "pass": true,
+      "baselineOnly": false
+    }
+  ],
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/admin/auth/login",
+      "request": {
+        "body": {
+          "username": "m55admin"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55admin",
+        "role": "ADMIN",
+        "expiresAt": "2026-12-23T03:50:16.7356841+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/attractions",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-attr-a",
+          "code": "M55H-0BFF6B65",
+          "name": "M5.5 后端核销测试景区",
+          "region": "测试省核销市",
+          "description": "M5.5 隔离 HTTP 夹具",
+          "openingHours": "08:00-18:00",
+          "notice": "M5.5 核销测试公告",
+          "refundRule": "场次开始前且整单未核销，可申请整单退票。"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "code": "M55H-0BFF6B65",
+        "name": "M5.5 后端核销测试景区",
+        "region": "测试省核销市",
+        "openingHours": "08:00-18:00",
+        "description": "M5.5 隔离 HTTP 夹具",
+        "notice": "M5.5 核销测试公告",
+        "refundRule": "场次开始前且整单未核销，可申请整单退票。",
+        "sessions": [],
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/attractions",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-attr-b",
+          "code": "M55X-0BFF6B65",
+          "name": "M5.5 越权对照景区",
+          "region": "测试省核销市",
+          "description": "M5.5 隔离 HTTP 夹具",
+          "openingHours": "08:00-18:00",
+          "notice": "M5.5 核销测试公告",
+          "refundRule": "场次开始前且整单未核销，可申请整单退票。"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "code": "M55X-0BFF6B65",
+        "name": "M5.5 越权对照景区",
+        "region": "测试省核销市",
+        "openingHours": "08:00-18:00",
+        "description": "M5.5 隔离 HTTP 夹具",
+        "notice": "M5.5 核销测试公告",
+        "refundRule": "场次开始前且整单未核销，可申请整单退票。",
+        "sessions": [],
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/sessions",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-session",
+          "sessionCode": "M55S-0BFF6B65",
+          "attractionCode": "M55H-0BFF6B65",
+          "startsAt": "2026-12-22T20:10:16+08:00",
+          "endsAt": "2026-12-22T21:10:16+08:00",
+          "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+          "capacity": 20,
+          "reason": "M5.5 后端核销夹具"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionCode": "M55H-0BFF6B65",
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "quota": {
+          "capacity": 20,
+          "available": 20,
+          "reserved": 0,
+          "sold": 0
+        },
+        "createdAt": "2026-12-22T19:50:16.822836+08:00",
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/sessions/M55S-0BFF6B65/ticket-types",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-type",
+          "code": "ADULT",
+          "name": "普通票",
+          "unitPriceFen": 8000,
+          "refundPolicyCode": "FULL_REFUND_BEFORE_START"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "sessionCode": "M55S-0BFF6B65",
+        "code": "ADULT",
+        "name": "普通票",
+        "unitPriceFen": 8000,
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "refundPolicyCode": "FULL_REFUND_BEFORE_START",
+        "createdAt": "2026-12-22T19:50:16.844457+08:00",
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "request": {
+        "body": {
+          "username": "m55t0bff6b65a"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55t0bff6b65a",
+        "role": "TOURIST"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "request": {
+        "body": {
+          "username": "m55t0bff6b65a"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55t0bff6b65a",
+        "role": "TOURIST",
+        "expiresAt": "2026-12-23T03:50:17.1217414+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "request": {
+        "body": {
+          "username": "m55t0bff6b65b"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55t0bff6b65b",
+        "role": "TOURIST"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "request": {
+        "body": {
+          "username": "m55t0bff6b65b"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55t0bff6b65b",
+        "role": "TOURIST",
+        "expiresAt": "2026-12-23T03:50:17.36962+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/checkers",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-checker-a",
+          "username": "m55c0bff6b65a",
+          "attractionCodes": [
+            "M55H-0BFF6B65"
+          ]
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55c0bff6b65a",
+        "role": "CHECKER",
+        "attractionCodes": [
+          "M55H-0BFF6B65"
+        ],
+        "createdAt": "2026-12-22T19:50:17.497566+08:00",
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/auth/login",
+      "request": {
+        "body": {
+          "username": "m55c0bff6b65a"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55c0bff6b65a",
+        "role": "CHECKER",
+        "expiresAt": "2026-12-23T03:50:17.6333422+08:00",
+        "authorizedAttractionCodes": [
+          "M55H-0BFF6B65"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/admin/checkers",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-checker-b",
+          "username": "m55c0bff6b65b",
+          "attractionCodes": [
+            "M55X-0BFF6B65"
+          ]
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55c0bff6b65b",
+        "role": "CHECKER",
+        "attractionCodes": [
+          "M55X-0BFF6B65"
+        ],
+        "createdAt": "2026-12-22T19:50:17.766575+08:00",
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/auth/login",
+      "request": {
+        "body": {
+          "username": "m55c0bff6b65b"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "username": "m55c0bff6b65b",
+        "role": "CHECKER",
+        "expiresAt": "2026-12-23T03:50:17.8959857+08:00",
+        "authorizedAttractionCodes": [
+          "M55X-0BFF6B65"
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-order-two",
+          "sessionCode": "M55S-0BFF6B65",
+          "ticketTypeCode": "ADULT",
+          "quantity": 2
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "requestId": "m55h-0BFF6B65-order-two",
+        "status": "PENDING_PAYMENT",
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "ticketTypeCode": "ADULT",
+        "ticketTypeName": "普通票",
+        "quantity": 2,
+        "unitPriceFen": 8000,
+        "totalPriceFen": 16000,
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "createdAt": "2026-12-22T19:50:17.909838+08:00",
+        "payDeadlineAt": "2026-12-22T20:05:16+08:00",
+        "closeReason": null,
+        "closedAt": null,
+        "refundPolicy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "refundedAt": null,
+        "useState": "NOT_PAID",
+        "canPay": true,
+        "payReason": null,
+        "nextBoundaryAt": "2026-12-22T20:05:16+08:00",
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-E3270FF8945B4C8EB299B3BA070C8D08/mock-payment",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-pay-two",
+          "amountFen": 16000
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "payment": {
+          "paymentNo": "PY-FF0F400F845C479F824496888DECC4E0",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:17.932652+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***EED7",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***6707",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-E3270FF8945B4C8EB299B3BA070C8D08/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "payment": {
+          "paymentNo": "PY-FF0F400F845C479F824496888DECC4E0",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:17.932652+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***EED7",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***6707",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-order-closed",
+          "sessionCode": "M55S-0BFF6B65",
+          "ticketTypeCode": "ADULT",
+          "quantity": 2
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "requestId": "m55h-0BFF6B65-order-closed",
+        "status": "PENDING_PAYMENT",
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "ticketTypeCode": "ADULT",
+        "ticketTypeName": "普通票",
+        "quantity": 2,
+        "unitPriceFen": 8000,
+        "totalPriceFen": 16000,
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "createdAt": "2026-12-22T19:50:17.96965+08:00",
+        "payDeadlineAt": "2026-12-22T20:05:16+08:00",
+        "closeReason": null,
+        "closedAt": null,
+        "refundPolicy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "refundedAt": null,
+        "useState": "NOT_PAID",
+        "canPay": true,
+        "payReason": null,
+        "nextBoundaryAt": "2026-12-22T20:05:16+08:00",
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-A65759623B294CA9B1E448A9C70242CC/mock-payment",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-pay-closed",
+          "amountFen": 16000
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "payment": {
+          "paymentNo": "PY-91F9AFC4E0804F958082EEABDF94C484",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:17.985032+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***2A48",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***AAE1",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-A65759623B294CA9B1E448A9C70242CC/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "payment": {
+          "paymentNo": "PY-91F9AFC4E0804F958082EEABDF94C484",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:17.985032+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***2A48",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***AAE1",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-order-ended",
+          "sessionCode": "M55S-0BFF6B65",
+          "ticketTypeCode": "ADULT",
+          "quantity": 2
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-F8BCFFA1E76B4F07AE5157D6B27F0378",
+        "requestId": "m55h-0BFF6B65-order-ended",
+        "status": "PENDING_PAYMENT",
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "ticketTypeCode": "ADULT",
+        "ticketTypeName": "普通票",
+        "quantity": 2,
+        "unitPriceFen": 8000,
+        "totalPriceFen": 16000,
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "createdAt": "2026-12-22T19:50:18.012749+08:00",
+        "payDeadlineAt": "2026-12-22T20:05:16+08:00",
+        "closeReason": null,
+        "closedAt": null,
+        "refundPolicy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "refundedAt": null,
+        "useState": "NOT_PAID",
+        "canPay": true,
+        "payReason": null,
+        "nextBoundaryAt": "2026-12-22T20:05:16+08:00",
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-F8BCFFA1E76B4F07AE5157D6B27F0378/mock-payment",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-pay-ended",
+          "amountFen": 16000
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-F8BCFFA1E76B4F07AE5157D6B27F0378",
+        "payment": {
+          "paymentNo": "PY-41D9541F2B964A6C840A08485FC120CA",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:18.032064+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***04F7",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***3139",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-F8BCFFA1E76B4F07AE5157D6B27F0378/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-F8BCFFA1E76B4F07AE5157D6B27F0378",
+        "payment": {
+          "paymentNo": "PY-41D9541F2B964A6C840A08485FC120CA",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:18.032064+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***04F7",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***3139",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-order-frozen",
+          "sessionCode": "M55S-0BFF6B65",
+          "ticketTypeCode": "ADULT",
+          "quantity": 2
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-8A2CE0BBFF3141809030BA7BA09135FB",
+        "requestId": "m55h-0BFF6B65-order-frozen",
+        "status": "PENDING_PAYMENT",
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "ticketTypeCode": "ADULT",
+        "ticketTypeName": "普通票",
+        "quantity": 2,
+        "unitPriceFen": 8000,
+        "totalPriceFen": 16000,
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "createdAt": "2026-12-22T19:50:18.064466+08:00",
+        "payDeadlineAt": "2026-12-22T20:05:16+08:00",
+        "closeReason": null,
+        "closedAt": null,
+        "refundPolicy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "refundedAt": null,
+        "useState": "NOT_PAID",
+        "canPay": true,
+        "payReason": null,
+        "nextBoundaryAt": "2026-12-22T20:05:16+08:00",
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-8A2CE0BBFF3141809030BA7BA09135FB/mock-payment",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-pay-frozen",
+          "amountFen": 16000
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-8A2CE0BBFF3141809030BA7BA09135FB",
+        "payment": {
+          "paymentNo": "PY-DFC5D96345184F21A85D3972576941C1",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:18.081918+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***F603",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***08A0",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-8A2CE0BBFF3141809030BA7BA09135FB/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-8A2CE0BBFF3141809030BA7BA09135FB",
+        "payment": {
+          "paymentNo": "PY-DFC5D96345184F21A85D3972576941C1",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:18.081918+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***F603",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***08A0",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-order-unauth",
+          "sessionCode": "M55S-0BFF6B65",
+          "ticketTypeCode": "ADULT",
+          "quantity": 1
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-0A3E8C5371584B8F999F2A4893C1FB80",
+        "requestId": "m55h-0BFF6B65-order-unauth",
+        "status": "PENDING_PAYMENT",
+        "sessionCode": "M55S-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "ticketTypeCode": "ADULT",
+        "ticketTypeName": "普通票",
+        "quantity": 1,
+        "unitPriceFen": 8000,
+        "totalPriceFen": 8000,
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "salesCutoffAt": "2026-12-22T20:05:16+08:00",
+        "refundRule": "开场前且全部未核销可整单全额退",
+        "createdAt": "2026-12-22T19:50:18.117252+08:00",
+        "payDeadlineAt": "2026-12-22T20:05:16+08:00",
+        "closeReason": null,
+        "closedAt": null,
+        "refundPolicy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "refundedAt": null,
+        "useState": "NOT_PAID",
+        "canPay": true,
+        "payReason": null,
+        "nextBoundaryAt": "2026-12-22T20:05:16+08:00",
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-0A3E8C5371584B8F999F2A4893C1FB80/mock-payment",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-pay-unauth",
+          "amountFen": 8000
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-0A3E8C5371584B8F999F2A4893C1FB80",
+        "payment": {
+          "paymentNo": "PY-36E3C6FA751341C6A8ED6131F59EA61B",
+          "status": "SUCCEEDED",
+          "amountFen": 8000,
+          "paidAt": "2026-12-22T19:50:18.139379+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***5EEF",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 1
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-0A3E8C5371584B8F999F2A4893C1FB80/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-0A3E8C5371584B8F999F2A4893C1FB80",
+        "payment": {
+          "paymentNo": "PY-36E3C6FA751341C6A8ED6131F59EA61B",
+          "status": "SUCCEEDED",
+          "amountFen": 8000,
+          "paidAt": "2026-12-22T19:50:18.139379+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***5EEF",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T20:10:16+08:00",
+            "endsAt": "2026-12-22T21:10:16+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": false,
+            "redeemReason": "SESSION_NOT_STARTED",
+            "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 1
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T20:10:16+08:00",
+        "endsAt": "2026-12-22T21:10:16+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": false,
+        "code": "SESSION_NOT_STARTED",
+        "detail": "尚未到入园时段",
+        "canRedeem": false,
+        "redeemReason": "SESSION_NOT_STARTED",
+        "nextBoundaryAt": "2026-12-22T20:10:16+08:00",
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7",
+          "requestId": "m55h-0BFF6B65-early"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "SESSION_NOT_STARTED",
+        "detail": "尚未到入园时段",
+        "nextBoundaryAt": "2026-12-22T20:10:16+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/TB-8A2CE0BBFF3141809030BA7BA09135FB/refund-applications",
+      "request": {
+        "body": {
+          "requestId": "m55h-0BFF6B65-refund-apply"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "refundNo": "RA-450C2A1C5FF54429B5512E40E59FC6A7",
+        "orderNo": "TB-8A2CE0BBFF3141809030BA7BA09135FB",
+        "orderStatus": "REFUND_REVIEWING",
+        "status": "PENDING_REVIEW",
+        "attemptNo": 1,
+        "appliedAt": "2026-12-22T19:50:18.206464+08:00",
+        "applyReason": null,
+        "policy": {
+          "code": "FULL_REFUND_BEFORE_START",
+          "source": "ORDER_SNAPSHOT",
+          "reason": null
+        },
+        "review": {
+          "reviewedBy": null,
+          "reviewedAt": null,
+          "decision": null,
+          "reason": null
+        },
+        "processing": null,
+        "refund": null,
+        "replayed": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/orders/TB-E3270FF8945B4C8EB299B3BA070C8D08/issuance",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "payment": {
+          "paymentNo": "PY-FF0F400F845C479F824496888DECC4E0",
+          "status": "SUCCEEDED",
+          "amountFen": 16000,
+          "paidAt": "2026-12-22T19:50:17.932652+08:00"
+        },
+        "tickets": [
+          {
+            "ticketCode": "ET-***EED7",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T19:40:18+08:00",
+            "endsAt": "2026-12-22T20:40:18+08:00",
+            "ordinal": 1,
+            "canDisplayCode": true,
+            "canRedeem": true,
+            "redeemReason": null,
+            "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          },
+          {
+            "ticketCode": "ET-***6707",
+            "status": "UNUSED",
+            "attractionName": "M5.5 后端核销测试景区",
+            "startsAt": "2026-12-22T19:40:18+08:00",
+            "endsAt": "2026-12-22T20:40:18+08:00",
+            "ordinal": 2,
+            "canDisplayCode": true,
+            "canRedeem": true,
+            "redeemReason": null,
+            "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+            "closureStartsAt": null,
+            "closureEndsAt": null,
+            "restrictions": []
+          }
+        ],
+        "issuedTicketCount": 2
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": true,
+        "code": null,
+        "detail": null,
+        "canRedeem": true,
+        "redeemReason": null,
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***6707"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***6707",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": true,
+        "code": null,
+        "detail": null,
+        "canRedeem": true,
+        "redeemReason": null,
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+        "ordinal": 2,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7",
+          "requestId": "m55h-0BFF6B65-two-1"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-B0DEA048578F4D85ABD9C7E973A274B0",
+        "requestId": "m55h-0BFF6B65-two-1",
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:18.620028+08:00",
+        "usedCount": 1,
+        "ticketCount": 2,
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***6707",
+          "requestId": "m55h-0BFF6B65-two-2"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-D0713C8F26FC445CA783F8CD0E270BEC",
+        "requestId": "m55h-0BFF6B65-two-2",
+        "ticketCode": "ET-***6707",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:18.638062+08:00",
+        "usedCount": 2,
+        "ticketCount": 2,
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "USED",
+        "canConfirm": false,
+        "code": "TICKET_ALREADY_USED",
+        "detail": "电子票已核销",
+        "canRedeem": false,
+        "redeemReason": "TICKET_ALREADY_USED",
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7",
+          "requestId": "m55h-0BFF6B65-two-again"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "TICKET_ALREADY_USED",
+        "detail": "电子票已核销",
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***EED7",
+          "requestId": "m55h-0BFF6B65-two-1"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-B0DEA048578F4D85ABD9C7E973A274B0",
+        "requestId": "m55h-0BFF6B65-two-1",
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:18.620028+08:00",
+        "usedCount": 1,
+        "ticketCount": 2,
+        "replayed": true
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***6707",
+          "requestId": "m55h-0BFF6B65-two-1"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "REQUEST_CONFLICT",
+        "detail": "请求标识已用于另一张票"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/checker/redemptions/by-request/m55h-0BFF6B65-two-1",
+      "request": {},
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-B0DEA048578F4D85ABD9C7E973A274B0",
+        "requestId": "m55h-0BFF6B65-two-1",
+        "ticketCode": "ET-***EED7",
+        "orderNo": "TB-E3270FF8945B4C8EB299B3BA070C8D08",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:18.620028+08:00",
+        "usedCount": 1,
+        "ticketCount": 2,
+        "replayed": true
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/checker/redemptions/by-request/m55h-0BFF6B65-two-1",
+      "request": {},
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "detail": "未查到该请求的成功核销记录"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/checker/redemptions/by-request/m55h-0BFF6B65-unknown",
+      "request": {},
+      "status": 404,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 404,
+        "code": "NOT_FOUND",
+        "detail": "未查到该请求的成功核销记录"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***5EEF"
+        }
+      },
+      "status": 403,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 403,
+        "code": "ATTRACTION_NOT_AUTHORIZED",
+        "detail": "未获该景点授权"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***5EEF",
+          "requestId": "m55h-0BFF6B65-unauth"
+        }
+      },
+      "status": 403,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 403,
+        "code": "ATTRACTION_NOT_AUTHORIZED",
+        "detail": "未获该景点授权"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***5EEF",
+          "requestId": "m55h-0BFF6B65-tourist"
+        }
+      },
+      "status": 403,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 403,
+        "code": "FORBIDDEN",
+        "detail": "当前角色无权执行此操作"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***2A48",
+          "source": "manual"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***2A48",
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": true,
+        "code": null,
+        "detail": null,
+        "canRedeem": true,
+        "redeemReason": null,
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***2A48",
+          "requestId": "m55h-0BFF6B65-src-image",
+          "source": "image"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-17CA038C710745F9AA0864BE6BF20823",
+        "requestId": "m55h-0BFF6B65-src-image",
+        "ticketCode": "ET-***2A48",
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:19.045481+08:00",
+        "usedCount": 1,
+        "ticketCount": 2,
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***AAE1"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***AAE1",
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": false,
+        "code": "TEMPORARY_CLOSURE",
+        "detail": "闭园期间不能核销",
+        "canRedeem": false,
+        "redeemReason": "TEMPORARY_CLOSURE",
+        "nextBoundaryAt": "2026-12-22T20:20:18+08:00",
+        "ordinal": 2,
+        "ticketCount": 2,
+        "restrictions": [
+          {
+            "kind": "TEMPORARY_CLOSURE",
+            "start": "2026-12-22T19:40:18+08:00",
+            "end": "2026-12-22T20:20:18+08:00",
+            "reason": "M5.5 测试闭园",
+            "notice": "M5.5 测试公告"
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***AAE1",
+          "requestId": "m55h-0BFF6B65-closed"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "TEMPORARY_CLOSURE",
+        "detail": "闭园期间不能核销",
+        "nextBoundaryAt": "2026-12-22T20:20:18+08:00"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***AAE1",
+          "requestId": "m55h-0BFF6B65-src-camera",
+          "source": "camera"
+        }
+      },
+      "status": 201,
+      "cacheControl": "no-store",
+      "body": {
+        "redemptionNo": "RD-E574ED4E9C644584B48AA24F59F083F9",
+        "requestId": "m55h-0BFF6B65-src-camera",
+        "ticketCode": "ET-***AAE1",
+        "orderNo": "TB-A65759623B294CA9B1E448A9C70242CC",
+        "attractionCode": "M55H-0BFF6B65",
+        "checkerUsername": "m55c0bff6b65a",
+        "redeemedAt": "2026-12-22T19:50:19.159609+08:00",
+        "usedCount": 2,
+        "ticketCount": 2,
+        "replayed": false
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***04F7"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***04F7",
+        "orderNo": "TB-F8BCFFA1E76B4F07AE5157D6B27F0378",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T18:50:18+08:00",
+        "endsAt": "2026-12-22T19:50:17+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": false,
+        "code": "SESSION_ENDED",
+        "detail": "入园时段已结束",
+        "canRedeem": false,
+        "redeemReason": "SESSION_ENDED",
+        "nextBoundaryAt": null,
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***04F7",
+          "requestId": "m55h-0BFF6B65-ended"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "SESSION_ENDED",
+        "detail": "入园时段已结束"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/preview",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***F603"
+        }
+      },
+      "status": 200,
+      "cacheControl": "no-store",
+      "body": {
+        "ticketCode": "ET-***F603",
+        "orderNo": "TB-8A2CE0BBFF3141809030BA7BA09135FB",
+        "attractionCode": "M55H-0BFF6B65",
+        "attractionName": "M5.5 后端核销测试景区",
+        "startsAt": "2026-12-22T19:40:18+08:00",
+        "endsAt": "2026-12-22T20:40:18+08:00",
+        "ticketStatus": "UNUSED",
+        "canConfirm": false,
+        "code": "REFUND_FROZEN",
+        "detail": "退票办理中，暂不可核销",
+        "canRedeem": false,
+        "redeemReason": "REFUND_FROZEN",
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00",
+        "ordinal": 1,
+        "ticketCount": 2,
+        "restrictions": []
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/checker/redemptions/confirm",
+      "request": {
+        "body": {
+          "ticketCode": "ET-***F603",
+          "requestId": "m55h-0BFF6B65-frozen"
+        }
+      },
+      "status": 409,
+      "cacheControl": "no-store",
+      "body": {
+        "status": 409,
+        "code": "REFUND_FROZEN",
+        "detail": "退票办理中，暂不可核销",
+        "nextBoundaryAt": "2026-12-22T20:40:18+08:00"
+      }
+    }
+  ]
+}

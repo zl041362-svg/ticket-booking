@@ -1,0 +1,292 @@
+{
+  "migration": {
+    "versions": [
+      [
+        "1",
+        "-528798418"
+      ],
+      [
+        "2",
+        "1196606053"
+      ],
+      [
+        "3",
+        "-479305960"
+      ],
+      [
+        "4",
+        "376255314"
+      ],
+      [
+        "5",
+        "1790232777"
+      ],
+      [
+        "6",
+        "-2140764759"
+      ],
+      [
+        "7",
+        "-541261360"
+      ],
+      [
+        "8",
+        "-260147220"
+      ],
+      [
+        "9",
+        "-383779957"
+      ],
+      [
+        "10",
+        "143471893"
+      ],
+      [
+        "11",
+        "-642907091"
+      ],
+      [
+        "12",
+        "-459458629"
+      ],
+      [
+        "13",
+        "-1995169847"
+      ],
+      [
+        "14",
+        "-1079894584"
+      ],
+      [
+        "15",
+        "-2050311124"
+      ],
+      [
+        "16",
+        "1790163869"
+      ]
+    ],
+    "repeatables": 5,
+    "failed": 0
+  },
+  "facts": {
+    "orders": {
+      "rows": 3,
+      "sha256": "a4e748fa8e8ae6c8848bb1cca15773c2edd555dc7790110b49a3691bfe3cd51c"
+    },
+    "payments": {
+      "rows": 2,
+      "sha256": "08d16035f1c050b9e74b1bd5b0f4d74c48215cf5cc64c6f54c8141dac991a4c9"
+    },
+    "tickets": {
+      "rows": 4,
+      "sha256": "c27638d3a2400d81151377bd786d06b1b41b0d1052481385d0494ae83e316d3e"
+    },
+    "ticketEvents": {
+      "rows": 7,
+      "sha256": "06695fb90bba885be9d14149f1ec92329d52e6ac56ab0f80f8cbaabc059ac45f"
+    },
+    "refunds": {
+      "rows": 1,
+      "sha256": "7fc7401dec07dd41f9840b22aaa88d256c5e216c18df38e69a5052cfa7c65b13"
+    },
+    "refundRequests": {
+      "rows": 1,
+      "sha256": "171186bc0cb3b0aae0335b066854bcf38a0057007bdeabe26b52a9c5c05940b5"
+    },
+    "redemptions": {
+      "rows": 1,
+      "sha256": "0b64f06b517bdcf702e10773d189e1be93b1cfad2a216a8ecedcb553424bc055"
+    },
+    "quota": {
+      "rows": 1,
+      "sha256": "8c368e6950edc31ce1c6ca117fa83b7ce286fd8aa0d5c054e931aba3a7ac74c7"
+    },
+    "quotaLedger": {
+      "rows": 9,
+      "sha256": "effa782b7bec13bb237bed82125a75534aa2e7d55e75b69de67da86e6d677b29"
+    },
+    "transitions": {
+      "rows": 9,
+      "sha256": "607579c593fd63bf0c4681175d184465df2563b904eb4a03a1d2b401ffce2114"
+    },
+    "closes": {
+      "rows": 2,
+      "sha256": "6f389c2cceb03ebdd0df9b9acafdbe65ac00ec2a4a1a4de82edcfce25b68c769"
+    }
+  },
+  "reports": {
+    "d1": {
+      "orderCount": 2,
+      "paymentCount": 1,
+      "paidFen": 16000,
+      "refundFen": 0,
+      "netFen": 16000,
+      "issued": 2,
+      "voided": 0,
+      "redeemed": 0,
+      "unused": null,
+      "expiredUnused": null,
+      "capacity": null,
+      "available": null,
+      "reserved": null,
+      "sold": null,
+      "orderStates": {},
+      "historySources": {}
+    },
+    "d2": {
+      "orderCount": 1,
+      "paymentCount": 1,
+      "paidFen": 10000,
+      "refundFen": 16000,
+      "netFen": -6000,
+      "issued": 2,
+      "voided": 2,
+      "redeemed": 1,
+      "unused": null,
+      "expiredUnused": null,
+      "capacity": null,
+      "available": null,
+      "reserved": null,
+      "sold": null,
+      "orderStates": {},
+      "historySources": {}
+    },
+    "visit": {
+      "orderCount": 3,
+      "paymentCount": 2,
+      "paidFen": 26000,
+      "refundFen": 16000,
+      "netFen": 10000,
+      "issued": 4,
+      "voided": 2,
+      "redeemed": 1,
+      "unused": 1,
+      "expiredUnused": 1,
+      "capacity": 5,
+      "available": 3,
+      "reserved": 0,
+      "sold": 2,
+      "orderStates": {
+        "CLOSED": 1,
+        "PAID": 1,
+        "REFUNDED": 1
+      },
+      "historySources": {}
+    },
+    "d1Closed": {
+      "summary": {
+        "orderCount": 2,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 0,
+        "capacity": 5,
+        "available": 1,
+        "reserved": 2,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1,
+          "PENDING_PAYMENT": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 2
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M31-AM-001",
+          "startsAt": "2026-12-21T10:00:00+08:00",
+          "endsAt": "2026-12-21T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 2,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 0,
+            "capacity": 5,
+            "available": 1,
+            "reserved": 2,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1,
+              "PENDING_PAYMENT": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 2
+            }
+          }
+        }
+      ]
+    },
+    "d2Closed": {
+      "summary": {
+        "orderCount": 3,
+        "paymentCount": 2,
+        "paidFen": 26000,
+        "refundFen": 16000,
+        "netFen": 10000,
+        "issued": 4,
+        "voided": 2,
+        "redeemed": 1,
+        "unused": 1,
+        "expiredUnused": 1,
+        "capacity": 5,
+        "available": 3,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1,
+          "CLOSED": 1,
+          "REFUNDED": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 3
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M31-AM-001",
+          "startsAt": "2026-12-21T10:00:00+08:00",
+          "endsAt": "2026-12-21T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 3,
+            "paymentCount": 2,
+            "paidFen": 26000,
+            "refundFen": 16000,
+            "netFen": 10000,
+            "issued": 4,
+            "voided": 2,
+            "redeemed": 1,
+            "unused": 1,
+            "expiredUnused": 1,
+            "capacity": 5,
+            "available": 3,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1,
+              "CLOSED": 1,
+              "REFUNDED": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 3
+            }
+          }
+        }
+      ]
+    }
+  }
+}

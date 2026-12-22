@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "result": {
+    "label": "HD Webcam (2b7e:b651)",
+    "width": 640,
+    "height": 480,
+    "frameRate": 30,
+    "videoTracks": 1,
+    "audioTracks": 0
+  }
+}

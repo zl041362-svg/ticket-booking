@@ -1,0 +1,843 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "at": "2026-12-21T22:51:25.892Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:26.741Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:51:26.759Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-645E9B2646464C83ADA25D619E450DC1",
+      "status": 200,
+      "orderNo": "TB-645E9B2646464C83ADA25D619E450DC1",
+      "scene": "QA59D-MOBILE1-AM",
+      "orderStatus": "REFUNDED",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:51:26.759Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:51:26.779Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-645E9B2646464C83ADA25D619E450DC1/issuance",
+      "status": 200,
+      "orderNo": "TB-645E9B2646464C83ADA25D619E450DC1",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "VOID",
+          "canDisplayCode": false
+        },
+        {
+          "ordinal": 2,
+          "status": "VOID",
+          "canDisplayCode": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:51:26.779Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-645E9B2646464C83ADA25D619E450DC1/refund",
+      "status": 200,
+      "orderNo": "TB-645E9B2646464C83ADA25D619E450DC1"
+    },
+    {
+      "at": "2026-12-21T22:51:27.574Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:51:27.588Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-MOBILE1",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:27.588Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:51:27.589Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-MOBILE1/calendar",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:27.612Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:28.454Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:51:28.476Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:51:28.477Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:28.495Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:28.497Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:29.375Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:51:29.417Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:51:29.418Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:29.438Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:29.438Z",
+      "client": "mobile-browser",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:40.330Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:40.646Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:51:40.647Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:20.713Z",
+      "client": "wechat",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-21T22:52:20.771Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 6,
+      "hasMore": false,
+      "statusGroup": "PAID",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:52:24.976Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 6,
+      "hasMore": false,
+      "statusGroup": "PAID",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:52:26.758Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:52:26.766Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:26.840Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:26.841Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:35.236Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-X01/calendar",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:35.237Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-X01",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:43.641Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 12,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:52:43.643Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:43.712Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:43.712Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:52:46.502Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:52:49.487Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "scene": "QA59D-X01-AM",
+      "orderStatus": "PENDING_PAYMENT",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:52:51.210Z",
+      "client": "wechat",
+      "method": "POST",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3/mock-payment",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:54:15.593Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:54:16.780Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 13,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:54:16.786Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "scene": "QA59D-X01-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:54:16.788Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:16.894Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:16.894Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:19.109Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-CAMERA/calendar",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:19.110Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-CAMERA",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:27.349Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 13,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:54:27.349Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "scene": "QA59D-X01-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:54:27.350Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:27.421Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:27.421Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:29.341Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 7,
+      "hasMore": false,
+      "statusGroup": "PAID",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:54:41.164Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "scene": "QA59D-X01-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:54:41.164Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 13,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-21T22:54:41.166Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:41.240Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:41.240Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-21T22:54:42.355Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-21T22:54:48.120Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:54:48.134Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:54:48.153Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/refund",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04"
+    },
+    {
+      "at": "2026-12-21T22:54:51.888Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:54:51.888Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:55:21.903Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:55:21.904Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:55:51.916Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:55:51.917Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:56:21.897Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:56:21.898Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:56:49.116Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/checker/redemptions/preview",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "ordinal": 1,
+      "ticketCount": 2,
+      "source": "other"
+    },
+    {
+      "at": "2026-12-21T22:56:51.915Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:56:51.916Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:57:08.240Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/checker/redemptions/confirm",
+      "status": 201,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "ticketCount": 2,
+      "usedCount": 1,
+      "source": "other"
+    },
+    {
+      "at": "2026-12-21T22:57:21.921Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:57:21.922Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "USED",
+          "canDisplayCode": false
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:57:44.072Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "scene": "QA59D-CAMERA-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-21T22:57:44.073Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-793049D691364D66B6FDA4140BDD2F04/issuance",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "USED",
+          "canDisplayCode": false
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-21T22:57:55.707Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/checker/redemptions/preview",
+      "status": 200,
+      "orderNo": "TB-793049D691364D66B6FDA4140BDD2F04",
+      "ordinal": 2,
+      "ticketCount": 2,
+      "source": "other"
+    }
+  ]
+}

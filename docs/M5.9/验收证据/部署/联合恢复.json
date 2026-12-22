@@ -1,0 +1,34 @@
+{
+  "phase": "restore",
+  "checks": [
+    {
+      "name": "V16 到 V23 顺序迁移及历史原始字段、流水、凭证、收盘零差异",
+      "detail": {
+        "versions": 23,
+        "repeatables": 6,
+        "versionedChecksumsPreserved": 16,
+        "historicalTables": 11
+      }
+    },
+    {
+      "name": "数据库和图片同一备份时点恢复、重启无重复造数、业务与图片 SHA-256 零差异",
+      "detail": {
+        "historical": 11,
+        "current": 11,
+        "images": [
+          {
+            "original": "7d7084fdb9237a45c5ef81268a5c58507536ef2e236bdd6f2bf78744fa1d5d18",
+            "thumb": "7d2a8188b9a2be9373bf0a3d35981d41688bcd977ad471aad9fc834d8bfe16e9"
+          },
+          {
+            "original": "058b450daa6d4e5fd45f648367c1d4143833f35cc59b98dc53eee93ee3436ba9",
+            "thumb": "4bfef3ed6cf9ea74b22188c2c8eaa0f0ef18edeb5a12a7fad9c86b2f23327318"
+          }
+        ],
+        "orderStatus": "PAID",
+        "migrationCount": 29
+      }
+    }
+  ],
+  "failure": null
+}

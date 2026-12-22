@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "result": {
+    "sold": 0,
+    "scene": "QA59D-MOBILE2-AM",
+    "amount": 16000,
+    "status": "CLOSED",
+    "voided": 0,
+    "orderNo": "TB-26FCE3C8175B444A9CE756BCB9A48FB8",
+    "tickets": 0,
+    "quantity": 2,
+    "refundNo": null,
+    "reserved": 0,
+    "available": 6,
+    "redemptions": 0,
+    "refundCount": 0,
+    "paymentCount": 0,
+    "refundAmount": 0,
+    "refundStatus": null
+  }
+}

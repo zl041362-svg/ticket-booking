@@ -1,0 +1,19 @@
+											33 button (按钮) 核销台
+											38 button (按钮) 核销员管理
+										41 group (区域) 核销台
+												43 text (标题) 核销台 ID: checker-title
+												44 text (文本) 核销员独立登录。可手输票码、导入二维码图片或摄像头扫码，预览后确认核销。
+											47 text (文本) 当前核销员：
+											62 group (区域) 摄像头扫码
+												63 text (标题) 摄像头扫码 ID: camera-title
+												64 text (文本) 仅在本机识别视频画面，识别成功后由核销员确认。
+												65 button (按钮) (disabled) 开启摄像头扫码
+												70 text (文本) 电脑摄像头真机验收（QA59D-CAMERA）· 订单 TB-793049D691364D66B6FDA4140BDD2F04
+												71 text (文本) 可核销
+													75 text (文本) 电脑摄像头真机验收（QA59D-CAMERA）
+													79 list item (字词) 本单票序
+														80 text (文本) 本单票序
+													82 list item (字词) 入园时段
+														83 text (文本) 入园时段
+												89 text (文本) 确认后该票立即标记为已核销，不可撤销；请核对景点、场次与票状态。
+												93 button (按钮) 确认核销

@@ -1,0 +1,77 @@
+{
+  "scenario": "home",
+  "threads": 1,
+  "repeat": 2,
+  "mode": "formal",
+  "runId": "m59-50dccab04378-home-1-2-1",
+  "window": [
+    1797941056723,
+    1797941076723
+  ],
+  "windowSeconds": 20,
+  "formal": {
+    "attempts": 1530,
+    "successes": 1530,
+    "p95Millis": 11,
+    "successfulRequestsPerSecond": 76.5,
+    "unexpectedErrors": 0,
+    "unexpectedErrorRatePct": 0.0,
+    "businessRejections": 0,
+    "authenticatedRequestFailures": 0,
+    "failureCodes": {}
+  },
+  "allRequests": 2257,
+  "warmupRequests": 484,
+  "tailRequests": 243,
+  "formalThreads": {
+    "API users 1-1": 1530
+  },
+  "allPhaseOutcomes": {
+    "SUCCESS": 2257
+  },
+  "matchedOrderReceipts": 0,
+  "initial": {
+    "sold": 0,
+    "orders": 0,
+    "tickets": 0,
+    "capacity": 100000,
+    "payments": 0,
+    "reserved": 0,
+    "sessions": 1205,
+    "tourists": 12,
+    "available": 100000,
+    "migrations": 23,
+    "attractions": 22,
+    "ticketTypes": 2409,
+    "quotaCreation": 1205,
+    "releaseEvents": 0,
+    "tokenSessions": 13,
+    "repeatableSeeds": 6,
+    "failedMigrations": 0,
+    "reservationEvents": 0
+  },
+  "after": {
+    "sold": 0,
+    "orders": 0,
+    "tickets": 0,
+    "capacity": 100000,
+    "payments": 0,
+    "reserved": 0,
+    "sessions": 1205,
+    "tourists": 12,
+    "available": 100000,
+    "migrations": 23,
+    "attractions": 22,
+    "ticketTypes": 2409,
+    "quotaCreation": 1205,
+    "releaseEvents": 0,
+    "tokenSessions": 13,
+    "repeatableSeeds": 6,
+    "failedMigrations": 0,
+    "reservationEvents": 0
+  },
+  "resourceSamples": 20,
+  "hostCpuPeakPct": 14.5,
+  "jtlSha256": "8931e0b0ebaa35d25ae5caa22eefcfac50a720b595ed588511a1681e5f8fe4e9",
+  "issues": []
+}

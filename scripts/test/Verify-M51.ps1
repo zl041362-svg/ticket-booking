@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory)][string]$JarPath,
     [switch]$CalendarExample,
     [string]$PreviousJarPath,
+    [string]$RunRoot,
     [string]$JavaHome=$env:JAVA_HOME
 )
 $ErrorActionPreference='Stop'
@@ -45,7 +46,9 @@ if ([Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActi
     throw '33571 或 18084 已被占用，请保留已有服务'
 }
 $phase=if ($CalendarExample) { 'M5.2' } else { 'M5.1' }
-$run=New-Item -ItemType Directory "$root/草稿/$phase/verify-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
+if (!$RunRoot) { $RunRoot="$root/草稿/$phase" }
+[void][IO.Directory]::CreateDirectory([IO.Path]::GetFullPath($RunRoot))
+$run=New-Item -ItemType Directory "$RunRoot/verify-$(Get-Date -Format yyyyMMdd-HHmmssfff)"
 $env:TICKET_MEDIA_ROOT="$run/media"
 if ($CalendarExample) { $argsDemo.CalendarExample=$true }
 $run.FullName
@@ -170,10 +173,10 @@ try {
                 'conflict rejected'
                 Assert-M51Counts "2,2,2,1,2"
                 $state=Invoke-M51Sql "use m5demoqa01;select concat_ws(',',count(*),sum(success),max(cast(version as unsigned)),(select count(*) from attractions a left join attraction_controls c on a.id=c.attraction_id where c.attraction_id is null)) from flyway_schema_history;"
-                if ($state -notin '24,24,18,0','25,25,19,0') { throw "迁移或控制行不完整 $state" }
+                if ($state -notin '24,24,18,0','25,25,19,0','26,26,20,0','27,27,21,0','28,28,22,0','29,29,23,0') { throw "迁移或控制行不完整 $state" }
                 "migrations,success,version,missing=$state"
                 if ($CalendarExample) {
-                    if ($state -ne '25,25,19,0') { throw 'M5.2 缺少 V19 或 local 种子' }
+                    if ($state -eq '24,24,18,0') { throw 'M5.2 缺少 V19 或 local 种子' }
                     & "$PSScriptRoot/Check-M52Calendar.ps1"
                 }
             }

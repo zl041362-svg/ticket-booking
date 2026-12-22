@@ -14,6 +14,8 @@ param(
     [string]$MySqlBin = 'C:\Users\lz\AppData\Local\TicketBooking\mysql84\mysql-8.4.13-winx64\bin',
     [string]$Mvn17 = 'C:\AboutPATH\java-tools\mvn17.cmd',
     [string]$M41Batch = 'm55',
+    [ValidateSet(1,20)][int]$M41Rounds = 1,
+    [ValidateSet(0,1,5)][int]$M59ClosureRounds = 0,
     [string]$TestClass = ''
 )
 $ErrorActionPreference = 'Continue'
@@ -87,14 +89,19 @@ FLUSH PRIVILEGES;
     $mysqlArgs = @('--no-defaults', '--protocol=TCP', '-h', '127.0.0.1', '-P', '3306', '-u', 'root')
     $bootstrap | & "$MySqlBin\mysql.exe" @mysqlArgs --default-character-set=utf8mb4 -N -B 2> (Join-Path $logs 'bootstrap.err')
     if ($LASTEXITCODE) { throw 'database bootstrap failed' }
+    if ($M59ClosureRounds) {
+        "GRANT SELECT ON performance_schema.data_lock_waits TO 'm55it'@'127.0.0.1'; GRANT SELECT ON performance_schema.data_locks TO 'm55it'@'127.0.0.1';" | & "$MySqlBin\mysql.exe" @mysqlArgs -N -B
+        if ($LASTEXITCODE) { throw 'competition lock observation grant failed' }
+    }
     "created ticket_booking_test, ticket_booking_m31, $m41 (account m55it, random password kept out of logs)"
 
     $env:TICKET_BOOKING_VERIFY_DB = 'true'
     $env:TICKET_DB_URL = "jdbc:mysql://127.0.0.1:3306/$m41"
     $env:TICKET_DB_USER = 'm55it'
     $env:TICKET_DB_PASSWORD = $pw
-    $env:TICKET_M41_ROUNDS = '1'
+    $env:TICKET_M41_ROUNDS = "$M41Rounds"
     $env:TICKET_M41_BATCH = $M41Batch
+    $env:TICKET_M59_CLOSURE_ROUNDS = "$M59ClosureRounds"
     $env:TICKET_M55_DB_PORT = '3306'
 
     $log = Join-Path $logs 'full-regression.log'

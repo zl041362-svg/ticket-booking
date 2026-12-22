@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "result": {
+    "sold": 0,
+    "scene": "QA59D-WXCANCEL-AM",
+    "amount": 16000,
+    "status": "CLOSED",
+    "voided": 0,
+    "orderNo": "TB-B19F98BE24BC420E9F282507D032296F",
+    "tickets": 0,
+    "quantity": 2,
+    "refundNo": null,
+    "reserved": 0,
+    "available": 6,
+    "redemptions": 0,
+    "refundCount": 0,
+    "paymentCount": 0,
+    "refundAmount": 0,
+    "refundStatus": null
+  }
+}

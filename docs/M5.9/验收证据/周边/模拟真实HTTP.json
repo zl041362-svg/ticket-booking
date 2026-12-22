@@ -1,0 +1,118 @@
+{
+  "mode": "real HTTP and Chrome, fixture POI; controlled route injection",
+  "count": 36,
+  "checks": [
+    {
+      "name": "HTTP 权限与未设置参考点"
+    },
+    {
+      "name": "后台真实页面保存 V21 参考点"
+    },
+    {
+      "name": "HTTP DINING/1000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP DINING/1000/DISTANCE"
+    },
+    {
+      "name": "HTTP DINING/3000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP DINING/3000/DISTANCE"
+    },
+    {
+      "name": "HTTP DINING/5000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP DINING/5000/DISTANCE"
+    },
+    {
+      "name": "HTTP LODGING/1000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP LODGING/1000/DISTANCE"
+    },
+    {
+      "name": "HTTP LODGING/3000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP LODGING/3000/DISTANCE"
+    },
+    {
+      "name": "HTTP LODGING/5000/RECOMMENDED"
+    },
+    {
+      "name": "HTTP LODGING/5000/DISTANCE"
+    },
+    {
+      "name": "HTTP 分页与参数拒绝"
+    },
+    {
+      "name": "电脑详情餐饮"
+    },
+    {
+      "name": "电脑详情住宿"
+    },
+    {
+      "name": "电脑详情筛选、分页、地址复制"
+    },
+    {
+      "name": "电脑筛选竞态丢弃旧响应"
+    },
+    {
+      "name": "电脑详情注入 EMPTY"
+    },
+    {
+      "name": "电脑详情注入 NO_REFERENCE"
+    },
+    {
+      "name": "电脑详情注入 LIMITED"
+    },
+    {
+      "name": "电脑详情注入 UNAVAILABLE"
+    },
+    {
+      "name": "电脑缺字段与无复制许可"
+    },
+    {
+      "name": "电脑客户端超时",
+      "detail": {
+        "observedMs": 3918
+      }
+    },
+    {
+      "name": "电脑超时后人工重试恢复"
+    },
+    {
+      "name": "周边不可用时网页下单及模拟支付"
+    },
+    {
+      "name": "电脑支付成功餐饮"
+    },
+    {
+      "name": "电脑支付成功住宿"
+    },
+    {
+      "name": "390px 手机浏览器支付成功餐饮"
+    },
+    {
+      "name": "390px 手机浏览器支付成功住宿"
+    },
+    {
+      "name": "周边不可用时取票及退票申请成功"
+    },
+    {
+      "name": "390px 手机浏览器详情餐饮"
+    },
+    {
+      "name": "390px 手机浏览器详情住宿"
+    },
+    {
+      "name": "手机浏览器无水平溢出"
+    },
+    {
+      "name": "后台停用后公共查询立即降级"
+    }
+  ],
+  "failure": null
+}

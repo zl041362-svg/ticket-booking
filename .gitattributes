@@ -19,3 +19,9 @@
 # Preserve M5.8 evidence bytes for SHA256SUMS.txt.
 /docs/M5.8/验收证据/*.json -text whitespace=cr-at-eol
 /docs/M5.8/验收证据/*.txt -text whitespace=cr-at-eol
+
+# Preserve original M5.9 samples and verification checksums across checkouts.
+/docs/M5.9/验收证据/**/*.json -text whitespace=cr-at-eol
+/docs/M5.9/验收证据/**/*.ndjson -text whitespace=cr-at-eol
+/docs/M5.9/验收证据/**/*.txt -text whitespace=cr-at-eol
+/docs/M5.9/验收证据/**/*.gz -text

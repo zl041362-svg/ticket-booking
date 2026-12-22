@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "locator.click: Error: strict mode violation: locator('.order-row').filter({ hasText: 'X04微信付款电脑取票' }).locator('button') resolved to 2 elements:\n    1) <button class=\"outline\">查看订单</button> aka getByRole('article').filter({ hasText: 'X04微信付款电脑取票2026-12-23 06:35 · 普通票 × 2TB-84495A975C964114A6D1A9C358179CEB¥160.00' }).getByRole('button')\n    2) <button class=\"outline\">继续支付</button> aka getByRole('button', { name: '继续支付' })\n\nCall log:\n\u001b[2m  - waiting for locator('.order-row').filter({ hasText: 'X04微信付款电脑取票' }).locator('button')\u001b[22m\n"
+}

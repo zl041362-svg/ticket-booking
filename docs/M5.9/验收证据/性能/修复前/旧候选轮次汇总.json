@@ -1,0 +1,667 @@
+{
+  "candidate": "470868ca1292f1c21302dc9b7038e4314c484287",
+  "rounds": [
+    {
+      "directory": "booking-t1-r1",
+      "scenario": "booking",
+      "threads": 1,
+      "repeat": 1,
+      "formal": {
+        "attempts": 1731,
+        "successes": 1731,
+        "p95Millis": 7,
+        "successfulRequestsPerSecond": 86.55,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "booking-t1-r2",
+      "scenario": "booking",
+      "threads": 1,
+      "repeat": 2,
+      "formal": {
+        "attempts": 1795,
+        "successes": 1795,
+        "p95Millis": 6,
+        "successfulRequestsPerSecond": 89.75,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "booking-t1-r3",
+      "scenario": "booking",
+      "threads": 1,
+      "repeat": 3,
+      "formal": {
+        "attempts": 1781,
+        "successes": 1781,
+        "p95Millis": 6,
+        "successfulRequestsPerSecond": 89.05,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "booking-t4-r1",
+      "scenario": "booking",
+      "threads": 4,
+      "repeat": 1,
+      "formal": {
+        "attempts": 6608,
+        "successes": 6608,
+        "p95Millis": 8,
+        "successfulRequestsPerSecond": 330.4,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "booking-t4-r2",
+      "scenario": "booking",
+      "threads": 4,
+      "repeat": 2,
+      "formal": {
+        "attempts": 6568,
+        "successes": 6568,
+        "p95Millis": 8,
+        "successfulRequestsPerSecond": 328.4,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "booking-t4-r3",
+      "scenario": "booking",
+      "threads": 4,
+      "repeat": 3,
+      "formal": {
+        "attempts": 7218,
+        "successes": 7218,
+        "p95Millis": 7,
+        "successfulRequestsPerSecond": 360.9,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t1-r1",
+      "scenario": "calendar",
+      "threads": 1,
+      "repeat": 1,
+      "formal": {
+        "attempts": 2175,
+        "successes": 2175,
+        "p95Millis": 4,
+        "successfulRequestsPerSecond": 108.75,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t1-r2",
+      "scenario": "calendar",
+      "threads": 1,
+      "repeat": 2,
+      "formal": {
+        "attempts": 2159,
+        "successes": 2159,
+        "p95Millis": 4,
+        "successfulRequestsPerSecond": 107.95,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t1-r3",
+      "scenario": "calendar",
+      "threads": 1,
+      "repeat": 3,
+      "formal": {
+        "attempts": 2214,
+        "successes": 2214,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 110.7,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t12-r1",
+      "scenario": "calendar",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 27001,
+        "successes": 27001,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 1350.05,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t4-r1",
+      "scenario": "calendar",
+      "threads": 4,
+      "repeat": 1,
+      "formal": {
+        "attempts": 7203,
+        "successes": 7203,
+        "p95Millis": 4,
+        "successfulRequestsPerSecond": 360.15,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t4-r2",
+      "scenario": "calendar",
+      "threads": 4,
+      "repeat": 2,
+      "formal": {
+        "attempts": 8377,
+        "successes": 8377,
+        "p95Millis": 4,
+        "successfulRequestsPerSecond": 418.85,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "calendar-t4-r3",
+      "scenario": "calendar",
+      "threads": 4,
+      "repeat": 3,
+      "formal": {
+        "attempts": 9088,
+        "successes": 9088,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 454.4,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t1-r1",
+      "scenario": "home",
+      "threads": 1,
+      "repeat": 1,
+      "formal": {
+        "attempts": 1500,
+        "successes": 1500,
+        "p95Millis": 12,
+        "successfulRequestsPerSecond": 75.0,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t1-r2",
+      "scenario": "home",
+      "threads": 1,
+      "repeat": 2,
+      "formal": {
+        "attempts": 1480,
+        "successes": 1480,
+        "p95Millis": 12,
+        "successfulRequestsPerSecond": 74.0,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t1-r3",
+      "scenario": "home",
+      "threads": 1,
+      "repeat": 3,
+      "formal": {
+        "attempts": 1487,
+        "successes": 1487,
+        "p95Millis": 12,
+        "successfulRequestsPerSecond": 74.35,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t12-r1",
+      "scenario": "home",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 12625,
+        "successes": 12625,
+        "p95Millis": 21,
+        "successfulRequestsPerSecond": 631.25,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t4-r1",
+      "scenario": "home",
+      "threads": 4,
+      "repeat": 1,
+      "formal": {
+        "attempts": 5395,
+        "successes": 5395,
+        "p95Millis": 14,
+        "successfulRequestsPerSecond": 269.75,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t4-r2",
+      "scenario": "home",
+      "threads": 4,
+      "repeat": 2,
+      "formal": {
+        "attempts": 5403,
+        "successes": 5403,
+        "p95Millis": 15,
+        "successfulRequestsPerSecond": 270.15,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "home-t4-r3",
+      "scenario": "home",
+      "threads": 4,
+      "repeat": 3,
+      "formal": {
+        "attempts": 6036,
+        "successes": 6036,
+        "p95Millis": 12,
+        "successfulRequestsPerSecond": 301.8,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t1-r1",
+      "scenario": "orders",
+      "threads": 1,
+      "repeat": 1,
+      "formal": {
+        "attempts": 2506,
+        "successes": 2506,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 125.3,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t1-r2",
+      "scenario": "orders",
+      "threads": 1,
+      "repeat": 2,
+      "formal": {
+        "attempts": 2458,
+        "successes": 2458,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 122.9,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t1-r3",
+      "scenario": "orders",
+      "threads": 1,
+      "repeat": 3,
+      "formal": {
+        "attempts": 1286,
+        "successes": 1286,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 64.3,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t12-r1",
+      "scenario": "orders",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 31867,
+        "successes": 31867,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 1593.35,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t4-r1",
+      "scenario": "orders",
+      "threads": 4,
+      "repeat": 1,
+      "formal": {
+        "attempts": 9280,
+        "successes": 9280,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 464.0,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t4-r2",
+      "scenario": "orders",
+      "threads": 4,
+      "repeat": 2,
+      "formal": {
+        "attempts": 10329,
+        "successes": 10329,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 516.45,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "orders-t4-r3",
+      "scenario": "orders",
+      "threads": 4,
+      "repeat": 3,
+      "formal": {
+        "attempts": 10582,
+        "successes": 10582,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 529.1,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t1-r1",
+      "scenario": "query",
+      "threads": 1,
+      "repeat": 1,
+      "formal": {
+        "attempts": 2608,
+        "successes": 2608,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 130.4,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t1-r2",
+      "scenario": "query",
+      "threads": 1,
+      "repeat": 2,
+      "formal": {
+        "attempts": 1612,
+        "successes": 1612,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 80.6,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t1-r3-attempt2",
+      "scenario": "query",
+      "threads": 1,
+      "repeat": 3,
+      "formal": {
+        "attempts": 2212,
+        "successes": 2212,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 110.6,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t12-r1",
+      "scenario": "query",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 48,
+        "successes": 0,
+        "p95Millis": null,
+        "successfulRequestsPerSecond": 0.0,
+        "unexpectedErrors": 48,
+        "unexpectedErrorRatePct": 100.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {
+          "HTTP_Non HTTP response code: java.net.SocketTimeoutException": 48
+        }
+      },
+      "issues": [
+        "unexpected response in prequalified workload"
+      ]
+    },
+    {
+      "directory": "query-t12-r1-attempt2",
+      "scenario": "query",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 53,
+        "successes": 5,
+        "p95Millis": 35,
+        "successfulRequestsPerSecond": 0.25,
+        "unexpectedErrors": 48,
+        "unexpectedErrorRatePct": 90.566038,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {
+          "HTTP_Non HTTP response code: java.net.SocketTimeoutException": 48
+        }
+      },
+      "issues": [
+        "unexpected response in prequalified workload"
+      ]
+    },
+    {
+      "directory": "query-t12-r1-attempt3",
+      "scenario": "query",
+      "threads": 12,
+      "repeat": 1,
+      "formal": {
+        "attempts": 48,
+        "successes": 0,
+        "p95Millis": null,
+        "successfulRequestsPerSecond": 0.0,
+        "unexpectedErrors": 48,
+        "unexpectedErrorRatePct": 100.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {
+          "HTTP_Non HTTP response code: java.net.SocketTimeoutException": 48
+        }
+      },
+      "issues": [
+        "unexpected response in prequalified workload"
+      ]
+    },
+    {
+      "directory": "query-t4-r1",
+      "scenario": "query",
+      "threads": 4,
+      "repeat": 1,
+      "formal": {
+        "attempts": 10013,
+        "successes": 10013,
+        "p95Millis": 3,
+        "successfulRequestsPerSecond": 500.65,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t4-r2",
+      "scenario": "query",
+      "threads": 4,
+      "repeat": 2,
+      "formal": {
+        "attempts": 10755,
+        "successes": 10755,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 537.75,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    },
+    {
+      "directory": "query-t4-r3",
+      "scenario": "query",
+      "threads": 4,
+      "repeat": 3,
+      "formal": {
+        "attempts": 11276,
+        "successes": 11276,
+        "p95Millis": 2,
+        "successfulRequestsPerSecond": 563.8,
+        "unexpectedErrors": 0,
+        "unexpectedErrorRatePct": 0.0,
+        "businessRejections": 0,
+        "authenticatedRequestFailures": 0,
+        "failureCodes": {}
+      },
+      "issues": []
+    }
+  ],
+  "valid": 33,
+  "invalid": 3
+}

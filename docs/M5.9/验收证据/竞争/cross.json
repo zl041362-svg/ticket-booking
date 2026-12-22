@@ -1,0 +1,920 @@
+{
+  "trade": {
+    "target": {
+      "status": 200,
+      "body": {
+        "mode": "TRADE",
+        "date": "2031-05-02",
+        "attractionCode": "M41-A-CB760220",
+        "sessionCode": "M41-A-CB760220",
+        "fromInclusive": "2031-05-02T00:00:00+08:00",
+        "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+        "asOf": "2031-05-02T16:00:01Z",
+        "closeStatus": null,
+        "recorded": null,
+        "historyDrift": false,
+        "snapshot": null,
+        "summary": {
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": null,
+          "expiredUnused": null,
+          "capacity": null,
+          "available": null,
+          "reserved": null,
+          "sold": null,
+          "orderStates": {},
+          "historySources": {}
+        },
+        "sessions": [],
+        "details": [
+          {
+            "kind": "QUOTA",
+            "orderNo": null,
+            "sessionCode": "M41-A-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T08:59:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "CREATED",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ORDER",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ORDER_STATE",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "PENDING_PAYMENT",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "QUOTA",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "ORDER_RESERVED",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ISSUED",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": "ticket-sha256:033e3715f507d53c4d34729b",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": 1,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ISSUED",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": "ticket-sha256:d1b61f2f3f14809456f3ec37",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": 1,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ORDER_STATE",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "PAID",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "PAYMENT",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": "PY-A6E3A57FECEE4BB8BBE01E345F9D5B63",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": 16000,
+            "ticketCount": null,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "QUOTA",
+            "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+            "sessionCode": "M41-A-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "ORDER_PAID",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          }
+        ],
+        "detailTotal": 9,
+        "hasData": true
+      }
+    },
+    "other": {
+      "status": 200,
+      "body": {
+        "mode": "TRADE",
+        "date": "2031-05-02",
+        "attractionCode": "M41-B-CB760220",
+        "sessionCode": "M41-B-CB760220",
+        "fromInclusive": "2031-05-02T00:00:00+08:00",
+        "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+        "asOf": "2031-05-02T16:00:01Z",
+        "closeStatus": null,
+        "recorded": null,
+        "historyDrift": false,
+        "snapshot": null,
+        "summary": {
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": null,
+          "expiredUnused": null,
+          "capacity": null,
+          "available": null,
+          "reserved": null,
+          "sold": null,
+          "orderStates": {},
+          "historySources": {}
+        },
+        "sessions": [],
+        "details": [
+          {
+            "kind": "ORDER",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ORDER_STATE",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "PENDING_PAYMENT",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "QUOTA",
+            "orderNo": null,
+            "sessionCode": "M41-B-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "CREATED",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "QUOTA",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:00+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "ORDER_RESERVED",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ISSUED",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": "ticket-sha256:47c109168d95e1bfab798544",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": 1,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ISSUED",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": "ticket-sha256:d3923838edc1e9044899ee88",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": 1,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "ORDER_STATE",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "PAID",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "PAYMENT",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": "PY-BBACB976D14A4C72A423C4F9426BF708",
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": 16000,
+            "ticketCount": null,
+            "status": null,
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          },
+          {
+            "kind": "QUOTA",
+            "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+            "sessionCode": "M41-B-CB760220",
+            "reference": null,
+            "occurredAt": "2031-05-02T09:00:30+08:00",
+            "amountFen": null,
+            "ticketCount": null,
+            "status": "ORDER_PAID",
+            "historySource": null,
+            "derivedStatus": null,
+            "historyConflict": false
+          }
+        ],
+        "detailTotal": 9,
+        "hasData": true
+      }
+    }
+  },
+  "readBack": {
+    "status": 200,
+    "body": {
+      "mode": "AS_OF",
+      "date": "2031-05-02",
+      "attractionCode": "M41-A-CB760220",
+      "sessionCode": "M41-A-CB760220",
+      "fromInclusive": null,
+      "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+      "asOf": "2031-05-02T16:00:00Z",
+      "closeStatus": "CONFIRMED",
+      "recorded": {
+        "summary": {
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": 2,
+          "expiredUnused": 2,
+          "capacity": 6,
+          "available": 4,
+          "reserved": 0,
+          "sold": 2,
+          "orderStates": {
+            "PAID": 1
+          },
+          "historySources": {
+            "TRANSITION_LOG": 1
+          }
+        },
+        "sessions": [
+          {
+            "sessionCode": "M41-A-CB760220",
+            "startsAt": "2031-05-02T10:00:00+08:00",
+            "endsAt": "2031-05-02T11:00:00+08:00",
+            "quotaStatus": "KNOWN",
+            "summary": {
+              "orderCount": 1,
+              "paymentCount": 1,
+              "paidFen": 16000,
+              "refundFen": 0,
+              "netFen": 16000,
+              "issued": 2,
+              "voided": 0,
+              "redeemed": 0,
+              "unused": 2,
+              "expiredUnused": 2,
+              "capacity": 6,
+              "available": 4,
+              "reserved": 0,
+              "sold": 2,
+              "orderStates": {
+                "PAID": 1
+              },
+              "historySources": {
+                "TRANSITION_LOG": 1
+              }
+            }
+          }
+        ]
+      },
+      "historyDrift": false,
+      "snapshot": {
+        "computedAt": "2031-05-02T16:00:01Z",
+        "pendingWriterCheck": "VERIFIED_NO_PENDING_WRITER",
+        "eventBounds": {
+          "ORDER": {
+            "minId": 1,
+            "maxId": 1,
+            "count": 1
+          },
+          "QUOTA": {
+            "minId": 5,
+            "maxId": 9,
+            "count": 3
+          },
+          "ISSUED": {
+            "minId": 1,
+            "maxId": 2,
+            "count": 2
+          },
+          "PAYMENT": {
+            "minId": 1,
+            "maxId": 1,
+            "count": 1
+          },
+          "ORDER_STATE": {
+            "minId": 1,
+            "maxId": 3,
+            "count": 2
+          }
+        }
+      },
+      "summary": {
+        "orderCount": 1,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 2,
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 1
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M41-A-CB760220",
+          "startsAt": "2031-05-02T10:00:00+08:00",
+          "endsAt": "2031-05-02T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 1,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 2,
+            "capacity": 6,
+            "available": 4,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 1
+            }
+          }
+        }
+      ],
+      "details": [
+        {
+          "kind": "ORDER",
+          "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "sessionCode": "M41-A-CB760220",
+          "reference": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "occurredAt": "2031-05-02T09:00:00+08:00",
+          "amountFen": null,
+          "ticketCount": null,
+          "status": "PAID",
+          "historySource": "TRANSITION_LOG",
+          "derivedStatus": null,
+          "historyConflict": false
+        }
+      ],
+      "detailTotal": 1,
+      "hasData": true
+    }
+  },
+  "provisional": {
+    "status": 200,
+    "body": {
+      "mode": "AS_OF",
+      "date": "2031-05-02",
+      "attractionCode": "M41-A-CB760220",
+      "sessionCode": "M41-A-CB760220",
+      "fromInclusive": null,
+      "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+      "asOf": "2031-05-02T16:00:00Z",
+      "closeStatus": "PROVISIONAL",
+      "recorded": null,
+      "historyDrift": false,
+      "snapshot": null,
+      "summary": {
+        "orderCount": 1,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 2,
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 1
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M41-A-CB760220",
+          "startsAt": "2031-05-02T10:00:00+08:00",
+          "endsAt": "2031-05-02T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 1,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 2,
+            "capacity": 6,
+            "available": 4,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 1
+            }
+          }
+        }
+      ],
+      "details": [
+        {
+          "kind": "ORDER",
+          "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "sessionCode": "M41-A-CB760220",
+          "reference": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "occurredAt": "2031-05-02T09:00:00+08:00",
+          "amountFen": null,
+          "ticketCount": null,
+          "status": "PAID",
+          "historySource": "TRANSITION_LOG",
+          "derivedStatus": null,
+          "historyConflict": false
+        }
+      ],
+      "detailTotal": 1,
+      "hasData": true
+    }
+  },
+  "confirmed": {
+    "status": 200,
+    "body": {
+      "mode": "AS_OF",
+      "date": "2031-05-02",
+      "attractionCode": "M41-A-CB760220",
+      "sessionCode": "M41-A-CB760220",
+      "fromInclusive": null,
+      "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+      "asOf": "2031-05-02T16:00:00Z",
+      "closeStatus": "CONFIRMED",
+      "recorded": {
+        "summary": {
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": 2,
+          "expiredUnused": 2,
+          "capacity": 6,
+          "available": 4,
+          "reserved": 0,
+          "sold": 2,
+          "orderStates": {
+            "PAID": 1
+          },
+          "historySources": {
+            "TRANSITION_LOG": 1
+          }
+        },
+        "sessions": [
+          {
+            "sessionCode": "M41-A-CB760220",
+            "startsAt": "2031-05-02T10:00:00+08:00",
+            "endsAt": "2031-05-02T11:00:00+08:00",
+            "quotaStatus": "KNOWN",
+            "summary": {
+              "orderCount": 1,
+              "paymentCount": 1,
+              "paidFen": 16000,
+              "refundFen": 0,
+              "netFen": 16000,
+              "issued": 2,
+              "voided": 0,
+              "redeemed": 0,
+              "unused": 2,
+              "expiredUnused": 2,
+              "capacity": 6,
+              "available": 4,
+              "reserved": 0,
+              "sold": 2,
+              "orderStates": {
+                "PAID": 1
+              },
+              "historySources": {
+                "TRANSITION_LOG": 1
+              }
+            }
+          }
+        ]
+      },
+      "historyDrift": false,
+      "snapshot": {
+        "computedAt": "2031-05-02T16:00:01Z",
+        "pendingWriterCheck": "VERIFIED_NO_PENDING_WRITER",
+        "eventBounds": {
+          "ISSUED": {
+            "minId": 1,
+            "maxId": 2,
+            "count": 2
+          },
+          "ORDER": {
+            "minId": 1,
+            "maxId": 1,
+            "count": 1
+          },
+          "ORDER_STATE": {
+            "minId": 1,
+            "maxId": 3,
+            "count": 2
+          },
+          "PAYMENT": {
+            "minId": 1,
+            "maxId": 1,
+            "count": 1
+          },
+          "QUOTA": {
+            "minId": 5,
+            "maxId": 9,
+            "count": 3
+          }
+        }
+      },
+      "summary": {
+        "orderCount": 1,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 2,
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 1
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M41-A-CB760220",
+          "startsAt": "2031-05-02T10:00:00+08:00",
+          "endsAt": "2031-05-02T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 1,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 2,
+            "capacity": 6,
+            "available": 4,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 1
+            }
+          }
+        }
+      ],
+      "details": [
+        {
+          "kind": "ORDER",
+          "orderNo": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "sessionCode": "M41-A-CB760220",
+          "reference": "TB-5B837E54BA734AD8BE71D833FE72A451",
+          "occurredAt": "2031-05-02T09:00:00+08:00",
+          "amountFen": null,
+          "ticketCount": null,
+          "status": "PAID",
+          "historySource": "TRANSITION_LOG",
+          "derivedStatus": null,
+          "historyConflict": false
+        }
+      ],
+      "detailTotal": 1,
+      "hasData": true
+    }
+  },
+  "target": "M41-A-CB760220",
+  "whileOtherUncommitted": {
+    "status": 409,
+    "body": {
+      "status": 409,
+      "code": "REPORT_WRITERS_PENDING",
+      "detail": "有票务事务尚未提交，请刷新后重试收盘"
+    }
+  },
+  "snapshotRows": {
+    "M41-A-CB760220": 1,
+    "M41-B-CB760220": 1
+  },
+  "other": "M41-B-CB760220",
+  "otherConfirmed": {
+    "status": 200,
+    "body": {
+      "mode": "AS_OF",
+      "date": "2031-05-02",
+      "attractionCode": "M41-B-CB760220",
+      "sessionCode": "M41-B-CB760220",
+      "fromInclusive": null,
+      "cutoffExclusive": "2031-05-03T00:00:00+08:00",
+      "asOf": "2031-05-02T16:00:00Z",
+      "closeStatus": "CONFIRMED",
+      "recorded": {
+        "summary": {
+          "orderCount": 1,
+          "paymentCount": 1,
+          "paidFen": 16000,
+          "refundFen": 0,
+          "netFen": 16000,
+          "issued": 2,
+          "voided": 0,
+          "redeemed": 0,
+          "unused": 2,
+          "expiredUnused": 2,
+          "capacity": 6,
+          "available": 4,
+          "reserved": 0,
+          "sold": 2,
+          "orderStates": {
+            "PAID": 1
+          },
+          "historySources": {
+            "TRANSITION_LOG": 1
+          }
+        },
+        "sessions": [
+          {
+            "sessionCode": "M41-B-CB760220",
+            "startsAt": "2031-05-02T10:00:00+08:00",
+            "endsAt": "2031-05-02T11:00:00+08:00",
+            "quotaStatus": "KNOWN",
+            "summary": {
+              "orderCount": 1,
+              "paymentCount": 1,
+              "paidFen": 16000,
+              "refundFen": 0,
+              "netFen": 16000,
+              "issued": 2,
+              "voided": 0,
+              "redeemed": 0,
+              "unused": 2,
+              "expiredUnused": 2,
+              "capacity": 6,
+              "available": 4,
+              "reserved": 0,
+              "sold": 2,
+              "orderStates": {
+                "PAID": 1
+              },
+              "historySources": {
+                "TRANSITION_LOG": 1
+              }
+            }
+          }
+        ]
+      },
+      "historyDrift": false,
+      "snapshot": {
+        "computedAt": "2031-05-02T16:00:01Z",
+        "pendingWriterCheck": "VERIFIED_NO_PENDING_WRITER",
+        "eventBounds": {
+          "ISSUED": {
+            "minId": 3,
+            "maxId": 4,
+            "count": 2
+          },
+          "ORDER": {
+            "minId": 2,
+            "maxId": 2,
+            "count": 1
+          },
+          "ORDER_STATE": {
+            "minId": 2,
+            "maxId": 4,
+            "count": 2
+          },
+          "PAYMENT": {
+            "minId": 2,
+            "maxId": 2,
+            "count": 1
+          },
+          "QUOTA": {
+            "minId": 6,
+            "maxId": 10,
+            "count": 3
+          }
+        }
+      },
+      "summary": {
+        "orderCount": 1,
+        "paymentCount": 1,
+        "paidFen": 16000,
+        "refundFen": 0,
+        "netFen": 16000,
+        "issued": 2,
+        "voided": 0,
+        "redeemed": 0,
+        "unused": 2,
+        "expiredUnused": 2,
+        "capacity": 6,
+        "available": 4,
+        "reserved": 0,
+        "sold": 2,
+        "orderStates": {
+          "PAID": 1
+        },
+        "historySources": {
+          "TRANSITION_LOG": 1
+        }
+      },
+      "sessions": [
+        {
+          "sessionCode": "M41-B-CB760220",
+          "startsAt": "2031-05-02T10:00:00+08:00",
+          "endsAt": "2031-05-02T11:00:00+08:00",
+          "quotaStatus": "KNOWN",
+          "summary": {
+            "orderCount": 1,
+            "paymentCount": 1,
+            "paidFen": 16000,
+            "refundFen": 0,
+            "netFen": 16000,
+            "issued": 2,
+            "voided": 0,
+            "redeemed": 0,
+            "unused": 2,
+            "expiredUnused": 2,
+            "capacity": 6,
+            "available": 4,
+            "reserved": 0,
+            "sold": 2,
+            "orderStates": {
+              "PAID": 1
+            },
+            "historySources": {
+              "TRANSITION_LOG": 1
+            }
+          }
+        }
+      ],
+      "details": [
+        {
+          "kind": "ORDER",
+          "orderNo": "TB-A59039EF338340F2B1A44F3E3F418405",
+          "sessionCode": "M41-B-CB760220",
+          "reference": "TB-A59039EF338340F2B1A44F3E3F418405",
+          "occurredAt": "2031-05-02T09:00:00+08:00",
+          "amountFen": null,
+          "ticketCount": null,
+          "status": "PAID",
+          "historySource": "TRANSITION_LOG",
+          "derivedStatus": null,
+          "historyConflict": false
+        }
+      ],
+      "detailTotal": 1,
+      "hasData": true
+    }
+  },
+  "batch": "m59formal"
+}

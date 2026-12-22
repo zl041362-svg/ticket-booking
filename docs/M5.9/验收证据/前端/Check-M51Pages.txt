@@ -1,0 +1,6 @@
+(node:76076) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/lz/Desktop/demo/ticket-booking/%E8%8D%89%E7%A8%BF/M5.9/candidate-470868c/weixing/src/services/booking.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\lz\Desktop\demo\ticket-booking\草稿\M5.9\candidate-470868c\weixing\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS quote change, explicit resubmit, lost response, recovery and retry
+PASS pagination, refresh, account isolation, ordinal lookup, hide, closure, redemption

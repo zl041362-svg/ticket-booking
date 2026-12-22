@@ -25,7 +25,7 @@ $identity = @"
 SELECT server_uuid FROM m5_demo_identity
  WHERE purpose='M5_DEMO_ONLY' AND server_uuid=@@server_uuid AND schema_name=DATABASE()
  AND DATABASE()='$Database' AND server_port=@@port AND @@port=$Port
- AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history WHERE success=1) IN (18,19)
+ AND (SELECT MAX(CAST(version AS UNSIGNED)) FROM flyway_schema_history WHERE success=1) IN (18,19,20,21,22,23)
  AND NOT EXISTS (SELECT 1 FROM flyway_schema_history WHERE success=0)
 "@
 $uuid=Invoke-DemoQuery $identity

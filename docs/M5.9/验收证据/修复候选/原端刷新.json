@@ -1,0 +1,221 @@
+{
+  "checks": [
+    {
+      "name": "X01 原电脑端重新登录刷新",
+      "detail": {
+        "sold": 2,
+        "amount": 16000,
+        "status": "PAID",
+        "voided": 0,
+        "orderNo": "TB-7107F09419534ED5A52D7047BC61E38B",
+        "refunds": 0,
+        "tickets": 2,
+        "payments": 1,
+        "quantity": 2,
+        "refundNo": null,
+        "reserved": 0,
+        "available": 4,
+        "refundAmount": 0
+      }
+    },
+    {
+      "name": "X02 原微信端重新登录刷新",
+      "detail": {
+        "sold": 2,
+        "amount": 16000,
+        "status": "PAID",
+        "voided": 0,
+        "orderNo": "TB-7766B969218F4338913A1362E31A02AA",
+        "refunds": 0,
+        "tickets": 2,
+        "payments": 1,
+        "quantity": 2,
+        "refundNo": null,
+        "reserved": 0,
+        "available": 4,
+        "refundAmount": 0
+      }
+    },
+    {
+      "name": "X05 微信端查已退款",
+      "detail": {
+        "sold": 0,
+        "amount": 16000,
+        "status": "REFUNDED",
+        "voided": 2,
+        "orderNo": "TB-A458F4DF38A14278B9278001D58CC448",
+        "refunds": 1,
+        "tickets": 2,
+        "payments": 1,
+        "quantity": 2,
+        "refundNo": "RA-9866B7EB176D431CB136C4CDD4B62FC9",
+        "reserved": 0,
+        "available": 6,
+        "refundAmount": 16000
+      }
+    },
+    {
+      "name": "X06 电脑端查已退款",
+      "detail": {
+        "sold": 0,
+        "amount": 16000,
+        "status": "REFUNDED",
+        "voided": 2,
+        "orderNo": "TB-91ED25C6728C42E299E8644441826C25",
+        "refunds": 1,
+        "tickets": 2,
+        "payments": 1,
+        "quantity": 2,
+        "refundNo": "RA-F08AA18D3782419597D73B8452170B06",
+        "reserved": 0,
+        "available": 6,
+        "refundAmount": 16000
+      }
+    }
+  ],
+  "layouts": [],
+  "events": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7107F09419534ED5A52D7047BC61E38B",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7107F09419534ED5A52D7047BC61E38B/issuance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7107F09419534ED5A52D7047BC61E38B/refund",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7766B969218F4338913A1362E31A02AA",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7766B969218F4338913A1362E31A02AA/refund",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-7766B969218F4338913A1362E31A02AA/issuance",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-A458F4DF38A14278B9278001D58CC448",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-A458F4DF38A14278B9278001D58CC448/issuance",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-A458F4DF38A14278B9278001D58CC448/refund",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-91ED25C6728C42E299E8644441826C25",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-91ED25C6728C42E299E8644441826C25/refund",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/TB-91ED25C6728C42E299E8644441826C25/issuance",
+      "status": 200
+    }
+  ],
+  "device": "WeChat developer tools simulator",
+  "failure": null
+}

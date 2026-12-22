@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "result": {
+    "sold": 0,
+    "scene": "QA59D-MOBILE1-AM",
+    "amount": 16000,
+    "status": "REFUNDED",
+    "voided": 2,
+    "orderNo": "TB-99AE3D96AAAF43D2AFDCFECD2E1E0016",
+    "tickets": 2,
+    "quantity": 2,
+    "refundNo": "RA-475FDAD7CFD04920AD463566862B5298",
+    "reserved": 0,
+    "available": 6,
+    "redemptions": 0,
+    "refundCount": 1,
+    "paymentCount": 1,
+    "refundAmount": 16000,
+    "refundStatus": "SUCCEEDED"
+  }
+}

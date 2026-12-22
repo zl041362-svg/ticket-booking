@@ -1,0 +1,853 @@
+{
+  "ok": true,
+  "result": [
+    {
+      "at": "2026-12-22T03:45:13.385Z",
+      "client": "lan-browser",
+      "method": "GET",
+      "path": "/api/v1/sessions/DEMO-AM-001",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:45:26.810Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:45:26.831Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:26.840Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:26.843Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:26.865Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:26.939Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:26.950Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:26.951Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "scene": "QA59D-X04-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:26.963Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/issuance",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:26.969Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/refund",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB"
+    },
+    {
+      "at": "2026-12-22T03:45:27.045Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:27.053Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "scene": "QA59D-X04-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:27.054Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:27.063Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/refund",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB"
+    },
+    {
+      "at": "2026-12-22T03:45:27.063Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/issuance",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:27.102Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "scene": "QA59D-X04-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:27.116Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/refund",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB"
+    },
+    {
+      "at": "2026-12-22T03:45:27.117Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-84495A975C964114A6D1A9C358179CEB/issuance",
+      "status": 200,
+      "orderNo": "TB-84495A975C964114A6D1A9C358179CEB",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:27.549Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:45:27.559Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:27.567Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:27.567Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:27.596Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:27.670Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:27.678Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:27.679Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "scene": "QA59D-X06-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:27.687Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5/refund",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5"
+    },
+    {
+      "at": "2026-12-22T03:45:27.688Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5/issuance",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:27.731Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5/refund-applications",
+      "status": 201,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "orderStatus": "PENDING_REVIEW"
+    },
+    {
+      "at": "2026-12-22T03:45:27.738Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "scene": "QA59D-X06-AM",
+      "orderStatus": "REFUND_REVIEWING",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:27.746Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5/refund",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5"
+    },
+    {
+      "at": "2026-12-22T03:45:27.747Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F6AAB85F512349CBA5126D6E53BBE9D5/issuance",
+      "status": 200,
+      "orderNo": "TB-F6AAB85F512349CBA5126D6E53BBE9D5",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": false
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:32.050Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:45:32.062Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.070Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.071Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:32.100Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.190Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.200Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:32.200Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "scene": "QA59D-X01-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:32.210Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3/refund",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3"
+    },
+    {
+      "at": "2026-12-22T03:45:32.211Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-F430A53419D245F4863B1497819F14E3/issuance",
+      "status": 200,
+      "orderNo": "TB-F430A53419D245F4863B1497819F14E3",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:32.583Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:45:32.593Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.600Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.600Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:32.630Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.718Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 5,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": true
+    },
+    {
+      "at": "2026-12-22T03:45:32.748Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:32.756Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-D7548F0D43DC48E2925AD71AACD8CB19",
+      "status": 200,
+      "orderNo": "TB-D7548F0D43DC48E2925AD71AACD8CB19",
+      "scene": "QA59D-X03-AM",
+      "orderStatus": "PAID",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:32.757Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:32.767Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-D7548F0D43DC48E2925AD71AACD8CB19/refund",
+      "status": 200,
+      "orderNo": "TB-D7548F0D43DC48E2925AD71AACD8CB19"
+    },
+    {
+      "at": "2026-12-22T03:45:32.769Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-D7548F0D43DC48E2925AD71AACD8CB19/issuance",
+      "status": 200,
+      "orderNo": "TB-D7548F0D43DC48E2925AD71AACD8CB19",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        },
+        {
+          "ordinal": 2,
+          "status": "UNUSED",
+          "canDisplayCode": true
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:45:33.199Z",
+      "client": "desktop",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:45:33.210Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:33.216Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:33.217Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:33.240Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 10,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:33.314Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 1,
+      "hasMore": true,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:45:33.321Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 19,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:45:33.321Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-B3432696C27549DDACC82A8B01D16067",
+      "status": 200,
+      "orderNo": "TB-B3432696C27549DDACC82A8B01D16067",
+      "scene": "QA59D-X05-AM",
+      "orderStatus": "REFUNDED",
+      "quantity": 2,
+      "amount": 16000
+    },
+    {
+      "at": "2026-12-22T03:45:33.329Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-B3432696C27549DDACC82A8B01D16067/refund",
+      "status": 200,
+      "orderNo": "TB-B3432696C27549DDACC82A8B01D16067"
+    },
+    {
+      "at": "2026-12-22T03:45:33.330Z",
+      "client": "desktop",
+      "method": "GET",
+      "path": "/api/v1/orders/TB-B3432696C27549DDACC82A8B01D16067/issuance",
+      "status": 200,
+      "orderNo": "TB-B3432696C27549DDACC82A8B01D16067",
+      "paymentAmount": 16000,
+      "tickets": [
+        {
+          "ordinal": 1,
+          "status": "VOID",
+          "canDisplayCode": false
+        },
+        {
+          "ordinal": 2,
+          "status": "VOID",
+          "canDisplayCode": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-22T03:46:37.936Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:46:38.646Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:46:38.649Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:48:07.688Z",
+      "client": "wechat",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "account": "m59dsharede8fa80f"
+    },
+    {
+      "at": "2026-12-22T03:48:07.738Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 15,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:48:08.955Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200,
+      "itemCount": 15,
+      "hasMore": false,
+      "statusGroup": "ALL",
+      "usedCursor": false
+    },
+    {
+      "at": "2026-12-22T03:48:50.957Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/me/messages",
+      "status": 200,
+      "unreadCount": 20,
+      "itemCount": 1
+    },
+    {
+      "at": "2026-12-22T03:48:50.958Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/availability",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:48:51.212Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/726e9325-473d-467c-b87a-3bbd81155d7c",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:48:51.213Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/media/d5cb274a-d6a4-43a7-a4fd-283368748b35",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:48:55.441Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-NEARBY",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:48:55.445Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-NEARBY/calendar",
+      "status": 200
+    },
+    {
+      "at": "2026-12-22T03:49:04.156Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-NEARBY/nearby",
+      "status": 200,
+      "orderStatus": "OK",
+      "category": "DINING",
+      "radius": "3000",
+      "source": "高德地图",
+      "simulated": false,
+      "outcome": "OK",
+      "itemCount": 10
+    },
+    {
+      "at": "2026-12-22T03:49:12.042Z",
+      "client": "wechat",
+      "method": "GET",
+      "path": "/api/v1/attractions/QA59D-NEARBY/nearby",
+      "status": 200,
+      "orderStatus": "OK",
+      "category": "LODGING",
+      "radius": "3000",
+      "source": "高德地图",
+      "simulated": false,
+      "outcome": "OK",
+      "itemCount": 10
+    }
+  ]
+}

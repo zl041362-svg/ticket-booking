@@ -1,0 +1,57 @@
+{
+  "phase": "recover",
+  "checks": [
+    {
+      "name": "重启后四条消息补发",
+      "detail": {
+        "elapsedMs": 19,
+        "count": 4
+      }
+    },
+    {
+      "name": "启用前的旧支付流水不补发",
+      "detail": {
+        "historicalOrders": 1,
+        "oldPaymentMessages": 0
+      }
+    },
+    {
+      "name": "非本人消息读取与已读拒绝",
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "生产网页消息列表、详情与已读更新",
+      "detail": {
+        "unread": 3
+      }
+    },
+    {
+      "name": "微信实际组件通过同一 HTTP 后端读取、标读、跳票及网页刷新同步",
+      "detail": {
+        "unread": 2
+      }
+    },
+    {
+      "name": "微信换号时丢弃迟到的原账号消息",
+      "detail": {
+        "items": 0
+      }
+    },
+    {
+      "name": "正常扫描 60 秒内产生支付和入园提醒",
+      "detail": {
+        "elapsedMs": 27787,
+        "count": 2
+      }
+    },
+    {
+      "name": "网页消息跳转本人电子票",
+      "detail": {
+        "target": "TICKET"
+      }
+    }
+  ],
+  "failure": null
+}

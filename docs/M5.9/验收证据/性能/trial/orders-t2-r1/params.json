@@ -1,0 +1,25 @@
+{
+  "candidate": "470868ca1292f1c21302dc9b7038e4314c484287",
+  "jarSha256": "1aa36c7dfa16fa2ebc0f352cfd77ca8273a812b0053d56bd070a63923a69bd1c",
+  "mode": "trial",
+  "repeat": 1,
+  "schema": "m592fdb7dc069db46fa92ae",
+  "seed": "orders",
+  "serverPid": 59876,
+  "mysqlPid": 19696,
+  "warmupSeconds": 5,
+  "sampleSeconds": 8,
+  "tailSeconds": 4,
+  "jmeter": {
+    "scenario": "orders",
+    "port": 18085,
+    "threads": 2,
+    "runId": "m59-634992661348-orders-2-1-1",
+    "seed": 5901221,
+    "rampSeconds": 1,
+    "thinkTimeMillis": 5,
+    "durationSeconds": 17,
+    "bookingSession": "M59-BOOK-001",
+    "expectedPath": "C:/Users/lz/Desktop/demo/ticket-booking/草稿/M5.9/性能-20261221-221457/expected.json"
+  }
+}

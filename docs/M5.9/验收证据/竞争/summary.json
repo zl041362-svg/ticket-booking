@@ -1,0 +1,21 @@
+{
+  "mode": "formal",
+  "roundCount": 90,
+  "groups": {
+    "CLOSURE_BOOK:TRADE": 5,
+    "CLOSURE_BOOK:CLOSURE": 5,
+    "CLOSURE_PAY:TRADE": 5,
+    "CLOSURE_PAY:CLOSURE": 5,
+    "CLOSURE_REDEEM:TRADE": 5,
+    "CLOSURE_REDEEM:CLOSURE": 5,
+    "LAST_SEAT": 20,
+    "REFUND_REDEMPTION": 20,
+    "PAYMENT_EXPIRY": 20
+  },
+  "passed": 90,
+  "systemFailures": 0,
+  "observedClosureLockWaits": 30,
+  "crossAttractionClose": true,
+  "rawLogSha256": "e90349c1eb660169decfa7a057c131babada4ee63a3afe1faedfff9e4d00927b",
+  "redactedRoundsSha256": "3feeb7a3b08235be1d14a3a8004d7903aa4b5d8451541137ecb1cdfdc3f769f5"
+}
