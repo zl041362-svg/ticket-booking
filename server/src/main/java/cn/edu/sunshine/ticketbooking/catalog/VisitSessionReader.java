@@ -35,24 +35,26 @@ class VisitSessionReader {
                 WHERE s.code = :code
                 """)
                 .param("code", code)
-                .query((row, index) -> mapSession(row))
-                .optional();
+                .query((row, index) -> new SessionRow(row.getString("code"), row.getString("attraction_code"),
+                        row.getString("attraction_name"), readTicketingTime(row, "starts_at"),
+                        readTicketingTime(row, "ends_at"), readTicketingTime(row, "sales_cutoff_at"),
+                        readQuota(row), row.getBoolean("offered")))
+                .optional()
+                .map(this::mapSession);
     }
 
-    private VisitSession mapSession(ResultSet row) throws SQLException {
-        var window = restrictions.read(row.getString("code"), readTicketingTime(row, "starts_at"),
-                readTicketingTime(row, "ends_at"));
-        var cutoff = readTicketingTime(row, "sales_cutoff_at");
-        String reason = window.bookReason(cutoff, row.getInt("available_count"), row.getBoolean("offered"));
+    private VisitSession mapSession(SessionRow row) {
+        var window = restrictions.read(row.code(), row.startsAt(), row.endsAt());
+        String reason = window.bookReason(row.salesCutoffAt(), row.quota().available(), row.offered());
         return new VisitSession(
-                row.getString("code"),
-                row.getString("attraction_code"),
-                row.getString("attraction_name"),
-                readTicketingTime(row, "starts_at"),
-                readTicketingTime(row, "ends_at"),
-                readTicketingTime(row, "sales_cutoff_at"),
-                readQuota(row), reason == null, reason, window.until(cutoff),window.restrictions());
+                row.code(), row.attractionCode(), row.attractionName(), row.startsAt(), row.endsAt(),
+                row.salesCutoffAt(), row.quota(), reason == null, reason,
+                window.until(row.salesCutoffAt()), window.restrictions());
     }
+
+    private record SessionRow(String code, String attractionCode, String attractionName,
+                              OffsetDateTime startsAt, OffsetDateTime endsAt, OffsetDateTime salesCutoffAt,
+                              VisitSession.Quota quota, boolean offered) {}
 
     static OffsetDateTime readTicketingTime(ResultSet row, String column) throws SQLException {
         return row.getObject(column, LocalDateTime.class).atZone(TICKETING_ZONE).toOffsetDateTime();
