@@ -22,6 +22,16 @@ if ($AdminCredentialFile) {
 }
 if ($Profile -eq 'demo') {
     $settings['TICKET_DEMO_ACCOUNTS'] = 'true'
+    # Reuse the locally authorized, Windows-encrypted Amap key for demo only.
+    $nearbyKeyFile = Join-Path $env:LOCALAPPDATA 'TicketBooking/amap-m56-key.dpapi'
+    if (!$env:TICKET_NEARBY_MODE -and !$env:TICKET_AMAP_KEY -and (Test-Path -LiteralPath $nearbyKeyFile)) {
+        $stored = Get-Content -Raw -LiteralPath $nearbyKeyFile
+        $settings['TICKET_AMAP_KEY'] = [Net.NetworkCredential]::new('', (ConvertTo-SecureString $stored)).Password
+        $settings['TICKET_NEARBY_MODE'] = 'amap'
+        $settings['TICKET_NEARBY_AUTHORIZED'] = 'true'
+        $settings['TICKET_NEARBY_DAILY_LIMIT'] = '10'
+        $settings['TICKET_NEARBY_COPY_ALLOWED'] = 'false'
+    }
     if (!$AdminCredentialFile -and !$env:TICKET_ADMIN_USERNAME -and !$env:TICKET_ADMIN_PASSWORD) {
         $settings['TICKET_ADMIN_USERNAME'] = 'admin'
         $settings['TICKET_ADMIN_PASSWORD'] = '123456'
