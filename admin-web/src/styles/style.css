@@ -22,6 +22,17 @@ h1, h2, p, dl, dd { margin: 0; }
   color: #f6faf6;
   padding: 30px 16px;
 }
+@media (min-width: 761px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+}
 .brand { display: flex; align-items: center; gap: 12px; margin: 0 4px 44px; }
 .brand-mark {
   display: grid; width: 44px; height: 44px; place-items: center; border-radius: 13px;
