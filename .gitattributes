@@ -25,3 +25,8 @@
 /docs/M5.9/验收证据/**/*.ndjson -text whitespace=cr-at-eol
 /docs/M5.9/验收证据/**/*.txt -text whitespace=cr-at-eol
 /docs/M5.9/验收证据/**/*.gz -text
+
+# Preserve the referenced M3.1 historical verification evidence.
+/docs/M3.1/验收证据/A-final.log -text whitespace=cr-at-eol,-blank-at-eol
+/docs/M3.1/验收证据/A-migrations-before.txt -text whitespace=cr-at-eol
+/docs/M3.1/验收证据/A-migrations-after.txt -text whitespace=cr-at-eol
