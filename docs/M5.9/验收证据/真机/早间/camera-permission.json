@@ -1,9 +1,0 @@
-{
-  "permission": "denied",
-  "fallback": {
-    "manual": true,
-    "image": true
-  },
-  "active": false,
-  "passed": true
-}

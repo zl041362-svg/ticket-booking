@@ -769,7 +769,7 @@ onUnmounted(stopExpiryListener)
             </section>
           </template>
 
-          <p class="contract-hint">字段、单位与错误码以 docs/M3.2/报表接口.md 为准；本页只负责展示与操作。</p>
+          <p class="contract-hint">字段、单位与错误码以服务端接口为准；本页只负责展示与操作。</p>
         </template>
 
         <p v-else class="message">选择日期口径、填好条件后点「查询报表」读取服务端统计。</p>

@@ -1,6 +1,0 @@
-vite v8.0.13 building client environment for production...
-transforming...✓ 27 modules transformed.
-../草稿/M5.3/门票系统M53六单接续实测/dist-refund-1217/index.html                   0.68 kB │ gzip:  0.48 kB
-../草稿/M5.3/门票系统M53六单接续实测/dist-refund-1217/assets/index-OGTFJ6f_.css    7.50 kB │ gzip:  2.60 kB
-../草稿/M5.3/门票系统M53六单接续实测/dist-refund-1217/assets/index-Da56sXTY.js   111.85 kB │ gzip: 43.38 kB
-✓ built in 363ms

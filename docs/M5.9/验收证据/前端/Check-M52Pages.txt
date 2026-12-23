@@ -1,7 +1,0 @@
-(node:63852) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/lz/Desktop/demo/ticket-booking/%E8%8D%89%E7%A8%BF/M5.9/candidate-470868c/weixing/src/api/attractions.js is not specified and it doesn't parse as CommonJS.
-Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-To eliminate this warning, add "type": "module" to C:\Users\lz\Desktop\demo\ticket-booking\草稿\M5.9\candidate-470868c\weixing\package.json.
-(Use `node --trace-warnings ...` to show where the warning was created)
-PASS time zones, search URL, sort/filter, late responses, free ticket, cover fallback
-PASS gallery order, image fallback, day selection, mixed reasons, nearest date and empty month
-PASS 6+4 cannot book 7, same-ticket alternatives, quantity preservation and repricing

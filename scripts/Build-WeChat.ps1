@@ -9,4 +9,4 @@ param(
 
 
 # Compatibility entry for existing commands and acceptance records.
-& (Join-Path $PSScriptRoot 'build/Build-WeChat.ps1') @PSBoundParameters
+& (Join-Path $PSScriptRoot 'internal/build/Build-WeChat.ps1') @PSBoundParameters

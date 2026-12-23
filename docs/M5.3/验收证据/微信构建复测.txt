@@ -1,4 +1,0 @@
-Compiler version: 5.34（vue3）
-​The current application is not configured with Appid, and uni statistics cannot be used. For details, see https://ask.dcloud.net.cn/article/36303​
-DONE  Build complete.
-请在微信开发者工具导入：草稿\weixing-build\runs\20261217-175706287\mp-weixin

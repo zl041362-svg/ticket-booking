@@ -2,6 +2,7 @@
 /admin-web/dist/
 /tourist-web/dist/
 /weixing/project.config.json
+/weixing/project.private.config.json
 /server/target/
 node_modules/
 .idea/
@@ -9,4 +10,3 @@ node_modules/
 .env
 .env.*
 *.log
-!/docs/**/*.log

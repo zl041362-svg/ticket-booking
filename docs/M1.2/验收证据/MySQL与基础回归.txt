@@ -1,9 +1,0 @@
-60:[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.807 s -- in cn.edu.sunshine.ticketbooking.catalog.AttractionCatalogIntegrationTest
-84:[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.904 s -- in cn.edu.sunshine.ticketbooking.catalog.SessionQuotaIntegrationTest
-112:[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.611 s -- in cn.edu.sunshine.ticketbooking.order.MockPaymentIntegrationTest
-140:[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.368 s -- in cn.edu.sunshine.ticketbooking.order.TicketOrderIntegrationTest
-144:[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
-153:[INFO] BUILD SUCCESS
-158:通过：本轮实际执行 7 项票额集成测试。
-159:通过：场次响应、时间偏移、400/404、数据库读回与四项库表约束。
-160:通过：示例场次的期初和最新票额记录正确，重启后迁移记录和场次种子数保持一致。

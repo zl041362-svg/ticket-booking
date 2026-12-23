@@ -1,7 +1,0 @@
-Compiler version: 5.34（vue3）
-Compiling...
-
-​The current application is not configured with Appid, and uni statistics cannot be used. For details, see https://ask.dcloud.net.cn/article/36303​
-
-DONE  Build complete.
-Run method: open Weixin Mini Program Devtools, import ..\mp-weixin run.
