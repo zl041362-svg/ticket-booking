@@ -408,6 +408,44 @@ class M21AdminIntegrationTest {
     }
 
     @Test
+    void createSessionWithInitialTicketTypesIsAtomicAndReplayable() throws Exception {
+        String token = admin();
+        String code = "M21S-INIT-" + suffix;
+        sessions.add(code);
+        var adult = Map.of("code", "ADULT", "name", "普通票", "unitPriceFen", 8000,
+                "refundPolicyCode", "FULL_REFUND_BEFORE_START");
+        var student = Map.of("code", "STUDENT", "name", "学生票", "unitPriceFen", 5000,
+                "refundPolicyCode", "NO_REFUND");
+        var body = new java.util.HashMap<>(sessionBody(code, attractionA, 6, prefix() + "-initial", "建场及票种"));
+        body.put("ticketTypes", List.of(adult, adult));
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get(API + "/sessions/{code}", code)).andExpect(status().isNotFound());
+
+        body.put("ticketTypes", List.of(adult, student));
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.ticketTypes.length()").value(2))
+                .andExpect(jsonPath("$.ticketTypes[0].unitPriceFen").value(8000))
+                .andExpect(jsonPath("$.ticketTypes[1].refundPolicyCode").value("NO_REFUND"));
+        mvc.perform(get(API + "/sessions/{code}/ticket-types", code))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.ticketTypes.length()").value(2))
+                .andExpect(jsonPath("$.ticketTypes[1].unitPriceFen").value(5000))
+                .andExpect(jsonPath("$.quota.available").value(6));
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.replayed").value(true))
+                .andExpect(jsonPath("$.ticketTypes.length()").value(2));
+        body.put("ticketTypes", List.of(adult));
+        mvc.perform(post(API + "/admin/sessions").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsBytes(body)))
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REQUEST_CONFLICT"));
+        mvc.perform(get(API + "/sessions/{code}/ticket-types", code))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.ticketTypes.length()").value(2));
+    }
+
+    @Test
     void createSessionReplayKeepsFirstQuota() throws Exception {
         String token = admin();
         String code = "M21S-REPLAY-" + suffix;

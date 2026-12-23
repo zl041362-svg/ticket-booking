@@ -1,4 +1,4 @@
-﻿import { isValidSession } from '../../../shared/session-contract.mjs'
+import { isValidSession } from '../../../shared/session-contract.mjs'
 import { expireAdminSession } from '../services/admin-session.js'
 
 const fallbackMessages = {
@@ -224,6 +224,13 @@ export async function createSession(payload, token) {
   if (!isRecord(data) || data.sessionCode !== payload.sessionCode || !isQuota(data.quota)
     || !isTime(data.startsAt) || !isTime(data.endsAt) || !isTime(data.salesCutoffAt)) {
     fail('新建场次的结果格式异常，请刷新后核对。')
+  }
+  if (payload.ticketTypes && (!Array.isArray(data.ticketTypes)
+    || data.ticketTypes.length !== payload.ticketTypes.length
+    || !payload.ticketTypes.every(expected => data.ticketTypes.some(actual => isRecord(actual)
+      && actual.code === expected.code && actual.name === expected.name
+      && actual.unitPriceFen === expected.unitPriceFen && actual.refundPolicyCode === expected.refundPolicyCode)))) {
+    fail('初始票种的结果格式异常，请刷新后核对。')
   }
   return data
 }

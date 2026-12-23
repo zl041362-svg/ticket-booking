@@ -1,6 +1,8 @@
 package cn.edu.sunshine.ticketbooking.catalog;
 
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.time.format.DateTimeParseException;
 
 import cn.edu.sunshine.ticketbooking.api.TicketingException;
@@ -60,7 +62,7 @@ public class AdminCatalogController {
         AccountService.Principal principal = accounts.require(header, Role.ADMIN);
         var view = admin.createSession(principal, text(body, "requestId"), text(body, "sessionCode"),
                 text(body, "attractionCode"), time(body, "startsAt"), time(body, "endsAt"),
-                time(body, "salesCutoffAt"), integer(body, "capacity"), text(body, "reason"));
+                time(body, "salesCutoffAt"), integer(body, "capacity"), text(body, "reason"), initialTicketTypes(body));
         return ResponseEntity.status(view.replayed() ? HttpStatus.OK : HttpStatus.CREATED)
                 .cacheControl(CacheControl.noStore()).body(view);
     }
@@ -107,6 +109,20 @@ public class AdminCatalogController {
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
                 .body(admin.updateRefundPolicy(principal, sessionCode, text(body, "requestId"), ticketTypeCode,
                         text(body, "code")));
+    }
+
+    private static List<AdminCatalogService.InitialTicketType> initialTicketTypes(JsonNode body) {
+        if (!body.has("ticketTypes")) return List.of();
+        JsonNode values = body.path("ticketTypes");
+        if (!values.isArray() || values.isEmpty()) {
+            throw TicketingException.invalid("请至少设置一个初始票种");
+        }
+        List<AdminCatalogService.InitialTicketType> tickets = new ArrayList<>();
+        for (JsonNode ticket : values) {
+            tickets.add(new AdminCatalogService.InitialTicketType(text(ticket, "code"), text(ticket, "name"),
+                    integer(ticket, "unitPriceFen"), text(ticket, "refundPolicyCode")));
+        }
+        return List.copyOf(tickets);
     }
 
     private static AdminCatalogService.AttractionInput attractionInput(JsonNode body) {

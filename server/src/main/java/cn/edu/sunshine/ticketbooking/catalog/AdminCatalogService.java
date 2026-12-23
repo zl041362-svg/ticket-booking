@@ -6,6 +6,8 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -153,6 +155,14 @@ public class AdminCatalogService {
     public SessionView createSession(Principal admin, String requestId, String code, String attractionCode,
                                      OffsetDateTime startsAt, OffsetDateTime endsAt, OffsetDateTime cutoffAt,
                                      int capacity, String reason) {
+        return createSession(admin, requestId, code, attractionCode, startsAt, endsAt, cutoffAt,
+                capacity, reason, List.of());
+    }
+
+    @Transactional(isolation = org.springframework.transaction.annotation.Isolation.READ_COMMITTED)
+    public SessionView createSession(Principal admin, String requestId, String code, String attractionCode,
+                                     OffsetDateTime startsAt, OffsetDateTime endsAt, OffsetDateTime cutoffAt,
+                                     int capacity, String reason, List<InitialTicketType> initialTypes) {
         gate.enterWriter();
         requireRequestId(requestId);
         if (!VisitSessionCode.isValid(code)) {
@@ -171,7 +181,9 @@ public class AdminCatalogService {
         if (cutoff.isAfter(starts) || !starts.isBefore(ends)) {
             throw TicketingException.invalid("场次时间须满足售票截止不晚于开始、开始早于结束");
         }
+        List<TicketTypeCatalog.TicketType> tickets = initialTicketTypes(initialTypes);
         ObjectNode after = sessionJson(code, attractionCode, startsAt, endsAt, cutoffAt, capacity);
+        if (!tickets.isEmpty()) after.set("ticketTypes", json.valueToTree(tickets));
 
         Optional<Entry> prior = logs.find(admin.id(), requestId);
         if (prior.isPresent()) {
@@ -213,6 +225,13 @@ public class AdminCatalogService {
                 throw sessionSlotTaken();
             }
             throw exception;
+        }
+        if (!tickets.isEmpty()) {
+            long sessionId = lockSession(code).id();
+            for (TicketTypeCatalog.TicketType ticket : tickets) {
+                insertTicketType(sessionId, ticket.code(), ticket.name(), ticket.unitPriceFen(),
+                        ticket.refundRule(), ticket.refundPolicyCode());
+            }
         }
         Entry entry = append(admin, "SESSION_CREATED", "VISIT_SESSION", code, attractionId, reason,
                 requestId, null, after);
@@ -292,12 +311,8 @@ public class AdminCatalogService {
         if (exists) {
             throw TicketingException.conflict("TICKET_TYPE_CODE_TAKEN", "该场次已存在此票种编号");
         }
-        jdbc.sql("""
-                INSERT INTO session_ticket_types (session_id, code, name, unit_price_fen, refund_rule, refund_policy_code)
-                VALUES (:sessionId, :code, :name, :price, :rule, :policy)
-                """).param("sessionId", session.id()).param("code", code).param("name", typeName)
-                .param("price", unitPriceFen).param("rule", rule)
-                .param("policy", policy == null ? RefundPolicy.FULL_REFUND_BEFORE_START : policy).update();
+        insertTicketType(session.id(), code, typeName, unitPriceFen, rule,
+                policy == null ? RefundPolicy.FULL_REFUND_BEFORE_START : policy);
         Entry entry = append(admin, "TICKET_TYPE_CREATED", "TICKET_TYPE", entityRef, session.attractionId(),
                 null, requestId, null, after);
         return new TicketTypeCreated(sessionCode, code, typeName, unitPriceFen, rule,
@@ -402,8 +417,37 @@ public class AdminCatalogService {
                 beijing(entry.occurredAtUtc()), false);
     }
 
+    private List<TicketTypeCatalog.TicketType> initialTicketTypes(List<InitialTicketType> inputs) {
+        List<TicketTypeCatalog.TicketType> tickets = new ArrayList<>();
+        Set<String> codes = new HashSet<>();
+        for (InitialTicketType input : inputs) {
+            if (!VisitSessionCode.isValid(input.code())) throw TicketingException.invalid("票种编号格式无效");
+            if (!codes.add(input.code())) throw TicketingException.invalid("初始票种编号不能重复");
+            String name = requireText(input.name(), 80, "票种名称");
+            if (input.unitPriceFen() < 0) throw TicketingException.invalid("票价不能为负");
+            String rule = policyRule(input.refundPolicyCode(), null);
+            tickets.add(new TicketTypeCatalog.TicketType(input.code(), name, input.unitPriceFen(), rule,
+                    input.refundPolicyCode()));
+        }
+        return List.copyOf(tickets);
+    }
+
+    private void insertTicketType(long sessionId, String code, String name, int price, String rule, String policy) {
+        jdbc.sql("""
+                INSERT INTO session_ticket_types (session_id, code, name, unit_price_fen, refund_rule, refund_policy_code)
+                VALUES (:sessionId, :code, :name, :price, :rule, :policy)
+                """).param("sessionId", sessionId).param("code", code).param("name", name)
+                .param("price", price).param("rule", rule).param("policy", policy).update();
+    }
+
     private SessionView sessionView(String snapshotJson, LocalDateTime createdAtUtc, boolean replayed) {
         JsonNode node = read(snapshotJson);
+        List<TicketTypeCatalog.TicketType> tickets = new ArrayList<>();
+        for (JsonNode ticket : node.path("ticketTypes")) {
+            tickets.add(new TicketTypeCatalog.TicketType(ticket.path("code").asText(), ticket.path("name").asText(),
+                    ticket.path("unitPriceFen").asInt(), ticket.path("refundRule").asText(),
+                    ticket.path("refundPolicyCode").asText()));
+        }
         VisitSession.Quota quota = new VisitSession.Quota(
                 node.path("quota").path("capacity").asInt(),
                 node.path("quota").path("available").asInt(),
@@ -413,7 +457,7 @@ public class AdminCatalogService {
                 OffsetDateTime.parse(node.path("startsAt").asText()),
                 OffsetDateTime.parse(node.path("endsAt").asText()),
                 OffsetDateTime.parse(node.path("salesCutoffAt").asText()),
-                quota, beijing(createdAtUtc), replayed);
+                quota, beijing(createdAtUtc), List.copyOf(tickets), replayed);
     }
 
     private boolean sessionSlotExists(long attractionId, LocalDateTime starts, LocalDateTime ends) {
@@ -672,7 +716,9 @@ public class AdminCatalogService {
 
     public record SessionView(String sessionCode, String attractionCode, OffsetDateTime startsAt,
                               OffsetDateTime endsAt, OffsetDateTime salesCutoffAt, VisitSession.Quota quota,
-                              OffsetDateTime createdAt, boolean replayed) { }
+                              OffsetDateTime createdAt, List<TicketTypeCatalog.TicketType> ticketTypes, boolean replayed) { }
+
+    public record InitialTicketType(String code, String name, int unitPriceFen, String refundPolicyCode) { }
 
     public record AdjustmentView(String sessionCode, String requestId, int capacityBefore, int capacityAfter,
                                  int delta, OffsetDateTime adjustedAt, VisitSession.Quota quotaAfter,

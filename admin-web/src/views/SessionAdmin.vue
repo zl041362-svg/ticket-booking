@@ -5,9 +5,9 @@ import SessionBatch from '../components/SessionBatch.vue'
 import AdminError from '../components/AdminError.vue'
 import { adminSession } from '../services/admin-session.js'
 import { adjustQuota, createSession, fetchAttractions, fetchSessionQuota } from '../api/admin-api.js'
-import { formatDateTime, formatSigned } from '../utils/admin-format.js'
+import { formatDateTime, formatMoney, formatSigned } from '../utils/admin-format.js'
 import {
-  beijingIsoFromLocal, isCode, isNonBlank, isRequestId, newRequestId, parseCount,
+  beijingIsoFromLocal, isCode, isNonBlank, isRequestId, newRequestId, parseCount, parseYuanFen,
 } from '../utils/admin-validate.js'
 
 const attractions = ref([])
@@ -17,6 +17,9 @@ const attractionError = ref('')
 const createForm = reactive({
   sessionCode: '', startsAt: '', endsAt: '', salesCutoffAt: '', capacity: '', reason: '',
 })
+let ticketRowId = 0
+const newTicket = (code = '', name = '') => ({ id: ++ticketRowId, code, name, price: '', policy: 'FULL_REFUND_BEFORE_START' })
+const initialTickets = ref([newTicket('ADULT', '普通票')])
 const createRequestId = ref(newRequestId('m21-session'))
 const creating = ref(false)
 const createError = ref('')
@@ -63,6 +66,16 @@ function createProblem() {
   if (parseCount(createForm.capacity, 0, 2_147_483_647) === null) {
     return '票额上限需为 0–2147483647 的整数。'
   }
+  const codes = new Set()
+  for (const ticket of initialTickets.value) {
+    const code = ticket.code.trim().toUpperCase()
+    if (!isCode(code)) return '请为每个票种填写有效编号。'
+    if (codes.has(code)) return '同一场次的票种编号不能重复。'
+    codes.add(code)
+    if (!isNonBlank(ticket.name, 1, 80)) return '请填写票种名称。'
+    if (parseYuanFen(ticket.price) === null) return '每个票种必须填写有效单价（元，最多两位小数）。'
+    if (!['FULL_REFUND_BEFORE_START', 'NO_REFUND'].includes(ticket.policy)) return '请选择每个票种的退票策略。'
+  }
   if (!isNonBlank(createForm.reason, 1, 255)) return '建场原因必填，最多 255 个字符。'
   if (!isRequestId(createRequestId.value.trim())) {
     return '请求标识需为 1–64 位字母、数字、下划线或连字符。'
@@ -90,6 +103,12 @@ async function submitCreate() {
       salesCutoffAt: beijingIsoFromLocal(createForm.salesCutoffAt),
       capacity: parseCount(createForm.capacity, 0, 2_147_483_647),
       reason: createForm.reason.trim(),
+      ticketTypes: initialTickets.value.map(ticket => ({
+        code: ticket.code.trim().toUpperCase(),
+        name: ticket.name.trim(),
+        unitPriceFen: parseYuanFen(ticket.price),
+        refundPolicyCode: ticket.policy,
+      })),
     }, adminSession.token)
     createResult.value = result
     createRequestId.value = newRequestId('m21-session')
@@ -246,6 +265,34 @@ onMounted(() => {
               autocomplete="off" placeholder="如 5" :disabled="creating" required />
             <span class="form-hint">0–2147483647 的整数。</span>
           </div>
+          <section class="form-wide initial-tickets" aria-labelledby="initial-tickets-title">
+            <div class="section-head">
+              <div><h3 id="initial-tickets-title">初始票种与价格</h3><p class="form-hint">至少设置一种票，所有票种共享场次票额。</p></div>
+              <button class="secondary" type="button" :disabled="creating" @click="initialTickets.push(newTicket())">新增票种</button>
+            </div>
+            <div v-for="(ticket, index) in initialTickets" :key="ticket.id" class="ticket-row">
+              <div class="field">
+                <label :for="'initial-ticket-code-' + ticket.id">票种编号</label>
+                <input :id="'initial-ticket-code-' + ticket.id" v-model="ticket.code" maxlength="32" placeholder="如 ADULT" :disabled="creating" required />
+              </div>
+              <div class="field">
+                <label :for="'initial-ticket-name-' + ticket.id">票种名称</label>
+                <input :id="'initial-ticket-name-' + ticket.id" v-model="ticket.name" maxlength="80" placeholder="如 普通票" :disabled="creating" required />
+              </div>
+              <div class="field">
+                <label :for="'initial-ticket-price-' + ticket.id">单价（元）</label>
+                <input :id="'initial-ticket-price-' + ticket.id" v-model="ticket.price" inputmode="decimal" placeholder="如 80.00" :disabled="creating" required />
+              </div>
+              <div class="field">
+                <label :for="'initial-ticket-policy-' + ticket.id">退票策略</label>
+                <select :id="'initial-ticket-policy-' + ticket.id" v-model="ticket.policy" :disabled="creating" required>
+                  <option value="FULL_REFUND_BEFORE_START">开场前可整单退票</option>
+                  <option value="NO_REFUND">不可退</option>
+                </select>
+              </div>
+              <button v-if="initialTickets.length > 1" class="secondary ticket-remove" type="button" :disabled="creating" @click="initialTickets.splice(index, 1)">移除</button>
+            </div>
+          </section>
           <div class="field form-wide">
             <label for="new-session-reason">建场原因</label>
             <input id="new-session-reason" v-model="createForm.reason" maxlength="255"
@@ -267,7 +314,7 @@ onMounted(() => {
         <AdminError v-if="createError" title="新建失败" :error="createError" />
 
         <div v-if="createResult" class="notice success" role="status">
-          <strong>{{ createResult.replayed ? '重放结果' : '场次已创建' }}</strong>
+          <strong>{{ createResult.replayed ? '重放结果' : '场次及票种已创建' }}</strong>
           <p v-if="createResult.replayed">
             这是首次结果，不反映之后的变更；本次没有重复创建场次，当前场次票额以查询区为准。
           </p>
@@ -277,11 +324,12 @@ onMounted(() => {
             <div><dt>上限</dt><dd>{{ createResult.quota.capacity }} 张</dd></div>
             <div><dt>可用 / 预留 / 已售</dt><dd>{{ createResult.quota.available }} / {{ createResult.quota.reserved }} / {{ createResult.quota.sold }}</dd></div>
             <div><dt>创建时间</dt><dd>{{ formatDateTime(createResult.createdAt) }}</dd></div>
+            <div v-for="ticket in createResult.ticketTypes" :key="ticket.code"><dt>{{ ticket.name }}（{{ ticket.code }}）</dt><dd>{{ formatMoney(ticket.unitPriceFen) }}</dd></div>
           </dl>
         </div>
 
         <div class="form-actions">
-          <button type="submit" :disabled="creating">{{ creating ? '创建中…' : '新建场次' }}</button>
+          <button type="submit" :disabled="creating">{{ creating ? '创建中…' : '创建场次及票种' }}</button>
         </div>
       </form>
 
@@ -389,6 +437,10 @@ onMounted(() => {
 <style scoped>
 .panel + .panel { margin-top: 18px; }
 .form-wide { grid-column: 1 / -1; }
+.initial-tickets { border: 1px solid #e3ebe5; border-radius: 8px; padding: 16px; }
+.initial-tickets h3 { margin: 0; font-size: 16px; }
+.ticket-row { display: grid; grid-template-columns: 1fr 1fr minmax(100px, .75fr) 1.4fr auto; gap: 10px; align-items: end; margin-top: 12px; }
+.ticket-remove { align-self: end; }
 .field-inline { display: flex; gap: 10px; align-items: center; }
 .field-inline input { flex: 1; }
 .field-inline .secondary { margin: 0; }
@@ -404,6 +456,7 @@ onMounted(() => {
 .adjust-block h3 { margin-bottom: 14px; font-size: 17px; }
 @media (max-width: 640px) {
   .lookup-row { display: grid; }
+  .ticket-row { grid-template-columns: 1fr 1fr; }
   .lookup-row .field { max-width: none; }
 }
 </style>
