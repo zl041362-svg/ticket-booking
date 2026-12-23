@@ -31,7 +31,7 @@ if ($Profile -eq 'demo') {
         $settings['TICKET_DEMO_TOURIST_PASSWORD'] = '123456'
     }
 }
-Write-Output "场次查询地址：http://$($settings['SERVER_ADDRESS']):$Port/api/v1/sessions/DEMO-AM-001"
+Write-Output "景点查询地址：http://$($settings['SERVER_ADDRESS']):$Port/api/v1/attractions"
 Invoke-TicketBookingWithEnvironment -Settings $settings -Action {
     Invoke-TicketBookingMaven -Goal 'org.springframework.boot:spring-boot-maven-plugin:run'
 }

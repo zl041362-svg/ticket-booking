@@ -127,11 +127,13 @@ function Get-TicketBookingDatabaseSettings {
         $dbPassword = $credential.GetNetworkCredential().Password
     }
 
+    $databaseName = if ($Profile -eq 'demo') { 'ticket_booking_demo_initial' } else { "ticket_booking_$Profile" }
+    $springProfiles = if ($Profile -eq 'demo') { 'local,demo' } else { 'local' }
     @{
-        TICKET_DB_URL = "jdbc:mysql://${dbHost}:${dbPort}/ticket_booking_$Profile"
+        TICKET_DB_URL = "jdbc:mysql://${dbHost}:${dbPort}/$databaseName"
         TICKET_DB_USER = $dbUser
         TICKET_DB_PASSWORD = $dbPassword
-        SPRING_PROFILES_ACTIVE = 'local'
+        SPRING_PROFILES_ACTIVE = $springProfiles
         SERVER_ADDRESS = $listenAddress
         SERVER_PORT = "$Port"
     }

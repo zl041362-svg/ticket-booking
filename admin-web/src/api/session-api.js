@@ -18,7 +18,7 @@ export async function fetchSession(code, signal) {
     throw new Error(`连接场次服务失败。请求地址为 ${sessionRequestAddress(code)}。`, { cause: error })
   }
 
-  if (response.status === 404) throw new Error('没有找到该场次，请核对场次编号。')
+  if (response.status === 404) throw Object.assign(new Error('没有找到该场次，请核对场次编号。'), { status: 404 })
   if (response.status === 400) throw new Error('场次编号格式无效。')
   if (!response.ok) throw new Error(`场次服务暂不可用（HTTP ${response.status}）。请求地址为 ${sessionRequestAddress(code)}。`)
 

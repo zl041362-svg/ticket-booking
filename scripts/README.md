@@ -35,6 +35,8 @@ $appId = Read-Host '输入授权 AppID'
 | `-WeChat`、`-AppId`、`-ApiOrigin` | `build` 作用域下编译小程序；`all` 已包含编译，`-AppId` 可指定授权 AppID |
 | `-MySqlBin`、`-Mvn17` | 覆盖 MySQL bin 目录与 JDK 17 Maven 入口，换机时使用 |
 
+演示模式 `Start-Local.ps1 -Profile demo` 使用 `ticket_booking_demo_initial`，仅初始化阳光学院及默认管理员、游客，不预置场次。
+
 各步骤实际执行内容：
 
 - **后端完整回归**：调用 `scripts/internal/test/m55/Invoke-M55Regression.ps1`。脚本要求本机 `127.0.0.1:3306` 空闲，临时初始化一个 MySQL 8.4 实例，创建隔离测试库，在 `server/` 下执行 `mvn verify`（或 `-TestClass` 定向），结束后停止该实例，临时数据与日志保留在本轮草稿中。不会接管或读写已有开发库、演示库。输出在 `<RunRoot>/backend/regression-<时间戳>/`，含 `summary.json`、`logs/full-regression.log` 与 `data/`。

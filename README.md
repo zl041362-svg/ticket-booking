@@ -78,6 +78,8 @@ npm.cmd --prefix tourist-web run dev
 
 ## 初始演示账号
 
+初始演示库 `ticket_booking_demo_initial` 仅包含景点 **阳光学院**（编码 `SUNSHINE`）及以下两个账号；没有预置场次、票种、订单或核销记录，可由管理员按需要创建。原 `ticket_booking_demo` 保留历史演示数据。
+
 启动 `-Profile demo` 时，项目会在演示库中自动初始化下列账号。已存在的账号不会被覆盖。
 
 | 角色 | 用户名 | 密码 | 登录入口 |

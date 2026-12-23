@@ -61,7 +61,7 @@ const metrics = computed(() => {
   ]
 })
 
-async function load(requested) {
+async function load(requested, initial = false) {
   if (!/^[A-Z0-9][A-Z0-9-]{0,31}$/.test(requested)) {
     error.value = '请输入 1 至 32 位场次编号，使用字母、数字或连字符。'
     session.value = null
@@ -78,6 +78,11 @@ async function load(requested) {
     session.value = await fetchSession(requested, request.signal)
     refreshedAt.value = new Date()
   } catch (problem) {
+    if (initial && problem.status === 404) {
+      code.value = ''
+      error.value = ''
+      return
+    }
     error.value = request.signal.aborted
       ? `查询超时。请求地址为 ${sessionRequestAddress(requested)}。`
       : problem.message
@@ -92,7 +97,7 @@ function search() {
   return load(code.value)
 }
 
-onMounted(search)
+onMounted(() => load(code.value, true))
 onUnmounted(() => activeRequest?.abort())
 </script>
 
@@ -133,6 +138,7 @@ onUnmounted(() => activeRequest?.abort())
 
         <div class="results" :aria-busy="loading">
           <p v-if="loading && !session" class="message" role="status">正在读取场次…</p>
+          <p v-if="!loading && !error && !session" class="message">请输入场次编号查询。初次使用可前往「场次与票额」新建场次。</p>
           <div v-if="error" class="message error" role="alert">
             <strong>{{ session ? '刷新失败，显示上次读取的票额' : '未能加载场次' }}</strong>
             <p>{{ error }}</p>
