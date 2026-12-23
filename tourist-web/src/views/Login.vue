@@ -29,7 +29,7 @@ async function submit() {
     <p class="eyebrow">山水行 · 游客账户</p><h1>{{register?'注册游客账户':'欢迎回来'}}</h1>
     <p>使用与微信小程序相同的账户，随时查看订单和电子票。</p>
     <label>用户名<input name="username" v-model.trim="username" required autocomplete="username" pattern="[A-Za-z0-9_]{4,24}" placeholder="4–24 位字母、数字或下划线"></label>
-    <label>密码<input name="password" v-model="password" required minlength="8" maxlength="128" type="password" :autocomplete="register?'new-password':'current-password'" placeholder="至少 8 位"></label>
+    <label>密码<input name="password" v-model="password" required :minlength="register?8:6" maxlength="128" type="password" :autocomplete="register?'new-password':'current-password'" :placeholder="register?'至少 8 位':'请输入密码'"></label>
     <p role="alert" v-if="error">{{error}}</p>
     <button class="primary" :disabled="busy">{{busy?'请稍候…':register?'注册并登录':'登录'}}</button>
     <button type="button" :disabled="busy" @click="register=!register;error=''">{{register?'已有账户，去登录':'注册新账户'}}</button>

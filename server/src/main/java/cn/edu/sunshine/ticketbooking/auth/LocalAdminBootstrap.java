@@ -19,14 +19,23 @@ class LocalAdminBootstrap implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        boolean demoDefaults = environment.getProperty("TICKET_DEMO_ACCOUNTS", Boolean.class, false);
         String name = environment.getProperty("TICKET_ADMIN_USERNAME");
         String password = environment.getProperty("TICKET_ADMIN_PASSWORD");
-        if (name == null && password == null) {
-            return;
+        if (name != null || password != null) {
+            if (name == null || password == null) {
+                throw new IllegalStateException("启动管理员时需同时配置 TICKET_ADMIN_USERNAME 与 TICKET_ADMIN_PASSWORD");
+            }
+            accounts.bootstrapAdmin(name, password, demoDefaults);
         }
-        if (name == null || password == null) {
-            throw new IllegalStateException("启动管理员时需同时配置 TICKET_ADMIN_USERNAME 与 TICKET_ADMIN_PASSWORD");
+
+        String touristName = environment.getProperty("TICKET_DEMO_TOURIST_USERNAME");
+        String touristPassword = environment.getProperty("TICKET_DEMO_TOURIST_PASSWORD");
+        if (touristName != null || touristPassword != null) {
+            if (touristName == null || touristPassword == null) {
+                throw new IllegalStateException("启动演示游客时需同时配置 TICKET_DEMO_TOURIST_USERNAME 与 TICKET_DEMO_TOURIST_PASSWORD");
+            }
+            accounts.bootstrapTourist(touristName, touristPassword, demoDefaults);
         }
-        accounts.bootstrapAdmin(name, password);
     }
 }

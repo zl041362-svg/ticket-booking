@@ -51,7 +51,7 @@ npm.cmd --prefix tourist-web ci --prefer-offline
 启动三个服务：
 
 ```powershell
-.\scripts\Start-Local.ps1
+.\scripts\Start-Local.ps1 -Profile demo
 npm.cmd --prefix admin-web run dev
 npm.cmd --prefix tourist-web run dev
 ```
@@ -75,6 +75,17 @@ npm.cmd --prefix tourist-web run dev
 - [管理及核销后台](admin-web/README.md)
 - [游客购票网站](tourist-web/README.md)
 - [微信小程序](weixing/README.md)
+
+## 初始演示账号
+
+启动 `-Profile demo` 时，项目会在演示库中自动初始化下列账号。已存在的账号不会被覆盖。
+
+| 角色 | 用户名 | 密码 | 登录入口 |
+| --- | --- | --- | --- |
+| 管理员 | `admin` | `123456` | [管理后台](http://127.0.0.1:5173/) |
+| 游客 | `tourist` | `123456` | [游客购票网站](http://127.0.0.1:5174/) / 微信小程序 |
+
+账号仅用于本地演示。普通游客注册及核销员创建仍要求至少 8 位密码。
 
 ## 验收
 

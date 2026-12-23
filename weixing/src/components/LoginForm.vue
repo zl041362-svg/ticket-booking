@@ -3,7 +3,7 @@
     <text class="section-title">{{ title }}</text>
     <text class="section-sub">订单与电子票只对下单账户本人开放，请用原账户登录。</text>
     <input v-model="username" class="field" maxlength="24" placeholder="游客用户名（4-24 位字母/数字/下划线）" />
-    <input v-model="password" class="field" password maxlength="128" placeholder="密码（至少 8 位）" />
+    <input v-model="password" class="field" password maxlength="128" placeholder="密码（注册至少 8 位）" />
     <button class="btn primary block mt" :disabled="busy" @tap="submit(false)">
       {{ busy && !registering ? '登录中…' : '登录' }}
     </button>
@@ -32,8 +32,8 @@ export default {
     async submit(createAccount) {
       if (this.busy) return
       const username = this.username.trim()
-      if (!/^[a-zA-Z0-9_]{4,24}$/.test(username) || this.password.length < 8) {
-        this.message = '用户名用 4 至 24 位英文字母、数字或下划线，密码至少 8 位。'
+      if (!/^[a-zA-Z0-9_]{4,24}$/.test(username) || this.password.length < (createAccount ? 8 : 6)) {
+        this.message = createAccount ? '用户名用 4 至 24 位英文字母、数字或下划线，注册密码至少 8 位。' : '用户名或登录密码格式不正确。'
         return
       }
       const credentials = { username, password: this.password }

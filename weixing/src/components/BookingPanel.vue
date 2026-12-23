@@ -11,7 +11,7 @@
       <view v-else>
         <text class="section-title">游客登录</text>
         <input v-model="username" class="field" maxlength="24" placeholder="游客用户名" />
-        <input v-model="password" class="field" password maxlength="128" placeholder="密码（至少 8 个字符）" />
+        <input v-model="password" class="field" password maxlength="128" placeholder="密码（注册至少 8 位）" />
         <view class="actions">
           <button class="action main" :loading="authBusy && !registering" :disabled="authBusy" @tap="authenticate(false)">登录</button>
           <button class="action outline" :loading="authBusy && registering" :disabled="authBusy" @tap="authenticate(true)">注册并登录</button>
@@ -240,8 +240,8 @@ export default {
     async authenticate(createAccount) {
       if (this.authBusy || this.viewer) return
       const username = this.username.trim()
-      if (!/^[a-zA-Z0-9_]{4,24}$/.test(username) || this.password.length < 8) {
-        this.authMessage = '用户名用 4 至 24 位英文字母、数字或下划线，密码至少 8 位。'
+      if (!/^[a-zA-Z0-9_]{4,24}$/.test(username) || this.password.length < (createAccount ? 8 : 6)) {
+        this.authMessage = createAccount ? '用户名用 4 至 24 位英文字母、数字或下划线，注册密码至少 8 位。' : '用户名或登录密码格式不正确。'
         return
       }
       const credentials = { username, password: this.password }

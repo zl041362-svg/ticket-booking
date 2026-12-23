@@ -65,7 +65,9 @@ public class AccountService {
 
     Login login(String username, String password, Role required) {
         String name = normalizedUsername(username);
-        validatePassword(password);
+        if (password.length() < 6 || password.length() > 128) {
+            throw TicketingException.invalid("登录密码长度为 6 至 128 个字符");
+        }
         Credentials account = findCredentials(name);
         boolean correct = PasswordHashes.matches(password, account == null ? null : account.passwordHash());
         if (!correct || account.role() != required) {
@@ -104,20 +106,31 @@ public class AccountService {
                 .update();
     }
 
-    void bootstrapAdmin(String username, String password) {
+    void bootstrapAdmin(String username, String password, boolean demoDefaults) {
+        bootstrapAccount(username, password, Role.ADMIN, "管理员", demoDefaults);
+    }
+
+    void bootstrapTourist(String username, String password, boolean demoDefaults) {
+        bootstrapAccount(username, password, Role.TOURIST, "游客", demoDefaults);
+    }
+
+    private void bootstrapAccount(String username, String password, Role role, String roleLabel, boolean demoDefaults) {
         String name = normalizedUsername(username);
-        validatePassword(password);
+        String defaultDemoName = role == Role.ADMIN ? "admin" : "tourist";
+        if (!demoDefaults || !name.equals(defaultDemoName) || !password.equals("123456")) {
+            validatePassword(password);
+        }
         Credentials existing = findCredentials(name);
         if (existing == null) {
             try {
-                insert(name, password, Role.ADMIN);
+                insert(name, password, role);
                 return;
             } catch (DuplicateKeyException exception) {
                 existing = findCredentials(name);
             }
         }
-        if (existing == null || existing.role() != Role.ADMIN || !PasswordHashes.matches(password, existing.passwordHash())) {
-            throw new IllegalStateException("管理员启动配置与已有账号不一致，请核对本地凭据");
+        if (existing == null || existing.role() != role || !PasswordHashes.matches(password, existing.passwordHash())) {
+            throw new IllegalStateException(roleLabel + "启动配置与已有账号不一致，请核对本地凭据");
         }
     }
 
